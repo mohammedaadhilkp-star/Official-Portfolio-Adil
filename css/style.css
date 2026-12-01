@@ -2896,3 +2896,36 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
  .services-directory-grid { grid-template-columns: 1fr; gap: 44px; padding-block: 40px; }
  .services-directory-footer { flex-direction: column; gap: 12px; }
 }
+
+/* Mobile Insights: one lead result followed by four compact statistics. */
+.bento-card-followers { display: none; }
+@media (max-width: 600px) {
+  #proof { background: #f5f5f5; padding: 52px 0; }
+  #proof .bento-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #proof .bento-card-main { display: flex; flex-direction: column; padding: 26px 22px; border-radius: 22px; background: #fff; color: #1b1b1b; }
+  #proof .bento-topline, #proof .bento-desc { display: none; }
+  #proof .bento-stat-giant { font-size: clamp(48px, 13vw, 68px); font-weight: 500; letter-spacing: -.045em; margin: 0 0 16px; color: #1b1b1b; }
+  #proof .bento-result-footer { align-items: flex-start; gap: 18px; }
+  #proof .bento-revenue-label { color: #222; font-size: 18px; }
+  #proof .bento-stat-sub { color: #555; font-size: 16px; line-height: 1.6; }
+  #proof .bento-breakdown-btn { color: #222; font-size: 14px; }
+  #proof .bento-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #proof .bento-stack article { display: flex; flex-direction: column; justify-content: center; background: #fff; border-radius: 20px; padding: 22px 16px; min-width: 0; min-height: 132px; }
+  #proof .bento-stack article::after, #proof .bento-stack svg, #proof .bento-stack .card-sub { display: none; }
+  #proof .bento-stack .card-stat { color: #1b1b1b; font-size: clamp(28px, 8vw, 38px); font-weight: 500; line-height: 1.1; margin: 0 0 10px; }
+  #proof .bento-stack .card-label { color: #555; font-size: 16px; font-weight: 400; line-height: 1.4; }
+
+  /* Native sticky cards: each following service covers the preceding card. */
+  .service-scroll { background: #f5f2ec; }
+  .service-layout, .service-panels { overflow: visible; }
+  .service-panels { display: flex; flex-direction: column; gap: 28px; isolation: isolate; }
+  .service-panel { position: relative; flex: none; background: #fff; border: 0; border-radius: 24px; padding: 0 22px 24px; overflow: hidden; box-shadow: 0 4px 24px #1415190c; }
+  .service-panel img { width: calc(100% + 44px); max-width: none; margin: 0 -22px 22px; border-radius: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+  .service-panel h3 { font-size: clamp(24px, 6.5vw, 30px); }
+  .service-panel p { font-size: 16px; line-height: 1.55; }
+  .service-enquire { min-height: 44px; align-items: center; }
+}
+@media (max-width: 600px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .service-panel { position: sticky; top: min(96px, calc(100svh - var(--mobile-card-height, 540px) - 16px)); }
+  .service-panels { padding-bottom: 24px; }
+}

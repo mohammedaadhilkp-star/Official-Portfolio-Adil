@@ -5,6 +5,15 @@
   if (!section) return;
   const buttons = [...section.querySelectorAll('.service-select')];
   const panels = [...section.querySelectorAll('.service-panel')];
+  // Keep taller mobile cards fully readable before the next card covers them.
+  if ('ResizeObserver' in window) {
+    const cardSizes = new ResizeObserver(entries => {
+      entries.forEach(({ target }) => {
+        target.style.setProperty('--mobile-card-height', `${target.offsetHeight}px`);
+      });
+    });
+    panels.forEach(panel => cardSizes.observe(panel));
+  }
   const desktop = matchMedia('(min-width: 960px) and (min-height: 720px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = -1;
