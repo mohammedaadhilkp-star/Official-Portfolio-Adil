@@ -2929,3 +2929,62 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
   .service-panel { position: sticky; top: min(96px, calc(100svh - var(--mobile-card-height, 540px) - 16px)); }
   .service-panels { padding-bottom: 24px; }
 }
+
+/* Introduction cards: rounded white surfaces and soft photographic fades. */
+.growth-introduction { background: #f7f7f6; }
+.growth-intro-grid { gap: 22px; align-items: stretch; }
+.growth-profile-card,
+.growth-strategy-card,
+.growth-fullstack-card,
+.growth-worldwide-card {
+  border: 0;
+  border-radius: 38px;
+  background: #fff;
+  color: #141519;
+  box-shadow: 0 22px 38px -22px rgba(0, 0, 0, .34), 0 6px 18px rgba(0, 0, 0, .035);
+}
+.growth-profile-card { align-self: stretch; min-height: 440px; }
+.growth-profile-card img { height: 82%; object-fit: cover; object-position: center 28%; }
+.growth-profile-card::after {
+  background: linear-gradient(to bottom, transparent 37%, rgba(255,255,255,.18) 48%, rgba(255,255,255,.9) 67%, #fff 79%);
+}
+.growth-profile-badge {
+  top: 24px; left: 24px; max-width: calc(100% - 48px);
+  background: rgba(20, 25, 28, .64); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 9px;
+  backdrop-filter: blur(12px); font-size: 12px; letter-spacing: .025em;
+}
+.growth-profile-caption { left: 28px; bottom: 40px; right: 66px; border: 0; padding: 0; color: #141519; }
+.growth-profile-caption h3 { font-size: clamp(23px, 2.1vw, 31px); font-weight: 500; line-height: 1.15; }
+.growth-profile-caption p { color: #737578; font-size: 16px; line-height: 1.45; margin-top: 12px; }
+.growth-profile-about { background: #191919; bottom: 40px; right: 22px; }
+.growth-profile-about:hover { background: #215ed4; }
+.growth-profile-about:focus-visible { outline-color: #215ed4; }
+.growth-strategy-card { padding: 36px 30px; }
+.growth-strategy-card h3 { font-weight: 500; }
+.growth-strategy-card > p { color: #737578; font-size: 17px; line-height: 1.6; }
+.growth-platforms { flex-wrap: wrap; gap: 8px; }
+.growth-platforms > span { flex: 0 1 auto; font-size: 14px; padding: 9px 10px; border-color: #e6e6e6; border-radius: 10px; }
+.growth-intro-stack { gap: 22px; }
+.growth-fullstack-card { background: linear-gradient(155deg, #dceaff 0%, #f4f8ff 37%, #fff 72%); padding: 36px 28px; }
+.growth-fullstack-card h3 { font-weight: 500; }
+.growth-fullstack-card p { color: #737578; }
+.growth-worldwide-card h3 { font-weight: 500; }
+@media (max-width: 700px) {
+  .growth-intro-grid, .growth-intro-stack { gap: 20px; }
+  .growth-profile-card { min-height: 440px; }
+  .growth-profile-card, .growth-strategy-card, .growth-fullstack-card, .growth-worldwide-card { border-radius: 32px; }
+  .growth-strategy-card { padding: 32px 26px; }
+}
+
+/* Leave room for the experience cards' detailed responsibilities. */
+.journey-map { height: 1540px; }
+.stop-2 { top: 500px; }
+.stop-3 { top: 830px; }
+.stop-4 { top: 1170px; }
+@media (max-width: 700px) {
+  .journey-map { height: 1740px; }
+  .stop-2 { top: 550px; }
+  .stop-3 { top: 920px; }
+  .stop-4 { top: 1290px; }
+}
