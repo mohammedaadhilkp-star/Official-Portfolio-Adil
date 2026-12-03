@@ -2875,26 +2875,68 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
 
 /* Dedicated services directory and homepage link. */
 .service-all-button { flex-shrink: 0; letter-spacing: 0; white-space: nowrap; }
-.services-page { background: #f5f2ec; }
+.services-page { background: #f0f0f0; }
 .services-directory { padding-top: 100px; }
 .services-directory-intro { padding: 45px 0 65px; border-bottom: 1px solid #cecdc9; }
 .services-directory-intro h1 { font-size: clamp(42px, 6vw, 80px); max-width: 1000px; }
 .services-directory-intro > p:not(.service-eyebrow) { max-width: 620px; font-size: 18px; color: #545763; margin: 28px 0; }
-.services-directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; padding: 64px 0 80px; }
-.service-detail-card { min-width: 0; scroll-margin-top: 110px; }
-.service-detail-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; margin-bottom: 24px; }
-.service-detail-card img.service-image-contain { object-fit: contain; background: white; }
-.service-detail-card h3 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 16px; }
-.service-detail-card p { font-size: 16px; color: #545763; margin-bottom: 24px; }
+/* Three-column service cards inspired by the rounded reference layout. */
+.services-directory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 64px 0 80px; align-items: stretch; }
+.services-directory-grid .service-detail-card { min-width: 0; scroll-margin-top: 110px; padding: 28px; border: 1px solid #eaeaea; border-radius: 34px; background: #fff; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: 0 18px 28px -16px rgba(0,0,0,.2); }
+.services-directory-grid .service-detail-card:hover { transform: translateY(-4px); border-color: #d4d4d4; box-shadow: 0 22px 34px -16px rgba(0,0,0,.24); }
+.services-directory-grid .service-detail-card img { display: block; width: 64px; height: 64px; aspect-ratio: 1; object-fit: cover; border: 1px solid #e2e2e2; padding: 5px; border-radius: 50%; margin-bottom: 28px; background: #fff; }
+.services-directory-grid .service-detail-card img.service-image-contain { object-fit: contain; }
+.services-directory-grid .service-card-category { font-size: 14px; color: #737373; margin: 0 0 8px; }
+.services-directory-grid .service-detail-card h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.035em; margin: 0 0 14px; }
+.service-card-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0 0 24px; }
+.service-card-tags li { font-size: 14px; line-height: 1.4; background: #f0f0f0; border-radius: 6px; padding: 5px 9px; }
+.services-directory-grid .service-detail-card > p:not(.service-card-category) { font-size: 16px; line-height: 1.6; color: #606060; margin: 0 0 30px; }
+.service-card-footer { margin-top: auto; padding-top: 22px; border-top: 1px solid #ededed; display: flex; justify-content: flex-end; }
+.service-card-footer .service-enquire { min-height: 44px; display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 8px; background: #191919; font-size: 14px; }
+.service-card-footer .service-enquire:hover { background: #2563eb; }
+@media (max-width: 1050px) and (min-width: 761px) {
+ .services-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .services-directory-grid .service-detail-card { transition: none; }
+ .services-directory-grid .service-detail-card:hover { transform: none; }
+}
 .services-directory-contact { border-top: 1px solid #cecdc9; text-align: center; padding: 65px 0; }
 .services-directory-contact p { margin: 24px 0; color: #545763; }
 .services-directory-footer { border-top: 1px solid #cecdc9; padding-block: 30px; display: flex; justify-content: space-between; gap: 24px; font-size: 14px; }
 @media(max-width: 700px) {
  .service-heading { flex-wrap: wrap; align-items: start; }
  .service-all-button { padding: 13px 20px; }
- .services-directory { padding-top: 65px; }
- .services-directory-grid { grid-template-columns: 1fr; gap: 44px; padding-block: 40px; }
+
+}
+
+
+/* Keep the services directory comfortable on phones and narrow tablets. */
+@media (max-width: 760px) {
+ .services-page { padding-top: 90px; }
+ .services-directory.wrap, .services-directory-footer.wrap { width: calc(100% - 32px); }
+ .services-directory { padding-top: 24px; }
+ .services-directory-intro { padding: 16px 0 32px; }
+ .services-directory-intro h1 { font-size: clamp(32px, 7.5vw, 48px); line-height: 1.08; overflow-wrap: anywhere; }
+ .services-directory-intro h1 br { display: none; }
+ .services-directory-intro .service-eyebrow { max-width: none; font-size: 12px; letter-spacing: .08em; }
+ .services-directory-intro > p:not(.service-eyebrow) { font-size: 16px; margin: 20px 0 24px; }
+ .services-directory-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 32px 0 40px; }
+ .services-directory-grid .service-detail-card { padding: 24px; border-radius: 26px; scroll-margin-top: 100px; }
+ .services-directory-grid .service-detail-card img { margin-bottom: 20px; }
+ .services-directory-grid .service-detail-card h2 { font-size: clamp(22px, 5.5vw, 26px); overflow-wrap: anywhere; }
+ .service-card-tags { margin-bottom: 20px; }
+ .service-card-tags li { min-width: 0; overflow-wrap: anywhere; }
+ .services-directory-grid .service-detail-card > p:not(.service-card-category) { margin-bottom: 24px; overflow-wrap: anywhere; }
+ .service-card-footer { padding-top: 20px; }
+ .service-card-footer .service-enquire { width: 100%; min-width: 0; min-height: 48px; justify-content: center; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+ .services-directory-contact { padding: 36px 0; }
+ .services-directory-contact h2 { font-size: clamp(30px, 7vw, 40px); overflow-wrap: anywhere; }
+ .services-directory-contact p { margin: 18px 0 24px; }
  .services-directory-footer { flex-direction: column; gap: 12px; }
+}
+@media (hover: none) {
+ .services-directory-grid .service-detail-card:hover { transform: none; }
 }
 
 /* Mobile Insights: one lead result followed by four compact statistics. */
@@ -2987,4 +3029,26 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
   .stop-2 { top: 550px; }
   .stop-3 { top: 920px; }
   .stop-4 { top: 1290px; }
+}
+
+/* Keep oversized artwork inside the viewport without changing vertical scrolling.
+   clip avoids creating a scroll container around the sticky service cards. */
+html, body { overflow-x: clip; }
+html { overscroll-behavior-x: none; }
+@supports not (overflow: clip) {
+  html, body { overflow-x: hidden; }
+}
+/* Horizontal galleries own their swipe; do not pass it to the document. */
+.reviews-glass-window, .brand-marquee, #videos .reels-fan-container {
+  overscroll-behavior-x: contain;
+  max-width: 100%;
+}
+#proof .bento-grid { grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); }
+#proof .bento-grid > *, #proof .bento-main-result,
+#proof .bento-result-footer > *, #proof .bento-stack > * { min-width: 0; }
+@media (max-width: 800px) {
+  #proof .bento-grid { grid-template-columns: minmax(0, 1fr); }
+  #proof .proof-title, #proof .card-label, .proof-signoff { overflow-wrap: anywhere; }
+  #proof .bento-stat-giant { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  #proof .bento-stack { min-width: 0; }
 }

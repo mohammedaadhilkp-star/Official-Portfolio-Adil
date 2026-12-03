@@ -66,7 +66,10 @@
     </div>
     <div class="contact-panel">
       <p class="contact-kicker">PROJECT ENQUIRY</p><h3>What are we creating?</h3>
-      <form id="project-enquiry" action="https://wa.me/917736735421" method="get">
+      <form id="project-enquiry" action="https://formsubmit.co/mohammedaadhilkp@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="New portfolio project enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
         <div class="contact-field-grid">
           <div class="contact-field"><label for="enquiry-name">Your name <span>*</span></label><input id="enquiry-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
           <div class="contact-field"><label for="enquiry-email">Email address <span>*</span></label><input id="enquiry-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@company.com"></div>
@@ -76,10 +79,10 @@
           <div class="contact-field"><label for="enquiry-budget">Project budget</label><select id="enquiry-budget" name="budget"><option>Let’s discuss</option>Under ₹25,000</option>₹25,000–₹50,000</option>₹50,000–₹1,00,000</option>₹1,00,000+</option></select></div>
         </div>
         <div class="contact-field"><label for="enquiry-message">Tell me about your project <span>*</span></label><textarea id="enquiry-message" name="message" required minlength="10" maxlength="3000" rows="5" placeholder="What do you do, what do you need, and what would success look like?"></textarea></div>
-        <p class="contact-form-note">Choose how to send your enquiry. Your details will be included in a draft for you to review and send.</p>
-        <div class="contact-form-actions"><button type="submit" class="button contact-primary" name="channel" value="whatsapp">Continue on WhatsApp</button><button type="submit" class="contact-email-button" name="channel" value="email">Send by email</button></div>
+        <p class="contact-form-note">Submit your enquiry to email me directly. FormSubmit processes the form and may ask you to verify you’re human. You can also continue on WhatsApp.</p>
+        <div class="contact-form-actions"><button type="submit" class="button contact-primary" name="channel" value="email">Send enquiry</button><button type="submit" class="contact-email-button" name="channel" value="whatsapp" id="enquiry-whatsapp" hidden>Continue on WhatsApp</button></div>
         <p class="contact-feedback" id="enquiry-feedback" role="status" aria-live="polite"></p>
-        <noscript><p>To send your project details, <a href="mailto:mohammedaadhilkp@gmail.com">email me directly</a> or <a href="https://wa.me/917736735421">open WhatsApp</a>.</p></noscript>
+        <noscript><p>Submit the form above to send an email. Alternatively, <a href="mailto:mohammedaadhilkp@gmail.com">email me directly</a> or <a href="https://wa.me/917736735421">open WhatsApp</a>.</p></noscript>
       </form>
     </div>
   </section>

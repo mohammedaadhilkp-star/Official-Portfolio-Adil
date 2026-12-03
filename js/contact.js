@@ -1,4 +1,4 @@
-/* Dedicated contact page: navigation, text reveal and reviewed message drafts. */
+/* Dedicated contact page: navigation, text reveal and email enquiries and reviewed WhatsApp drafts. */
 (() => {
   'use strict';
   const header = document.querySelector('.floating-header');
@@ -40,7 +40,11 @@
   } else headings.forEach(heading => heading.classList.add('is-revealed'));
 
   const enquiry = document.getElementById('project-enquiry');
+  document.getElementById('enquiry-whatsapp').hidden = false;
   enquiry.addEventListener('submit', event => {
+    // Email uses a regular POST, including provider validation and confirmation.
+    // Only the separate WhatsApp action opens a message draft.
+    if (event.submitter?.value !== 'whatsapp') return;
     event.preventDefault();
     if (!enquiry.reportValidity()) return;
     const data = new FormData(enquiry);
@@ -48,9 +52,7 @@
       `Name: ${data.get('name')}`, `Email: ${data.get('email')}`,
       `Company: ${data.get('company') || 'Not specified'}`, `Phone: ${data.get('phone') || 'Not specified'}`,
       `Service: ${data.get('service')}`, `Budget: ${data.get('budget')}`, '', String(data.get('message'))].join('\n');
-    const email = event.submitter?.value === 'email';
-    const url = email ? `mailto:mohammedaadhilkp@gmail.com?subject=${encodeURIComponent('Project enquiry — ' + data.get('name'))}&body=${encodeURIComponent(message)}` : `https://wa.me/917736735421?text=${encodeURIComponent(message)}`;
-    showDraft('enquiry-feedback', url, email ? 'email app' : 'WhatsApp');
+    showDraft('enquiry-feedback', `https://wa.me/917736735421?text=${encodeURIComponent(message)}`, 'WhatsApp');
   });
 
   const booking = document.getElementById('consultation-request');
