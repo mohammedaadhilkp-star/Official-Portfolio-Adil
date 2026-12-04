@@ -3140,3 +3140,57 @@ body.enquiry-confirmation-open { overflow: hidden; }
 @media (max-width: 600px) {
   .contact-form-actions .contact-email-button { align-self: stretch; width: 100%; }
 }
+
+/* One white WhatsApp mark across every WhatsApp action. */
+.whatsapp-icon { display: inline-block; width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; vertical-align: middle; }
+a[href^="https://wa.me/"] > .whatsapp-icon { box-sizing: content-box; padding: 5px; border-radius: 50%; background: #16843d; margin-right: 8px; }
+.footer-social-icons a[href^="https://wa.me/"] { background: #16843d; border-color: #16843d; }
+.footer-social-icons a[href^="https://wa.me/"] > .whatsapp-icon { padding: 0; margin: 0; }
+.contact-direct > .whatsapp-icon { position: absolute; left: 0; top: 24px; }
+.contact-form-actions .contact-email-button { gap: 10px; }
+.whatsapp-booking-button { background: #16843d; border-color: #16843d; gap: 10px; }
+.whatsapp-booking-button:hover { background: #116a31; border-color: #116a31; }
+
+/* Services hero follows the blog's full-width photographic treatment. */
+body.services-page { padding-top: 0; }
+.services-hero > .wrap { max-width: 1160px; transform: none; }
+.services-hero-eyebrow { margin-bottom: 26px; color: #cbdcff; font-size: 12px; letter-spacing: .16em; line-height: 1.6; }
+.services-hero h1 { font-family: var(--font-heading); font-size: clamp(38px, 4.4vw, 66px); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
+.services-hero .blog-hero-description { max-width: 670px; margin-top: 28px; font-size: 18px; color: #e2e8f4; }
+.services-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; margin-top: 34px; }
+.services-hero-actions .button { min-height: 50px; background: #fff; border-color: #fff; color: #121826; font-size: 16px; }
+.services-hero-actions .button:hover { background: #e9efff; border-color: #e9efff; }
+.services-hero-explore { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 0; border-bottom: 1px solid #ffffff70; color: #fff; font-size: 16px; }
+.services-hero-explore:hover { border-color: #fff; }
+.services-page .services-directory { padding-top: 0; scroll-margin-top: 80px; }
+@media (max-width: 600px) {
+  .services-hero { min-height: 88svh; padding: 112px 20px 96px; }
+  .services-hero-eyebrow { margin-bottom: 22px; font-size: 11px; letter-spacing: .1em; }
+  .services-hero h1 { font-size: clamp(32px, 8.5vw, 46px); }
+  .services-hero h1 br, .services-hero .blog-hero-description br { display: none; }
+  .services-hero .blog-hero-description { font-size: 16px; max-width: 350px; margin-top: 24px; }
+  .services-hero-actions { gap: 12px 24px; margin-top: 26px; }
+}
+
+/* Kickoff and delivery expectations below the services directory. */
+.project-timelines { padding: 64px 0 72px; border-top: 1px solid #cecdc9; }
+.project-timelines-heading { max-width: 680px; margin-bottom: 36px; }
+.project-timelines-heading .service-eyebrow { margin-bottom: 20px; font-size: 12px; line-height: 1.6; letter-spacing: .1em; }
+.project-timelines-heading h2 { font-size: clamp(34px, 4vw, 56px); }
+.project-timelines-heading > p:last-child { margin-top: 20px; color: #606060; font-size: 18px; }
+.project-timelines-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project-timeline-card { min-width: 0; padding: 32px; background: #fff; border: 1px solid #e7e7e7; border-radius: 28px; }
+.project-timeline-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 26px; border-radius: 14px; background: #edf3ff; color: #215ed4; }
+.project-timeline-icon svg { width: 26px; height: 26px; }
+.project-timeline-card h3 { font-size: 22px; letter-spacing: -.03em; }
+.project-timeline-card .project-timeline-estimate { margin: 14px 0 20px; color: #215ed4; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
+.project-timeline-card > p:not(.project-timeline-estimate) { color: #606060; font-size: 16px; }
+.project-timeline-note { display: block; margin-top: 26px; padding-top: 20px; border-top: 1px solid #ededed; color: #555; font-size: 14px; }
+.project-timelines-footnote { margin-top: 28px; color: #606060; font-size: 16px; }
+.project-timelines-footnote a { color: #215ed4; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .project-timelines { padding: 40px 0 48px; }
+  .project-timelines-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .project-timeline-card { padding: 26px 22px; border-radius: 24px; }
+  .project-timeline-card .project-timeline-estimate { font-size: 30px; }
+}
