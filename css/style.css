@@ -2767,67 +2767,88 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
   .floating-header > .header-cta-btn { padding-inline: 12px; }
 }
 
-/* Mobile scheduling lives inside the expanded menu. */
+/* White mobile header and dropdown, shared by all portfolio pages. */
 .mobile-schedule-btn { display: none; }
 @media (max-width: 900px) {
-  .floating-header { justify-content: center; }
-  .floating-header .header-pill-inner { flex: 0 1 320px; width: min(320px, 100%); }
-  .floating-header > .header-cta-btn { display: none; }
-  .header-pill-inner .nav-pill-track.is-open {
-    position: fixed;
-    inset: 0;
+  .floating-header {
+    top: 0;
+    padding: 0;
+    justify-content: center;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 4px 20px #00000008;
+  }
+  .floating-header .header-pill-inner,
+  .floating-header.is-scrolled .header-pill-inner {
+    position: static;
+    flex: 1 1 auto;
     width: 100%;
-    height: 100dvh;
-    max-height: none;
+    max-width: none;
+    min-height: 68px;
+    padding: 10px 20px;
     border: 0;
     border-radius: 0;
-    padding: 110px 28px max(32px, env(safe-area-inset-bottom));
-    background: linear-gradient(160deg, #100334, #09031b);
+    background: #fff;
     box-shadow: none;
-    gap: 6px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .header-pill-inner .brand-pill { font-size: 24px; color: #141519; }
+  .header-pill-inner .header-cta-wrap { gap: 0; }
+  .floating-header > .header-cta-btn { display: none; }
+  .header-pill-inner .mobile-toggle { width: 44px; height: 44px; }
+  .header-pill-inner .mobile-toggle span { background: #222; }
+  .header-pill-inner .nav-pill-track.is-open {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 68px);
+    padding: 24px 20px max(28px, env(safe-area-inset-bottom));
+    border: 0;
+    border-bottom: 1px solid #eee;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 12px 24px #0000000d;
+    gap: 8px;
     align-items: stretch;
     overflow-y: auto;
+    overscroll-behavior: contain;
     z-index: 1;
   }
   .header-pill-inner .nav-pill-track.is-open .nav-link {
     flex-shrink: 0;
     width: 100%;
     padding: 10px 0;
-    color: #fff;
-    font-size: clamp(26px, 5vw, 36px);
+    color: #222;
+    font-size: 18px;
+    font-weight: 600;
     line-height: 1.3;
     justify-content: flex-start;
+    border-radius: 0;
   }
+  .header-pill-inner .nav-pill-track.is-open .nav-link:hover,
+  .header-pill-inner .nav-pill-track.is-open .nav-link:focus-visible { color: #215ed4; }
   .nav-pill-track.is-open .nav-hover-box { display: none; }
   .nav-pill-track.is-open .mobile-schedule-btn {
     display: inline-flex;
     flex-shrink: 0;
-    align-self: flex-start;
     align-items: center;
-    gap: 12px;
-    margin-top: auto;
-    min-height: 54px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    background: #fff;
-    color: #16121e;
-    font-size: 18px;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 20px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: #ebebeb;
+    color: #222;
+    font-size: 16px;
+    font-weight: 600;
     text-decoration: none;
   }
-  .schedule-call-dot {
-    width: 22px;
-    height: 22px;
-    border: 5px solid #fbe5f6;
-    border-radius: 50%;
-    background: linear-gradient(100deg, #e600d8, #ff7249);
-    box-shadow: 0 0 0 1px #f7c9ed;
-  }
-  body:has(.nav-pill-track.is-open) { overflow: hidden; }
-  .floating-header:has(.nav-pill-track.is-open) .header-pill-inner { background: transparent; box-shadow: none; }
-  .header-pill-inner:has(.nav-pill-track.is-open) .brand-pill,
-  .header-pill-inner:has(.nav-pill-track.is-open) .header-cta-wrap { position: relative; z-index: 2; }
-  .header-pill-inner:has(.nav-pill-track.is-open) .brand-pill { color: #fff; }
-  .header-pill-inner:has(.nav-pill-track.is-open) .mobile-toggle span { background: #fff; }
+  .nav-pill-track.is-open .mobile-schedule-btn:hover { background: #dedede; }
 }
 
 /* A quiet pulse for every scheduling button. */

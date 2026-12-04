@@ -84,49 +84,6 @@ if (filterChips.length && projectCards.length) {
  });
 }
 
-// Contact form AJAX submission on contact.html
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
- contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const honeypot = contactForm.querySelector('input[name="_gotcha"]');
-  if (honeypot && honeypot.value) return;
-  const statusSuccess = contactForm.querySelector('.form-status.success');
-  const statusError = contactForm.querySelector('.form-status.error');
-  const submitBtn = contactForm.querySelector('.form-submit-btn');
-  if (statusSuccess) statusSuccess.style.display = 'none';
-  if (statusError) statusError.style.display = 'none';
-  const origBtnText = submitBtn ? submitBtn.textContent : '';
-  if (submitBtn) {
-   submitBtn.disabled = true;
-   submitBtn.textContent = 'Sending message...';
-  }
-  try {
-   const formData = new FormData(contactForm);
-   const res = await fetch(contactForm.action, {
-    method: 'POST',
-    body: formData,
-    headers: { 'Accept': 'application/json' }
-   });
-   if (res.ok) {
-    contactForm.reset();
-    if (statusSuccess) statusSuccess.style.display = 'block';
-   } else {
-    if (statusError) statusError.style.display = 'block';
-   }
-  } catch (err) {
-   if (statusError) statusError.style.display = 'block';
-  } finally {
-   if (submitBtn) {
-    submitBtn.disabled = false;
-    submitBtn.textContent = origBtnText;
-   }
-  }
- });
-}
-
-
-
 // ==========================================================================
 // FLOATING PILL STICKY HEADER & CURSOR BOX ANIMATION & SCROLL SPY
 // ==========================================================================

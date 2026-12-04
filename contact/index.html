@@ -8,7 +8,7 @@
   <meta name="description" content="Start a project, discuss your marketing goals, or request a consultation with Mohammed Adil KP.">
   <link rel="canonical" href="https://adilkp.vercel.app/contact">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=39">
   <link rel="preload" as="image" href="assets/hero-background.jpg" type="image/jpeg">
   <link rel="preload" href="assets/fonts/ppneuemontreal-medium.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -66,7 +66,7 @@
     </div>
     <div class="contact-panel">
       <p class="contact-kicker">PROJECT ENQUIRY</p><h3>What are we creating?</h3>
-      <form id="project-enquiry" action="https://formsubmit.co/mohammedaadhilkp@gmail.com" method="post">
+      <form data-email-enquiry id="project-enquiry" action="https://formsubmit.co/mohammedaadhilkp@gmail.com" method="post">
         <input type="hidden" name="_subject" value="New portfolio project enquiry">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
@@ -100,9 +100,9 @@
             </select></div>
         </div>
         <div class="contact-field"><label for="enquiry-message">Tell me about your project <span>*</span></label><textarea id="enquiry-message" name="message" required minlength="10" maxlength="3000" rows="5" placeholder="What do you do, what do you need, and what would success look like?"></textarea></div>
-        <p class="contact-form-note">Submit your enquiry to email me directly. FormSubmit processes the form and may ask you to verify you’re human. You can also continue on WhatsApp.</p>
+        <p class="contact-form-note">Send your project details directly to my inbox, or continue on WhatsApp.</p>
         <div class="contact-form-actions"><button type="submit" class="button contact-primary" name="channel" value="email">Send enquiry</button><button type="submit" class="contact-email-button" name="channel" value="whatsapp" id="enquiry-whatsapp" hidden>Continue on WhatsApp</button></div>
-        <p class="contact-feedback" id="enquiry-feedback" role="status" aria-live="polite"></p>
+        <p data-email-status class="contact-feedback" id="enquiry-feedback" role="status" aria-live="polite"></p>
         <noscript><p>Submit the form above to send an email. Alternatively, <a href="mailto:mohammedaadhilkp@gmail.com">email me directly</a> or <a href="https://wa.me/917736735421">open WhatsApp</a>.</p></noscript>
       </form>
     </div>
@@ -211,4 +211,5 @@
     </div>
   </footer>
 
+<script defer src="/js/enquiry.js?v=1"></script>
 </body></html>
