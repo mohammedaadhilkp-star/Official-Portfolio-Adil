@@ -7,12 +7,15 @@
   const selector = 'main h1,main h2,main h3,main h4,main p,main li,main blockquote,main dt,main dd,footer h2,footer h3,footer p,[data-text-fx]';
   const exclude = 'nav,button,input,textarea,select,[aria-hidden="true"],[data-text-fx="off"],.name-track,.video-marquee-track,.global-visual,.work-dome,.work-art-dialog,.bento-stat-giant,.card-stat,.footer-name-highlight';
   const registered = new WeakSet(), played = new WeakSet(), active = new Map();
-  const easing = 'cubic-bezier(.16,1,.3,1)';
+  const easing = 'cubic-bezier(.22,1,.36,1)';
+  const softBlur=matchMedia('(min-width: 900px)').matches;
   function animate(el) {
-    if(reduced.matches || played.has(el) || el.closest('[hidden],dialog:not([open])'))return;
-    played.add(el);
+    if(played.has(el)||el.closest('[hidden],dialog:not([open])'))return;
+    played.add(el);observer.unobserve(el);
+    if(reduced.matches)return;
     const heading=/^H[1-4]$/.test(el.tagName);
     const animations=[];
+    try{
     if(heading){
       let words=[...el.querySelectorAll('text-fx-word')];
       if(!words.length){
@@ -32,32 +35,27 @@
         });
         words=[...el.querySelectorAll('text-fx-word')];
       }
-      const stagger=Math.min(42,280/Math.max(1,words.length-1));
+      const stagger=Math.min(35,210/Math.max(1,words.length-1));
       words.forEach((word,i)=>animations.push(word.animate([
-        {opacity:0,filter:'blur(7px)',transform:'translate3d(0,22px,0) rotateX(-12deg)'},
-        {opacity:1,filter:'blur(0px)',transform:'translate3d(0,0,0) rotateX(0deg)'}
-      ],{duration:760,delay:i*stagger,easing,fill:'backwards'})));
+        {opacity:0,filter:softBlur?'blur(3px)':'none',transform:'translateY(16px)'},
+        {opacity:1,filter:softBlur?'blur(0px)':'none',transform:'translateY(0)'}
+      ],{duration:600,delay:i*stagger,easing,fill:'backwards'})));
     }else{
       animations.push(el.animate([
-        {opacity:0,transform:'translate3d(0,14px,0)'},
-        {opacity:1,transform:'translate3d(0,0,0)'}
-      ],{duration:640,delay:65,easing,fill:'backwards'}));
+        {opacity:0,transform:'translateY(10px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ],{duration:480,easing,fill:'backwards'}));
     }
+    }catch{animations.forEach(animation=>animation.cancel());return;}
     active.set(el,animations);
     Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))).then(()=>{
-      if(active.get(el)===animations)active.delete(el);
+      if(active.get(el)===animations){animations.forEach(animation=>animation.cancel());active.delete(el);}
     });
   }
+  // Reveal once per page visit; viewport-edge changes never reset readable text.
   const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting)animate(entry.target);
-      // Replay only after scrolling back above a section, avoiding edge flicker.
-      else if(entry.boundingClientRect.top>innerHeight-64){
-        active.get(entry.target)?.forEach(animation=>animation.cancel());
-        active.delete(entry.target);played.delete(entry.target);
-      }
-    });
-  },{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+    entries.forEach(entry=>{if(entry.isIntersecting)animate(entry.target);});
+  },{threshold:0,rootMargin:'0px 0px -20px 0px'});
   function register(root){
     const candidates=root.matches?.(selector)?[root,...root.querySelectorAll(selector)]:root.querySelectorAll(selector);
     candidates.forEach(el=>{
@@ -72,9 +70,10 @@
   new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
     if(node.nodeType===1&&!node.matches('text-fx-word')&&!node.closest('.text-fx'))register(node);
   }))).observe(document.body,{childList:true,subtree:true});
-  reduced.addEventListener('change',()=>{
-    if(reduced.matches){active.forEach(animations=>animations.forEach(animation=>animation.cancel()));active.clear();}
-  });
+  function finishActive(){active.forEach(animations=>animations.forEach(animation=>animation.cancel()));active.clear();}
+  reduced.addEventListener('change',()=>{if(reduced.matches)finishActive();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finishActive();});
+  addEventListener('pagehide',finishActive);
   document.addEventListener('focusin',event=>{
     const el=event.target.closest('.text-fx');
     if(el){active.get(el)?.forEach(animation=>animation.cancel());active.delete(el);played.add(el);}
