@@ -3297,3 +3297,6 @@ p,li,dt,dd,label,input,select,textarea,button,nav,small{font-family:var(--font-b
 
 /* Motion Text FX word units inherit the original type and keep normal word gaps. */
 text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inherit;letter-spacing:inherit;text-decoration:inherit;transform-origin:50% 100%}
+
+/* Give Manrope descenders room inside the gradient text's paint area. */
+#proof .proof-title{line-height:1.18;padding-bottom:.18em;overflow:visible}
