@@ -9,6 +9,19 @@
   let width=0,cw=0,ch=0,step=0,radius=0,focal=0,pos=0,velocity=0,target=null,frame=0,last=0;
   let visible=false,paused=reduced.matches,hover=false,focused=false,pointer=null,px=0,py=0,startX=0,startY=0,prevTime=0,lastManual=0;
   let index=0,opener=null,lastScrollProgress=null;
+  const previews=cards.map((card,i)=>({video:card.querySelector('.bend-local-preview'),index:i,playing:false})).filter(item=>item.video);
+  function syncPreviews(){
+    previews.forEach(item=>{
+      const {video}=item;
+      const nearCentre=step>0&&Math.abs(wrap(item.index*step+pos,cards.length*step))<step;
+      const shouldPlay=visible&&!document.hidden&&!dialog.open&&!paused&&!reduced.matches&&!navigator.connection?.saveData&&nearCentre;
+      if(shouldPlay&&!item.playing&&!item.blocked){
+        item.playing=true;video.muted=true;
+        if(!video.getAttribute('src'))video.src=video.dataset.src;
+        video.play().catch(()=>{item.playing=false;item.blocked=true;});
+      }else if(!shouldPlay){if(item.playing)video.pause();item.playing=false;item.blocked=false;}
+    });
+  }
   const wrap=(n,length)=>((n+length*.5)%length+length)%length-length*.5;
   const syncPause=()=>{pause.textContent=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused));};
   function geometry(){
@@ -35,6 +48,7 @@
   addEventListener('scroll',onPageScroll,{passive:true});
   function project(along){const angle=along/radius,z=radius*(Math.cos(angle)-1),scale=focal/(focal-z);return {x:width/2+radius*Math.sin(angle)*scale,k:scale};}
   function render(){
+    syncPreviews();
     const belt=cards.length*step,midY=(ch+105)/2;
     cards.forEach((card,i)=>{
       const along=wrap(i*step+pos,belt),left=project(along-cw/2),right=project(along+cw/2);
@@ -69,7 +83,7 @@
   function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
   function move(direction){velocity=0;target=Math.round((target??pos)/step)*step-direction*step;lastManual=performance.now();if(reduced.matches){pos=target;target=null;render();}else schedule();}
   section.querySelector('.bend-prev').addEventListener('click',()=>move(-1));section.querySelector('.bend-next').addEventListener('click',()=>move(1));
-  pause.addEventListener('click',()=>{paused=!paused;velocity=0;target=null;syncPause();schedule();});
+  pause.addEventListener('click',()=>{paused=!paused;velocity=0;target=null;syncPause();syncPreviews();schedule();});
   rail.addEventListener('pointerdown',event=>{
     if(event.button!==0||pointer!==null||event.target.closest('button,a'))return;
     pointer=event.pointerId;px=startX=event.clientX;py=startY=event.clientY;prevTime=performance.now();velocity=0;target=null;rail.classList.add('is-dragging');
@@ -93,21 +107,36 @@
     event.preventDefault();pos-=event.deltaX;velocity=0;target=Math.round(pos/step)*step;lastManual=performance.now();render();schedule();
   },{passive:false});
   rail.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}});
-  rail.addEventListener('mouseenter',()=>{hover=true;});rail.addEventListener('mouseleave',()=>{hover=false;last=0;schedule();});
+  cards.forEach(card=>{
+    card.addEventListener('mouseenter',()=>{hover=true;});
+    card.addEventListener('mouseleave',()=>{hover=false;last=0;schedule();});
+  });
   section.addEventListener('focusin',()=>{focused=true;});section.addEventListener('focusout',()=>queueMicrotask(()=>{focused=section.contains(document.activeElement);schedule();}));
-  function openReel(card,button){
-    if(!/^[A-Za-z0-9_-]+$/.test(card.dataset.reel||''))return;
+  function openVideo(card,button){
+    const reel=card.dataset.reel,local=card.dataset.video;
+    if(!local&&!/^[A-Za-z0-9_-]+$/.test(reel||''))return;
     opener=button;velocity=0;target=null;
-    const iframe=document.createElement('iframe');iframe.src=`https://www.instagram.com/reel/${card.dataset.reel}/embed/`;iframe.title='Instagram Reel player';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
-    player.replaceChildren(iframe);dialog.showModal();
+    const link=section.querySelector('.bend-instagram-link');
+    section.querySelector('#bend-dialog-title').textContent=card.dataset.title||'AI video showcase';
+    if(local){
+      const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';
+      video.poster='assets/videos/restaurant-walkthrough.webp?v=2';video.src=local;
+      video.setAttribute('aria-label',card.dataset.title||'Portfolio video');
+      player.replaceChildren(video);dialog.showModal();video.play().catch(()=>{});
+      link.href=local;link.textContent='Open video in a new tab';
+    }else{
+      const iframe=document.createElement('iframe');iframe.src=`https://www.instagram.com/reel/${reel}/embed/`;iframe.title='Instagram Reel player';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+      player.replaceChildren(iframe);dialog.showModal();link.href=`https://www.instagram.com/reel/${reel}/`;link.textContent='Watch this reel on Instagram';
+    }
+    syncPreviews();
   }
-  cards.forEach(card=>card.querySelector('.bend-watch')?.addEventListener('click',event=>openReel(card,event.currentTarget)));
+  cards.forEach(card=>card.querySelector('.bend-watch')?.addEventListener('click',event=>openVideo(card,event.currentTarget)));
   section.querySelector('.bend-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{player.replaceChildren();opener?.focus();last=0;schedule();});
+  dialog.addEventListener('close',()=>{const video=player.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load();}player.replaceChildren();opener?.focus();syncPreviews();last=0;schedule();});
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   reduced.addEventListener('change',()=>{paused=reduced.matches;velocity=0;target=null;syncPause();render();schedule();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else{last=0;schedule();}});
+  document.addEventListener('visibilitychange',()=>{syncPreviews();if(document.hidden){cancelAnimationFrame(frame);frame=0;}else{last=0;schedule();}});
   new ResizeObserver(geometry).observe(rail);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){last=0;schedule();}else{cancelAnimationFrame(frame);frame=0;}},{threshold:.1}).observe(rail);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncPreviews();if(visible){last=0;schedule();}else{cancelAnimationFrame(frame);frame=0;}},{threshold:.1}).observe(rail);
   rail.classList.add('is-enhanced');toolbar.hidden=false;geometry();syncPause();
 })();
