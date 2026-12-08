@@ -3337,3 +3337,106 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
  .process-traveller,.process-fill{display:none}
  .process-scroll-hint{display:none}
 }
+
+/* Wide service cards pair a generous image with the complete service brief. */
+.services-page .services-directory-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+.services-page .services-directory-grid .service-detail-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:center;padding:26px;border-radius:28px;box-shadow:0 8px 30px #11111104}
+.services-page .services-directory-grid .service-detail-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px #1111110a}
+.services-page .services-directory-grid .service-detail-card>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:0;padding:0;border-radius:16px;margin:0;background:#f3f5f8}
+.services-page .services-directory-grid .service-detail-card>img.service-image-contain{object-fit:contain}
+.service-card-content{min-width:0;padding:14px 18px 14px 0}
+.services-page .services-directory-grid .service-card-category{font-size:11px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:14px;color:#215ed4}
+.services-page .services-directory-grid .service-detail-card h2{font-size:clamp(28px,3vw,42px);line-height:1.12;margin-bottom:20px}
+.services-page .service-card-content>p:not(.service-card-category){font-size:16px;line-height:1.75;color:#666;max-width:580px;margin-bottom:26px}
+.services-page .service-card-content .service-card-tags{margin-bottom:22px}
+.services-page .service-card-content .service-card-tags li{font-size:12px;border-radius:99px;padding:7px 12px;background:#f2f4f7}
+.services-page .service-card-content .service-card-footer{justify-content:flex-start;padding-top:20px}
+.services-page .service-card-content .service-enquire{width:auto;color:#fff;border-radius:99px;padding:12px 22px;gap:20px}
+.services-page .service-card-content .service-enquire::after{content:'↗';font-size:18px}
+@media(max-width:700px){
+ .services-page .services-directory-grid .service-detail-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:18px;border-radius:24px}
+ .services-page .services-directory-grid .service-detail-card>img{aspect-ratio:16/10;border-radius:12px}
+ .service-card-content{padding:0 6px 6px}
+ .services-page .services-directory-grid .service-detail-card h2{font-size:28px;overflow-wrap:normal}
+ .services-page .service-card-content>p:not(.service-card-category){font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.services-page .services-directory-grid .service-detail-card:hover{transform:none}}
+
+.services-list-heading{padding-top:72px;max-width:720px}
+.services-list-heading .service-eyebrow{font-size:11px;letter-spacing:.12em;color:#737373;margin-bottom:22px}
+.services-list-heading h2{font-size:clamp(36px,4.6vw,64px);line-height:1.08;letter-spacing:-.055em}
+.services-list-heading>p:last-child{margin-top:24px;max-width:520px;color:#666;font-size:17px;line-height:1.65}
+.services-page .services-list-heading+.services-directory-grid{padding-top:40px}
+@media(max-width:700px){.services-list-heading{padding-top:44px}.services-list-heading>p:last-child{font-size:16px}.services-page .services-list-heading+.services-directory-grid{padding-top:28px}}
+
+/* Keep the video rail's visible guidance quiet and centered. */
+#videos .bend-toolbar{justify-content:center;padding-top:10px}
+#videos .bend-toolbar>p{font-size:12px;color:#888;text-align:center}
+
+/* A personal introduction, followed by two quiet rows of everyday tools. */
+.about-studio{padding:100px 0 80px;background:#f7f7f5;color:#161719;scroll-margin-top:100px}
+.about-studio-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,100px);align-items:center}
+.about-studio-portrait{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 80%,#72adff,#2463df 55%,#153a8b);isolation:isolate}
+.about-studio-portrait::before{content:'';position:absolute;inset:15%;border:1px solid #ffffff24;border-radius:50%;transform:scale(1.4);z-index:-1}
+.about-photo-label{position:absolute;top:28px;left:28px;font-size:9px;letter-spacing:.15em;color:#ffffffb3;z-index:2}
+.about-studio-portrait img{display:block;position:absolute;bottom:0;left:0;width:100%;height:92%;object-fit:contain;object-position:bottom}
+.about-studio-portrait figcaption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:7px;padding:64px 28px 26px;color:white;background:linear-gradient(transparent,#0b245ccc);font-size:17px;letter-spacing:-.02em}
+.about-studio-portrait figcaption span:last-child{font-size:11px;color:#d0dfff;letter-spacing:.02em}
+.about-studio-copy>.eyebrow{font-size:11px;color:#737373;letter-spacing:.12em;margin-bottom:24px}
+.about-studio-copy h2{font-size:clamp(40px,4.7vw,68px);line-height:1.04;letter-spacing:-.06em;margin-bottom:28px}
+.about-studio-copy>p:not(.eyebrow){font-size:15px;color:#666;line-height:1.8;margin-top:17px;max-width:540px}
+.about-studio-copy>p.about-studio-intro{font-size:21px;line-height:1.5;color:#292c32;letter-spacing:-.025em}
+.about-studio-signoff{margin-top:30px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.about-studio-signoff .button{font-size:13px;padding:15px 22px;gap:24px}
+.about-studio-signoff>span{display:flex;align-items:center;gap:9px;font-size:11px;color:#777}
+.about-studio-signoff i{height:6px;width:6px;background:#215ed4;border-radius:50%}
+.about-tools{margin-top:85px}
+.about-tools-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;border-top:1px solid #dddeda;padding-top:35px}
+.about-tools-heading .eyebrow{font-size:10px;color:#888;margin-bottom:12px}
+.about-tools-heading h3{font-size:30px;letter-spacing:-.04em}
+.about-tools-heading>p{font-size:13px;line-height:1.6;color:#888}
+.about-tools-rows{display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.about-tools-window{overflow:hidden}
+.about-tools-track{display:flex;width:max-content;animation:about-tools-drift 38s linear infinite}
+.about-tools-reverse{animation-direction:reverse;animation-duration:44s}
+.about-tools-group{display:flex;gap:14px;flex-shrink:0;list-style:none;padding:0 14px 0 0;margin:0}
+.about-tool{display:flex;align-items:center;gap:15px;width:220px;padding:18px 20px;border:1px solid #e3e5e8;border-radius:14px;background:#fff;color:#30333a;font-size:14px;white-space:nowrap}
+.about-tool-icon{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:10px;background:#edf3ff;color:#2162df;font-size:18px;font-weight:600;letter-spacing:-.04em}
+.tool-chatgpt{background:#e7f3ed;color:#24735b}.tool-photoshop{background:#082942;color:#55baff}.tool-illustrator{background:#382116;color:#ffad49}.tool-premiere,.tool-aftereffects{background:#27224e;color:#bdb4ff}.tool-canva{background:#e2f5f6;color:#058eab}.tool-wordpress{background:#e9eff3;color:#36708c}.tool-figma{background:#f6e9e5;color:#b65743}
+.about-tools-rows:hover .about-tools-track{animation-play-state:paused}
+@keyframes about-tools-drift{to{transform:translateX(-50%)}}
+@media(max-width:800px){.about-studio{padding:60px 0 50px}.about-studio-layout{grid-template-columns:minmax(0,1fr);gap:35px}.about-studio-portrait{width:100%;max-width:460px;aspect-ratio:1;margin-inline:auto}.about-studio-copy h2{font-size:clamp(40px,8vw,60px)}.about-studio-copy h2 br:last-child{display:none}.about-tools{margin-top:50px}.about-tools-heading{align-items:start;flex-direction:column;gap:14px}.about-tools-heading>p br{display:none}.about-tool{width:185px;padding:14px;gap:12px;font-size:13px}.about-tools-heading h3{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.about-tools-track{animation:none;width:auto}.about-tools-group{flex-wrap:wrap;justify-content:center;padding:0 18px;gap:10px}.about-tools-group[aria-hidden=true]{display:none}.about-tools-rows{mask-image:none}.about-tool{width:auto}.about-tools-track{justify-content:center}}
+
+.about-tool .about-tool-icon{background:#f5f6f8;border-radius:10px;width:42px;height:42px}
+.about-tool-icon img{display:block;width:28px;height:28px;object-fit:contain}
+
+.about-tools-track{animation-duration:55s}
+.about-tools-reverse{animation-duration:60s}
+
+/* Compact tool cards keep more of the toolbox visible at once. */
+.about-tools-rows{gap:10px}
+.about-tools-group{gap:10px;padding-right:10px}
+.about-tool{width:170px;padding:12px 14px;gap:10px;border-radius:11px;font-size:12px}
+.about-tool .about-tool-icon{width:32px;height:32px;border-radius:8px}
+.about-tool-icon img{width:23px;height:23px}
+@media(max-width:800px){.about-tool{width:150px;padding:10px 12px;gap:9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.about-tools-group{padding:0 18px}.about-tool{width:auto}}
+
+/* Let the tool rows use the full section width with a shorter edge fade. */
+.about-tools-rows{width:100%;max-width:none;margin-inline:0;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+@media(prefers-reduced-motion:reduce){.about-tools-rows{mask-image:none}}
+
+/* Shorter equal-width cards reduce the trailing space after tool names. */
+.about-tool{width:150px;padding-inline:10px;gap:8px}
+@media(max-width:800px){.about-tool{width:140px;padding-inline:9px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.about-tool{width:150px}}
+
+/* A shared three-row toolbox at every viewport size. */
+@media(max-width:700px){
+ .about-tools-rows .about-tools-track{animation-duration:42s}
+ .about-tools-rows .about-tools-reverse{animation-duration:47s}
+}
+
+/* Keep longer tool names inside the existing compact cards. */
+.about-tool>span:last-child{min-width:0;white-space:normal;line-height:1.3}

@@ -23,7 +23,7 @@
     });
   }
   const wrap=(n,length)=>((n+length*.5)%length+length)%length-length*.5;
-  const syncPause=()=>{pause.textContent=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused));};
+  const syncPause=()=>{if(!pause)return;pause.textContent=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused));};
   function geometry(){
     const oldStep=step;width=rail.clientWidth;
     cw=Math.min(360,Math.max(180,width*(width<650?.59:.285)));ch=cw/.64;step=cw+22;
@@ -65,7 +65,7 @@
       card.style.opacity=String(1-Math.min(.33,Math.abs(along)/Math.max(1,width)*.25));
     });
     const nearest=((Math.round(-pos/step)%cards.length)+cards.length)%cards.length;
-    if(nearest!==index||!count.textContent){index=nearest;count.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;}
+    if(count&&(nearest!==index||!count.textContent)){index=nearest;count.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;}
   }
   function tick(time){
     frame=0;const dt=Math.min(40,time-(last||time));last=time;
@@ -82,8 +82,8 @@
   }
   function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
   function move(direction){velocity=0;target=Math.round((target??pos)/step)*step-direction*step;lastManual=performance.now();if(reduced.matches){pos=target;target=null;render();}else schedule();}
-  section.querySelector('.bend-prev').addEventListener('click',()=>move(-1));section.querySelector('.bend-next').addEventListener('click',()=>move(1));
-  pause.addEventListener('click',()=>{paused=!paused;velocity=0;target=null;syncPause();syncPreviews();schedule();});
+  section.querySelector('.bend-prev')?.addEventListener('click',()=>move(-1));section.querySelector('.bend-next')?.addEventListener('click',()=>move(1));
+  pause?.addEventListener('click',()=>{paused=!paused;velocity=0;target=null;syncPause();syncPreviews();schedule();});
   rail.addEventListener('pointerdown',event=>{
     if(event.button!==0||pointer!==null||event.target.closest('button,a'))return;
     pointer=event.pointerId;px=startX=event.clientX;py=startY=event.clientY;prevTime=performance.now();velocity=0;target=null;rail.classList.add('is-dragging');

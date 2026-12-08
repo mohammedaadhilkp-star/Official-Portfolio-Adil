@@ -19,9 +19,9 @@
   const dotButtons=cards.map((card,i)=>{
     const button=document.createElement('button');button.type='button';
     button.setAttribute('aria-label',`Show review ${i+1} from ${card.querySelector('.review-riff-author p').textContent}`);
-    button.addEventListener('click',()=>go(i,true));dots.append(button);return button;
+    button.addEventListener('click',()=>go(i,true));dots?.append(button);return button;
   });
-  function syncPause(){pause.textContent=userPaused?'Play autoplay':'Pause autoplay';pause.setAttribute('aria-pressed',String(userPaused));}
+  function syncPause(){if(!pause)return;pause.textContent=userPaused?'Play autoplay':'Pause autoplay';pause.setAttribute('aria-pressed',String(userPaused));}
   function stop(){cancelAnimationFrame(frame);frame=0;lastTime=0;}
   function canCruise(){return !reduced.matches&&!userPaused&&!hover&&!focus&&pointer===null;}
   function schedule(){
@@ -49,7 +49,7 @@
       card.setAttribute('aria-label',`Review ${i+1} of ${cards.length}`);
     });
     dotButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    count.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
+    if(count)count.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
   }
   function layout(){
     pitch=cards[0].offsetWidth*(stage.clientWidth<700?.82:.84);
@@ -65,7 +65,7 @@
     schedule();
   }
   prev.addEventListener('click',()=>go(index-1,true));next.addEventListener('click',()=>go(index+1,true));
-  pause.addEventListener('click',()=>{userPaused=!userPaused;if(userPaused){target=null;stop();}syncPause();schedule();});
+  pause?.addEventListener('click',()=>{userPaused=!userPaused;if(userPaused){target=null;stop();}syncPause();schedule();});
   stage.addEventListener('wheel',event=>{
     // Trackpad sideways gestures move the rail; vertical scroll and pinch zoom stay native.
     if(event.ctrlKey||pointer!==null||!pitch)return;
@@ -118,7 +118,7 @@
   section.addEventListener('focusout',()=>{queueMicrotask(()=>{focus=section.contains(document.activeElement);schedule();});});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule();});
   reduced.addEventListener('change',()=>{if(reduced.matches){userPaused=true;if(target!==null){position=target;target=null;}stop();render();}syncPause();schedule();});
-  section.classList.add('is-enhanced','is-continuous');section.querySelector('.reviews-riff-arrows').hidden=false;section.querySelector('.reviews-riff-bottom').hidden=false;
+  section.classList.add('is-enhanced','is-continuous');section.querySelector('.reviews-riff-arrows').hidden=false;
   if('ResizeObserver' in window){const resize=new ResizeObserver(layout);resize.observe(stage);cards.forEach(card=>resize.observe(card));}else addEventListener('resize',layout);
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)schedule();else stop();},{threshold:.15}).observe(section);
   else {visible=true;schedule();}
