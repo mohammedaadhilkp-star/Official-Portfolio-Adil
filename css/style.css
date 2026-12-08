@@ -3251,8 +3251,8 @@ body.services-page { padding-top: 0; }
 @media(max-width:950px){.global-section{width:calc(100% - 40px);padding:55px 0;border-radius:32px}.global-layout{grid-template-columns:1fr 1fr;gap:0}.global-copy h2{font-size:clamp(38px,5vw,58px)}.global-copy .eyebrow{font-size:12px}.global-drag-help{left:0;font-size:12px}.global-motion{right:0;font-size:12px}}
 @media(max-width:750px){.global-section{width:calc(100% - 24px);margin:24px auto 36px;padding:40px 0 30px;border-radius:28px}.global-section .wrap{width:calc(100% - 40px)}.global-layout{grid-template-columns:1fr;gap:24px}.global-copy{padding:0}.global-copy .eyebrow{margin-bottom:24px;max-width:300px}.global-copy h2{font-size:clamp(42px,8vw,60px)}.global-description{max-width:510px}.global-visual{width:110%;max-width:620px;margin:0 -5%;aspect-ratio:1}.global-cta{font-size:14px}.global-drag-help{bottom:0;left:8px}.global-motion{bottom:0;right:8px}}
 
-/* Text FX: preserve typography and wrapping; animate only during entry. */
-text-fx-word{display:inline-block;vertical-align:baseline;transform-origin:50% 100%;text-decoration:inherit}
+/* Text FX: pre-arm offscreen text without changing its wrapping or paint. */
+.text-fx-pending{opacity:0}
 @media(prefers-reduced-motion:reduce){.text-fx,text-fx-word{animation:none!important;transition:none!important;filter:none!important;transform:none!important;opacity:1!important}}
 
 /* CMS Bend-inspired video rail: projected cylindrical card edges. */

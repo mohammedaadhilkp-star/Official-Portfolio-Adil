@@ -62,7 +62,7 @@ if ('IntersectionObserver' in window) {
    if(frame)animations.set(frame,frame.animate([{clipPath:'inset(15% 9% 15% 9% round 32px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)'}],{duration:1100,easing:'cubic-bezier(.18,.7,.25,1)'}));
   } else if(!entry.isIntersecting&&entry.boundingClientRect.top>innerHeight){animations.get(entry.target)?.cancel();animations.delete(entry.target);entry.target.dataset.revealed='false';}
  }),{threshold:.10,rootMargin:'0px 0px -30px 0px'});
- document.querySelectorAll('.journey-card,.growth-profile-card,.growth-strategy-card,,.growth-service-row,,.accordion details,.milestone,.project,.about-section>div,,.service-grid article,.service-detail-card,,,.numbers-strip,.tools-section,,.process-card,.focus-card,.skills-block,.cred-card,.contact-info-card,.contact-form-card').forEach(el=>observer.observe(el));
+ document.querySelectorAll('.journey-card,.growth-profile-card,.growth-strategy-card,.growth-service-row,.accordion details,.milestone,.project,.about-section>div,.service-grid article,.service-detail-card,.numbers-strip,.tools-section,.process-card,.focus-card,.skills-block,.cred-card,.contact-info-card,.contact-form-card').forEach(el=>observer.observe(el));
  reduced.addEventListener('change',()=>{if(reduced.matches){animations.forEach(a=>a.cancel());animations.clear();}});
 }
 
