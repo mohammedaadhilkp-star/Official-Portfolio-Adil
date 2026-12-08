@@ -3323,3 +3323,9 @@ text-fx-word{display:inline-block;vertical-align:baseline;transform-origin:50% 1
 .is-single-review .review-riff-quote{font-size:clamp(19px,2.1vw,27px);line-height:1.6;letter-spacing:-.025em}
 .is-single-review .review-riff-top{font-size:13px;margin-bottom:26px}.is-single-review .review-riff-author{padding-top:32px}.is-single-review .review-riff-author small{font-size:12px}
 @media(max-width:700px){.is-single-review .reviews-riff-stage{width:calc(100% - 40px);margin-top:28px}.is-single-review .review-riff-card{padding:26px;border-radius:22px}}
+
+/* Uniform review dimensions with space reserved for every author. */
+.reviews-riff-section:not(.is-single-review) .review-riff-card{height:420px;min-height:420px;padding:30px;box-sizing:border-box}
+.reviews-riff-section:not(.is-single-review) .review-riff-quote{font-size:20px;line-height:1.5}
+.reviews-riff-section:not(.is-single-review) .review-riff-author{flex-shrink:0;padding-top:24px}
+@media(max-width:700px){.reviews-riff-section:not(.is-single-review) .review-riff-card{height:440px;min-height:440px;padding:24px}.reviews-riff-section:not(.is-single-review) .review-riff-quote{font-size:17px;line-height:1.5}}
