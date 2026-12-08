@@ -14,30 +14,7 @@
   navigation.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  // Same word-by-word blur, lift and stagger as the homepage.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const headings = document.querySelectorAll('.split-blur');
-  headings.forEach(heading => {
-    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    let index = 0;
-    nodes.forEach(node => {
-      const fragment = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(word => {
-        if (!word.trim()) { fragment.append(document.createTextNode(word)); return; }
-        const span = document.createElement('span'); span.className = 'split-word';
-        span.textContent = word; span.style.setProperty('--w-idx', index++); fragment.append(span);
-      });
-      node.replaceWith(fragment);
-    });
-  });
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('js');
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); observer.unobserve(entry.target); }
-    }), { threshold: .12 });
-    headings.forEach(heading => observer.observe(heading));
-  } else headings.forEach(heading => heading.classList.add('is-revealed'));
+  // Scroll text entrances are shared through text-fx.js.
 
   const enquiry = document.getElementById('project-enquiry');
   document.getElementById('enquiry-whatsapp').hidden = false;

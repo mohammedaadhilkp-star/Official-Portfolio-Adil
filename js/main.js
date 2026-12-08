@@ -62,7 +62,7 @@ if ('IntersectionObserver' in window) {
    if(frame)animations.set(frame,frame.animate([{clipPath:'inset(15% 9% 15% 9% round 32px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)'}],{duration:1100,easing:'cubic-bezier(.18,.7,.25,1)'}));
   } else if(!entry.isIntersecting&&entry.boundingClientRect.top>innerHeight){animations.get(entry.target)?.cancel();animations.delete(entry.target);entry.target.dataset.revealed='false';}
  }),{threshold:.10,rootMargin:'0px 0px -30px 0px'});
- document.querySelectorAll('.journey-card,.growth-profile-card,.growth-strategy-card,.growth-intro-stack,.growth-services-header,.growth-service-row,.intro-layout,.section-heading,.accordion details,.milestone,.project,.about-section>div,.contact-section,.service-grid article,.service-detail-card,.page-intro,.footer,.numbers-strip,.tools-section,.faq-section,.process-card,.focus-card,.skills-block,.cred-card,.contact-info-card,.contact-form-card').forEach(el=>observer.observe(el));
+ document.querySelectorAll('.journey-card,.growth-profile-card,.growth-strategy-card,,.growth-service-row,,.accordion details,.milestone,.project,.about-section>div,,.service-grid article,.service-detail-card,,,.numbers-strip,.tools-section,,.process-card,.focus-card,.skills-block,.cred-card,.contact-info-card,.contact-form-card').forEach(el=>observer.observe(el));
  reduced.addEventListener('change',()=>{if(reduced.matches){animations.forEach(a=>a.cancel());animations.clear();}});
 }
 
@@ -253,82 +253,7 @@ if (filterChips.length && projectCards.length) {
   }
 })();
 
-// ==========================================================================
-// GSAP SPLITTEXT STAGGER BLUR REVEAL
-// ==========================================================================
-function initSplitTextBlur() {
-  const splitElements = document.querySelectorAll('.split-blur');
-  if (!splitElements.length) return;
-
-  splitElements.forEach(el => {
-    if (el.dataset.splitDone) return;
-    el.dataset.splitDone = 'true';
-
-    function processNode(node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        const text = node.textContent;
-        if (!text.trim()) return document.createTextNode(text);
-        const fragment = document.createDocumentFragment();
-        const parts = text.split(/(\s+)/);
-        parts.forEach(part => {
-          if (!part.trim()) {
-            fragment.appendChild(document.createTextNode(part));
-          } else {
-            const span = document.createElement('span');
-            span.className = 'split-word';
-            span.textContent = part;
-            fragment.appendChild(span);
-          }
-        });
-        return fragment;
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        const clone = node.cloneNode(false);
-        node.childNodes.forEach(child => {
-          const res = processNode(child);
-          if (res) clone.appendChild(res);
-        });
-        return clone;
-      }
-      return node.cloneNode(true);
-    }
-
-    const fragment = document.createDocumentFragment();
-    el.childNodes.forEach(child => {
-      const res = processNode(child);
-      if (res) fragment.appendChild(res);
-    });
-    el.innerHTML = '';
-    el.appendChild(fragment);
-
-    const words = el.querySelectorAll('.split-word');
-    words.forEach((w, idx) => {
-      w.style.setProperty('--w-idx', idx);
-    });
-  });
-
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -30px 0px'
-    });
-
-    splitElements.forEach(el => revealObserver.observe(el));
-  } else {
-    splitElements.forEach(el => el.classList.add('is-revealed'));
-  }
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSplitTextBlur);
-} else {
-  initSplitTextBlur();
-}
+// Shared text entrances are handled by text-fx.js.
 
 // Reels filter pills
 const reelFilterBtns = document.querySelectorAll('.reel-filter-btn');
@@ -390,43 +315,7 @@ if (reelFilterBtns.length) {
   }
 })();
 
-// Keep the moving video ribbon curved relative to the viewport center.
-(function initCurvedVideoRibbon() {
-  const section = document.querySelector('#videos');
-  if (!section || reduced.matches) return;
-  const cards = [...section.querySelectorAll('.reel-card')];
-  let frame = 0;
-  let visible = false;
-  function draw() {
-    frame = 0;
-    if (!visible || reduced.matches) return;
-    const width = section.clientWidth;
-    const bounds = section.getBoundingClientRect();
-    const depth = width < 600 ? 30 : 38;
-    const rectangles = cards.map(card => card.getBoundingClientRect());
-    cards.forEach((card, index) => {
-      // Keep the curve fixed to the viewport as the track slides through it.
-      const rect = rectangles[index];
-      const x = Math.max(-1, Math.min(1, (rect.left + rect.width / 2 - bounds.left - width / 2) / (width / 2)));
-      card.style.setProperty('--arc-offset', `${depth * (1 - 2 * x * x)}px`);
-      card.style.setProperty('--arc-turn', `${-x * 24}deg`);
-    });
-    frame = requestAnimationFrame(draw);
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      if (visible && !frame) frame = requestAnimationFrame(draw);
-      else if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; }
-    }).observe(section);
-  } else { visible = true; frame = requestAnimationFrame(draw); }
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      cancelAnimationFrame(frame); frame = 0;
-      cards.forEach(card => { card.style.removeProperty('--arc-offset'); card.style.removeProperty('--arc-turn'); });
-    } else if (visible && !frame) frame = requestAnimationFrame(draw);
-  });
-})();
+// The video carousel is handled by video-carousel.js.
 
 // Reveal every available FAQ using the reference's overview action.
 document.querySelector('.faq-expand-all')?.addEventListener('click', () => {
@@ -434,4 +323,4 @@ document.querySelector('.faq-expand-all')?.addEventListener('click', () => {
   document.querySelector('.faq-v2-accordion')?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
 });
 
-(function(){const map=document.querySelector('.journey-map');if(!map)return;let pending=false;function update(){pending=false;const r=map.getBoundingClientRect();map.style.setProperty('--journey-progress',reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)));}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();})();
+// Experience path progress is maintained independently in journey.js.

@@ -7,7 +7,7 @@
  const projects=[...document.querySelectorAll('.project-art')];
  const projectSections=[...document.querySelectorAll('.projects-section')];
  const contacts=[...document.querySelectorAll('.contact-section')];
- const wordHeadings=[...document.querySelectorAll('.word-reveal')];
+ const wordHeadings=[]; // Text entrances are owned by text-fx.js.
  for(const heading of wordHeadings){for(const node of [...heading.childNodes]){if(node.nodeType!==3)continue;const fragment=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim()){fragment.append(document.createTextNode(word));return;}const span=document.createElement('span');span.className='word';span.textContent=word;fragment.append(span);});node.replaceWith(fragment);}}
  let frame=0,running=false,heroVisible=true,lastTime=0,marquee=0,lastY=scrollY,velocity=0,stripeGlow=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
