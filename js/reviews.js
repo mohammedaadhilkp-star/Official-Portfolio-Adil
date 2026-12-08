@@ -13,7 +13,7 @@
   const prev=section.querySelector('.reviews-prev'),next=section.querySelector('.reviews-next');
   const dots=section.querySelector('.reviews-riff-dots'),count=section.querySelector('.reviews-riff-count');
   const pause=section.querySelector('.reviews-riff-pause'),status=section.querySelector('.reviews-riff-status');
-  let index=0,frame=0,lastTime=0,position=0,target=null,pitch=0,visible=false,hover=false,focus=false,userPaused=reduced.matches;
+  let index=0,frame=0,lastTime=0,position=0,target=null,pitch=0,visible=false,hover=false,focus=false,userPaused=true;
   let pointer=null,startX=0,startY=0,lastX=0,lastY=0,suppressClick=false,dragging=false,dragPosition=0,dragVelocity=0,dragTime=0;
   const wrap=n=>((n%cards.length)+cards.length)%cards.length;
   const dotButtons=cards.map((card,i)=>{
