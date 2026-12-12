@@ -10,6 +10,21 @@
   let visible=false,paused=reduced.matches,hover=false,focused=false,pointer=null,px=0,py=0,startX=0,startY=0,prevTime=0,lastManual=0;
   let index=0,opener=null,lastScrollProgress=null;
   const previews=cards.map((card,i)=>({video:card.querySelector('.bend-local-preview'),index:i,playing:false})).filter(item=>item.video);
+  // Buffer the HD story shortly before the carousel enters view.
+  // The hero loads first; playback still waits until the card is visible.
+  const storyPreview = rail.querySelector('video[data-src*="urbanhub-story"]');
+  if (storyPreview) {
+    const warmup = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || navigator.connection?.saveData || reduced.matches) return;
+      if (!storyPreview.getAttribute('src')) {
+        storyPreview.preload = 'auto';
+        storyPreview.src = storyPreview.dataset.src;
+        storyPreview.load();
+      }
+      warmup.disconnect();
+    }, { rootMargin: '500px 0px' });
+    warmup.observe(rail);
+  }
   function syncPreviews(){
     previews.forEach(item=>{
       const {video}=item;

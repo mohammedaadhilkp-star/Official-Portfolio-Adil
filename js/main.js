@@ -177,7 +177,7 @@ if (filterChips.length && projectCards.length) {
     });
 
     // Scroll spy for single-page portfolio
-    const sectionIds = ['work', 'services', 'journey', 'about', 'contact'];
+    const sectionIds = ['services', 'about', 'work', 'journey', 'contact'];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
     function updateScrollSpy() {
