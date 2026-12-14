@@ -41,12 +41,20 @@
       const sectionTop = scrollY + section.getBoundingClientRect().top;
       if (scrollY > sectionTop) {
         const oldHeight = section.offsetHeight;
+        const oldScrollY = scrollY;
+        const belowShowcase = section.getBoundingClientRect().bottom <= 0;
+        const followingSection = section.nextElementSibling;
+        const anchorTop = followingSection?.getBoundingClientRect().top;
         returnMode = true;
         section.style.height = '100vh';
         const removedHeight = oldHeight - section.offsetHeight;
-        const nextY = Math.max(sectionTop, scrollY - removedHeight);
-        previousScrollY = nextY;
+        // Measure the actual shift: browser scroll anchoring may already have
+        // compensated for the height change. Never subtract that distance twice.
+        const nextY = belowShowcase && followingSection
+          ? scrollY + followingSection.getBoundingClientRect().top - anchorTop
+          : Math.max(sectionTop, oldScrollY - removedHeight);
         scrollTo({ top: nextY, behavior: 'instant' });
+        previousScrollY = scrollY;
       }
     }
     if (returnMode) return;

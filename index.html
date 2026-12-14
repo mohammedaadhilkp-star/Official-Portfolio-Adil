@@ -24,7 +24,7 @@
 
   <link rel="preload" as="image" href="assets/hero-background.jpg" type="image/jpeg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=83">
+  <link rel="stylesheet" href="css/style.css?v=96">
   <script defer src="/js/text-fx.js?v=4"></script>
 
 
@@ -281,51 +281,23 @@
         </h2>
       </div>
 
-      <div class="bento-grid">
-        <!-- Main Dark Bento Card -->
-        <article class="bento-card-main">
-          <div class="bento-topline"><span class="bento-tag">HEADLINE STAT</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9M14 6h7v7"/></svg></div>
-          <p class="bento-desc">AI-driven performance marketer in Kerala turning ₹70k in ad spend into ₹80lakh in revenue. 150K followers in a month. Real strategy, measurable growth, zero fluff.</p>
-          <div class="bento-main-result">
-            <div class="bento-stat-giant">₹80Lakh</div>
-            <div class="bento-result-footer">
-              <div><p class="bento-revenue-label">Revenue generated</p>
-              <p class="bento-stat-sub">From just ₹70k in ad spend across performance campaigns.</p></div>
-              <a href="#work" class="bento-breakdown-btn">SEE BREAKDOWN<span class="breakdown-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-            </div>
-          </div>
+      <div class="results-grid" data-text-fx="off">
+        <article class="result-card result-revenue">
+          <p class="result-number">₹80Lakh</p>
+          <div class="result-copy"><h3>Revenue generated</h3><p>From ₹70k in ad spend across performance campaigns.</p><a href="#work" class="result-link">Explore the work <span aria-hidden="true">↗</span></a></div>
         </article>
-
-        <!-- Right Stack -->
-        <div class="bento-stack">
-          <!-- Card 2: Electric Blue -->
-          <article class="bento-card-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <div class="card-stat">50+</div>
-            <div class="card-label">Projects delivered</div>
-            <div class="card-sub">Delivered 50+ projects across diverse industries, serving clients throughout India and the UAE.</div>
-          </article>
-
-          <!-- Card 3: Cyan -->
-          <article class="bento-card-cyan">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/></svg>
-            <div class="card-stat">500+</div>
-            <div class="card-label">Leads</div>
-            <div class="card-sub">Meta ads + organic across platforms</div>
-          </article>
-
-          <!-- Card 4: Light -->
-          <article class="bento-card-light">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <div class="card-stat">2,000+</div>
-            <div class="card-label">Marketers mentored</div>
-            <div class="card-sub">From students to solopreneurs</div>
-          </article>
-          <article class="bento-card-followers">
-            <div class="card-stat">150K</div>
-            <div class="card-label">Followers in a month</div>
+        <div class="results-middle">
+          <article class="result-projects"><div><h3>Projects delivered</h3><p>Across India and the UAE</p></div><span class="result-badge"><span class="result-project-count">50+</span><span class="result-project-unit"> projects</span></span></article>
+          <article class="result-card result-mentored">
+            <p class="result-number">2,000+</p>
+            <div class="result-copy"><h3>Marketers mentored</h3><p>Helping students and solopreneurs put their skills to work.</p></div>
           </article>
         </div>
+        <article class="result-card result-leads">
+          <p class="result-number">500+</p>
+          <div class="result-copy"><h3>Leads generated</h3><p>Through Meta ads and organic content across platforms.</p><div class="result-followers"><strong>150K</strong><span>followers in a month</span></div></div>
+        </article>
+        <article class="result-card result-followers-mobile"><p class="result-number">150K</p><div class="result-copy"><h3>Followers in a month</h3></div></article>
       </div>
 
       <p class="proof-signoff">Worlds first all in one digital marketer with 2+ years of experience</p>
@@ -441,11 +413,11 @@
     </figure>
     <div class="about-studio-copy">
       <p class="eyebrow">A LITTLE ABOUT ME</p>
-      <h2 id="about-bento-title">Hi, I’m Adil.<br>A marketer with<br>a creative side.</h2>
-      <p class="about-studio-intro">I like figuring out what makes a business stand out. Then finding the right way to show it.</p>
-      <p>Based in Kannur, Kerala, I work across digital marketing, design, websites and video. Some days that means planning an ad campaign. Other days, it’s editing a reel, building a website or bringing a story to life with AI video.</p>
+      <h2 id="about-bento-title">World’s first<br>all-in-one<br>digital marketer.</h2>
+      <p class="about-studio-intro">Hi, I’m Adil. I bring the strategy, the creative work and the technical skills together, so you have one person who knows your brand from the first idea to the final launch.</p>
+      <p>Based in Kannur, Kerala, I work as an all-in-one digital marketer across paid ads, SEO, social media, branding, websites and AI video. I plan the campaign, create the content and build the pages that turn interest into enquiries.</p>
       <p>Whatever the project, I start by listening. I want to understand your business, make the work feel like you, and create something you’re proud to put out into the world.</p>
-      <div class="about-studio-signoff"><a class="button" href="/contact/">Let’s talk about your idea <span aria-hidden="true">↗</span></a><span><i aria-hidden="true"></i> From Kerala, working worldwide</span></div>
+      <div class="about-studio-signoff"><a class="button" href="/contact/">Let’s talk about your idea <span aria-hidden="true">↗</span></a><span><i aria-hidden="true"></i> From India, working worldwide</span></div>
     </div>
   </div>
   <div class="about-tools">
@@ -555,11 +527,20 @@
         <div class="bend-dialog-player"></div>
         <a class="bend-instagram-link" href="https://www.instagram.com/reel/Dfz0Ap3MI0T/" target="_blank" rel="noopener noreferrer">Watch this reel on Instagram</a>
       </dialog>
-      <div class="video-capabilities" aria-label="Creative capabilities">
-        <span><i aria-hidden="true">▶</i>AI Video Creation</span><b aria-hidden="true">◆</b>
-        <span><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 19 8-14 10 9"/></svg></i>Motion Graphics</span><b aria-hidden="true">◆</b>
-        <span><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 20v-6M12 20V9M19 20V3"/></svg></i>Growth Marketing</span>
-      </div>
+      <ul class="creative-capabilities" aria-label="Creative capabilities" data-text-fx="off">
+        <li class="creative-capability capability-video">
+          <div class="capability-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></div>
+          <div class="capability-copy"><h3>AI Video Creation</h3></div>
+        </li>
+        <li class="creative-capability capability-motion">
+          <div class="capability-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(25 12 12)"/><path d="M3 9a9 9 0 0 1 14-5M21 15a9 9 0 0 1-14 5M3 4v5h5M21 20v-5h-5"/></svg></div>
+          <div class="capability-copy"><h3>Motion Graphics</h3></div>
+        </li>
+        <li class="creative-capability capability-growth">
+          <div class="capability-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M10 20V9M16 20v-5M3 8l6-4 6 5 6-6M16 3h5v5"/></svg></div>
+          <div class="capability-copy"><h3>Growth Marketing</h3></div>
+        </li>
+      </ul>
     </section>
 
 <section class="global-section" id="worldwide" aria-labelledby="global-title">
@@ -942,10 +923,10 @@
       <div class="footer-giant-watermark" aria-hidden="true">Mohammed Adil<span class="footer-name-highlight">Mohammed Adil</span></div>
     </div>
   </footer>
-  <script defer src="js/reviews.js?v=11"></script>
+  <script defer src="js/reviews.js?v=12"></script>
   <script defer src="js/work-gallery.js?v=9"></script>
   <script defer src="js/featured-projects.js?v=1"></script>
-  <script defer src="js/services.js?v=1"></script>
+  <script defer src="js/services.js?v=2"></script>
   <script defer src="js/enquiry.js?v=2"></script>
   <script defer src="/js/footer-glow.js?v=1"></script>
   <script defer src="js/globe.js?v=6"></script>
