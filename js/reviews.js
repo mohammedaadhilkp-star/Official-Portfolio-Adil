@@ -9,7 +9,6 @@
   section.classList.remove('is-single-review');
   section.setAttribute('aria-roledescription','carousel');
   stage.tabIndex=0;stage.setAttribute('aria-label','Reviews. Drag left or right, scroll sideways with two fingers, or use arrow keys.');
-  const mobile=matchMedia('(max-width: 700px)');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const prev=section.querySelector('.reviews-prev'),next=section.querySelector('.reviews-next');
   const dots=section.querySelector('.reviews-riff-dots'),count=section.querySelector('.reviews-riff-count');
@@ -24,7 +23,7 @@
   });
   function syncPause(){if(!pause)return;pause.textContent=userPaused?'Play autoplay':'Pause autoplay';pause.setAttribute('aria-pressed',String(userPaused));}
   function stop(){cancelAnimationFrame(frame);frame=0;lastTime=0;}
-  function canCruise(){return !mobile.matches&&!reduced.matches&&!userPaused&&!hover&&!focus&&pointer===null;}
+  function canCruise(){return !reduced.matches&&!userPaused&&!hover&&!focus&&pointer===null;}
   function schedule(){
     if(!frame&&visible&&!document.hidden&&(target!==null||canCruise()))frame=requestAnimationFrame(tick);
   }
@@ -40,13 +39,6 @@
   function render(){
     index=wrap(Math.round(position));
     cards.forEach((card,i)=>{
-      if(mobile.matches){
-        card.style.transform='none';card.style.zIndex='auto';card.style.opacity='1';
-        card.style.visibility='visible';card.style.pointerEvents='auto';
-        card.classList.toggle('is-active',i===index);card.removeAttribute('aria-hidden');
-        card.setAttribute('aria-label',`Review ${i+1} of ${cards.length}`);
-        return;
-      }
       let delta=wrap(i-position);if(delta>cards.length/2)delta-=cards.length;
       const distance=Math.abs(delta),shown=distance<=3;
       const scale=1-Math.min(distance,2.5)*.12;
@@ -61,25 +53,12 @@
   }
   function layout(){
     pitch=cards[0].offsetWidth*(stage.clientWidth<700?.82:.84);
-    stage.style.height=mobile.matches?'auto':`${Math.max(...cards.map(card=>card.offsetHeight))+130}px`;
+    stage.style.height=`${Math.max(...cards.map(card=>card.offsetHeight))+130}px`;
     render();
-    if(mobile.matches)stage.scrollLeft=cards[index].offsetLeft-cards[0].offsetLeft;
   }
-  stage.addEventListener('scroll',()=>{
-    if(!mobile.matches)return;
-    const first=cards[0].offsetLeft;
-    index=cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-first-stage.scrollLeft)<Math.abs(cards[best].offsetLeft-first-stage.scrollLeft)?i:best,0);
-    position=index;target=null;render();
-  },{passive:true});
-  mobile.addEventListener('change',()=>{stop();target=null;stage.scrollLeft=0;layout();schedule();});
   function go(destination,manual){
     const selected=wrap(destination);
     let distance=wrap(selected-position);if(distance>cards.length/2)distance-=cards.length;
-    if(mobile.matches){
-      stage.scrollTo({left:cards[selected].offsetLeft-cards[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
-      if(status)status.textContent=`Review ${selected+1} of ${cards.length}.`;
-      return;
-    }
     target=position+distance;
     if(manual){userPaused=true;syncPause();const name=cards[selected].querySelector('.review-riff-author p').textContent;status.textContent=`Review ${selected+1} of ${cards.length}, ${name}.`;}
     if(reduced.matches){position=target;target=null;render();}
@@ -89,7 +68,7 @@
   pause?.addEventListener('click',()=>{userPaused=!userPaused;if(userPaused){target=null;stop();}syncPause();schedule();});
   stage.addEventListener('wheel',event=>{
     // Trackpad sideways gestures move the rail; vertical scroll and pinch zoom stay native.
-    if(mobile.matches||event.ctrlKey||pointer!==null||!pitch)return;
+    if(event.ctrlKey||pointer!==null||!pitch)return;
     const sideways=event.deltaX||(event.shiftKey?event.deltaY:0);
     if(!sideways||(!event.shiftKey&&Math.abs(event.deltaX)<=Math.abs(event.deltaY)))return;
     event.preventDefault();
@@ -102,7 +81,7 @@
   });
   cards.forEach((card,i)=>card.addEventListener('click',()=>{if(!suppressClick&&i!==index)go(i,true);}));
   stage.addEventListener('pointerdown',event=>{
-    if(mobile.matches||event.button!==0||pointer!==null||!pitch)return;
+    if(event.button!==0||pointer!==null||!pitch)return;
     pointer=event.pointerId;startX=lastX=event.clientX;startY=lastY=event.clientY;
     dragging=false;dragPosition=position;dragVelocity=0;dragTime=performance.now();target=null;stop();
   });
@@ -124,7 +103,14 @@
     const moved=dragging;pointer=null;dragging=false;stage.classList.remove('is-dragging');
     if(moved){
       const momentum=event.type==='pointerup'&&!reduced.matches&&performance.now()-dragTime<100?dragVelocity*180:0;
-      target=Math.round(position+momentum);
+      if(matchMedia('(max-width: 700px)').matches){
+        // Keep the original fan layout and settle one card per deliberate swipe.
+        const travel=position-dragPosition;
+        const direction=Math.abs(travel)>.12?Math.sign(travel):Math.abs(dragVelocity)>.0008?Math.sign(dragVelocity):0;
+        target=Math.round(dragPosition)+direction;
+        userPaused=true;syncPause();
+        if(status)status.textContent=`Review ${wrap(target)+1} of ${cards.length}.`;
+      }else target=Math.round(position+momentum);
       if(reduced.matches){position=target;target=null;render();}
       setTimeout(()=>{suppressClick=false;},0);
     }

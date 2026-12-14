@@ -3533,32 +3533,3 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
  .capability-copy h3{font-size:12px;line-height:1.4;max-width:82px}
 }
 @media(max-width:360px){.creative-capabilities{gap:8px}.creative-capability{gap:5px}.capability-copy h3{font-size:11px}.capability-icon svg{width:15px;height:15px}}
-
-/* Native swipe rail on mobile, with the next review visible at the edge. */
-@media (max-width: 700px) {
-  .reviews-riff-section.is-enhanced:not(.is-single-review) .reviews-riff-stage {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding: 20px;
-    height: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    touch-action: pan-x pan-y pinch-zoom;
-    overscroll-behavior-x: contain;
-    cursor: auto;
-  }
-  .reviews-riff-section.is-enhanced:not(.is-single-review) .review-riff-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    flex: 0 0 min(380px, calc(100vw - 64px));
-    width: min(380px, calc(100vw - 64px));
-    height: auto;
-    min-height: 440px;
-    scroll-snap-align: start;
-    transition: none;
-    will-change: auto;
-    user-select: text;
-  }
-}
