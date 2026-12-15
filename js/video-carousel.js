@@ -10,9 +10,9 @@
   let visible=false,paused=reduced.matches,hover=false,focused=false,pointer=null,px=0,py=0,startX=0,startY=0,prevTime=0,lastManual=0;
   let index=0,opener=null,lastScrollProgress=null;
   const previews=cards.map((card,i)=>({video:card.querySelector('.bend-local-preview'),index:i,playing:false})).filter(item=>item.video);
-  // Buffer the HD story shortly before the carousel enters view.
+  // Buffer the opening preview shortly before the carousel enters view.
   // The hero loads first; playback still waits until the card is visible.
-  const storyPreview = rail.querySelector('video[data-src*="urbanhub-story"]');
+  const storyPreview = previews[0]?.video;
   if (storyPreview) {
     const warmup = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || navigator.connection?.saveData || reduced.matches) return;
@@ -28,12 +28,15 @@
   function syncPreviews(){
     previews.forEach(item=>{
       const {video}=item;
-      const nearCentre=step>0&&Math.abs(wrap(item.index*step+pos,cards.length*step))<step;
+      const nearCentre=step>0&&Math.abs(wrap(item.index*step+pos,cards.length*step))<step*(width<650?.75:1.25);
       const shouldPlay=visible&&!document.hidden&&!dialog.open&&!paused&&!reduced.matches&&!navigator.connection?.saveData&&nearCentre;
       if(shouldPlay&&!item.playing&&!item.blocked){
         item.playing=true;video.muted=true;
         if(!video.getAttribute('src'))video.src=video.dataset.src;
-        video.play().catch(()=>{item.playing=false;item.blocked=true;});
+        video.play().catch(error=>{
+          if(error.name==='AbortError'||!item.playing)return;
+          item.playing=false;item.blocked=true;
+        });
       }else if(!shouldPlay){if(item.playing)video.pause();item.playing=false;item.blocked=false;}
     });
   }
@@ -49,8 +52,9 @@
     lastScrollProgress=scrollProgress();render();schedule();
   }
   function scrollProgress(){
-    const rect=section.getBoundingClientRect();
-    return Math.max(0,Math.min(1,(innerHeight-rect.top)/Math.max(1,innerHeight+rect.height)));
+    const rect=rail.getBoundingClientRect();
+    // Keep the opening character centered until the rail passes mid-screen.
+    return Math.max(0,(innerHeight-2*rect.top-rect.height-40)/(innerHeight+rect.height));
   }
   function onPageScroll(){
     const progress=scrollProgress();
@@ -58,7 +62,7 @@
     lastScrollProgress=progress;
     if(!visible||paused||reduced.matches||dialog.open||pointer!==null)return;
     // Moving down the section advances the reel belt; moving up reverses it.
-    pos-=delta*step*5;velocity=0;target=null;lastManual=performance.now();schedule();
+    pos-=delta*step*2;velocity=0;target=null;lastManual=performance.now();schedule();
   }
   addEventListener('scroll',onPageScroll,{passive:true});
   function project(along){const angle=along/radius,z=radius*(Math.cos(angle)-1),scale=focal/(focal-z);return {x:width/2+radius*Math.sin(angle)*scale,k:scale};}
@@ -90,10 +94,10 @@
         if(reduced.matches||Math.abs(distance)<.25){pos=target;target=null;velocity=0;}
         else pos+=distance*(1-Math.pow(.78,dt/16.67));
       }else if(Math.abs(velocity)>.005&&!reduced.matches){pos+=velocity*dt;velocity*=Math.pow(.92,dt/16.67);if(Math.abs(velocity)<=.005)target=Math.round(pos/step)*step;}
-      else if(!paused&&!reduced.matches&&!hover&&!focused&&!dialog.open&&time-lastManual>1600)pos-=dt*.04;
+      else if(!paused&&!reduced.matches&&!hover&&!focused&&!dialog.open&&lastScrollProgress>0&&time-lastManual>1600)pos-=dt*.04;
     }
     render();
-    if(visible&&!document.hidden&&(target!==null||Math.abs(velocity)>.005||(!paused&&!reduced.matches&&!hover&&!focused&&!dialog.open)))schedule();
+    if(visible&&!document.hidden&&(target!==null||Math.abs(velocity)>.005||(lastScrollProgress>0&&!paused&&!reduced.matches&&!hover&&!focused&&!dialog.open)))schedule();
   }
   function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
   function move(direction){velocity=0;target=Math.round((target??pos)/step)*step-direction*step;lastManual=performance.now();if(reduced.matches){pos=target;target=null;render();}else schedule();}
@@ -106,7 +110,11 @@
   rail.addEventListener('pointermove',event=>{
     if(event.pointerId!==pointer)return;
     const now=performance.now(),dx=event.clientX-px;
-    if(Math.abs(event.clientX-startX)>Math.abs(event.clientY-startY)&&Math.abs(event.clientX-startX)>8)rail.setPointerCapture(pointer);
+    if(!rail.hasPointerCapture(pointer)||px===startX){
+      const distance=Math.abs(event.clientX-startX);
+      if(distance<=8||distance<=Math.abs(event.clientY-startY))return;
+      rail.setPointerCapture(pointer);
+    }
     pos+=dx;velocity=reduced.matches?0:Math.max(-2,Math.min(2,dx/Math.max(8,now-prevTime)));
     px=event.clientX;py=event.clientY;prevTime=now;lastManual=now;render();
   });
@@ -135,7 +143,7 @@
     section.querySelector('#bend-dialog-title').textContent=card.dataset.title||'AI video showcase';
     if(local){
       const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';
-      video.poster='assets/videos/restaurant-walkthrough.webp?v=2';video.src=local;
+      video.poster=card.querySelector('video').poster;video.src=local;
       video.setAttribute('aria-label',card.dataset.title||'Portfolio video');
       player.replaceChildren(video);dialog.showModal();video.play().catch(()=>{});
       link.href=local;link.textContent='Open video in a new tab';
