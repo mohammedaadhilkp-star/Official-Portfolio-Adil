@@ -3513,11 +3513,11 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 
 /* A shorter, inset mobile menu bar with comfortable tap targets. */
 @media(max-width:900px){
- .floating-header{top:8px;left:12px;right:12px;width:calc(100% - 24px);border:1px solid #ececec;border-radius:18px}
- .floating-header .header-pill-inner,.floating-header.is-scrolled .header-pill-inner{min-height:56px;padding:6px 14px;border-radius:18px}
+ .floating-header{top:8px;left:12px;right:12px;width:calc(100% - 24px);border:0;border-radius:100px;box-shadow:0 3px 12px #18397008}
+ .floating-header .header-pill-inner,.floating-header.is-scrolled .header-pill-inner{min-height:56px;padding:6px 14px;border-radius:100px;border:0;box-shadow:none}
  .header-pill-inner .brand-pill{font-size:21px}
  .header-pill-inner .mobile-toggle{width:44px;height:44px}
- .header-pill-inner .nav-pill-track.is-open{inset:calc(100% + 8px) 0 auto;width:100%;border:1px solid #eee;border-radius:18px;max-height:calc(100dvh - 88px);padding:18px 16px max(22px,env(safe-area-inset-bottom))}
+ .header-pill-inner .nav-pill-track.is-open{inset:calc(100% + 8px) 0 auto;width:100%;border:0;border-radius:18px;max-height:calc(100dvh - 88px);padding:18px 16px max(22px,env(safe-area-inset-bottom))}
 }
 
 /* A compact capability line, without card surfaces or decoration. */
@@ -3537,6 +3537,21 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 .menu-backdrop { display: none; }
 @media (max-width: 900px) {
   .menu-backdrop { display: block; }
+  html:has(.nav-pill-track.is-open),
+  body:has(.nav-pill-track.is-open) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body:has(.nav-pill-track.is-open) .menu-backdrop {
+    height: 100%;
+    pointer-events: auto;
+    touch-action: none;
+    background: rgb(20 27 40 / 12%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .floating-header { font-family: var(--font-body); }
   .menu-backdrop {
     position: fixed;

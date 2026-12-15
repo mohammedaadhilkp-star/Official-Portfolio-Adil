@@ -11,6 +11,7 @@
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open);
   });
+  document.querySelector('.menu-backdrop').addEventListener('click', closeMenu);
   navigation.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
