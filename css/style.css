@@ -2713,7 +2713,7 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
   .floating-header > .header-cta-btn { display: none; }
   .header-pill-inner .mobile-toggle { width: 44px; height: 44px; }
   .header-pill-inner .mobile-toggle span { background: #222; }
-  .header-pill-inner .nav-pill-track.is-open {
+  .header-pill-inner nav.nav-pill-track {
     position: absolute;
     inset: 100% 0 auto;
     display: flex;
@@ -2733,7 +2733,7 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
     overscroll-behavior: contain;
     z-index: 1;
   }
-  .header-pill-inner .nav-pill-track.is-open .nav-link {
+  .header-pill-inner nav.nav-pill-track .nav-link {
     flex-shrink: 0;
     width: 100%;
     padding: 10px 0;
@@ -2744,10 +2744,10 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
     justify-content: flex-start;
     border-radius: 0;
   }
-  .header-pill-inner .nav-pill-track.is-open .nav-link:hover,
-  .header-pill-inner .nav-pill-track.is-open .nav-link:focus-visible { color: #215ed4; }
-  .nav-pill-track.is-open .nav-hover-box { display: none; }
-  .nav-pill-track.is-open .mobile-schedule-btn {
+  .header-pill-inner nav.nav-pill-track .nav-link:hover,
+  .header-pill-inner nav.nav-pill-track .nav-link:focus-visible { color: #215ed4; }
+  nav.nav-pill-track .nav-hover-box { display: none; }
+  nav.nav-pill-track .mobile-schedule-btn {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -2763,7 +2763,7 @@ h1, h2, h3, h4, h5, h6, .bento-stat-giant, .card-stat, .stat-num {
     font-weight: 600;
     text-decoration: none;
   }
-  .nav-pill-track.is-open .mobile-schedule-btn:hover { background: #dedede; }
+  nav.nav-pill-track .mobile-schedule-btn:hover { background: #dedede; }
 }
 
 /* A quiet pulse for every scheduling button. */
@@ -3517,7 +3517,7 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
  .floating-header .header-pill-inner,.floating-header.is-scrolled .header-pill-inner{min-height:56px;padding:6px 14px;border-radius:100px;border:0;box-shadow:none}
  .header-pill-inner .brand-pill{font-size:21px}
  .header-pill-inner .mobile-toggle{width:44px;height:44px}
- .header-pill-inner .nav-pill-track.is-open{inset:calc(100% + 8px) 0 auto;width:100%;border:0;border-radius:18px;max-height:calc(100dvh - 88px);padding:18px 16px max(22px,env(safe-area-inset-bottom))}
+ .floating-header .header-pill-inner .nav-pill-track{inset:calc(100% + 8px) 0 auto;width:100%;border:0;border-radius:18px;max-height:calc(100dvh - 88px);padding:18px 16px max(22px,env(safe-area-inset-bottom))}
 }
 
 /* A compact capability line, without card surfaces or decoration. */
@@ -3537,8 +3537,8 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 .menu-backdrop { display: none; }
 @media (max-width: 900px) {
   .menu-backdrop { display: block; }
-  html:has(.nav-pill-track.is-open),
-  body:has(.nav-pill-track.is-open) {
+  /* Lock the viewport without changing the scroll container for sticky artwork. */
+  html:has(.nav-pill-track.is-open) {
     overflow: hidden;
     overscroll-behavior: none;
   }
@@ -3546,9 +3546,9 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
     height: 100%;
     pointer-events: auto;
     touch-action: none;
-    background: rgb(20 27 40 / 12%);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: transparent;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -3559,7 +3559,7 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
     z-index: 999;
     height: 94px;
     pointer-events: none;
-    background: linear-gradient(to bottom, #fffffff5, #ffffff70 50%, transparent);
+    background: transparent;
     -webkit-backdrop-filter: blur(32px);
     backdrop-filter: blur(32px);
     -webkit-mask-image: linear-gradient(black 62%, transparent);
@@ -3568,4 +3568,29 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 
   .floating-header .header-pill-inner,
   .floating-header.is-scrolled .header-pill-inner { background: #fff; }
+}
+
+@media (max-width: 900px) {
+  .floating-header .nav-pill-track {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, visibility 0s 160ms;
+  }
+  .floating-header .nav-pill-track.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .floating-header .nav-pill-track { transition: none; }
+}
+
+.floating-header,
+.floating-header .header-pill-inner,
+.floating-header.is-scrolled .header-pill-inner,
+.floating-header > .header-cta-btn {
+  border-radius: 100px;
 }
