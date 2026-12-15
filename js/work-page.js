@@ -49,7 +49,7 @@ document.querySelector('.creative-close').onclick = () => dialog.close();
 dialog.addEventListener('click',e => {if(e.target === dialog) dialog.close();});
 dialog.addEventListener('close',() => {document.body.style.overflow = ''; opener?.focus({preventScroll:true});});
 const $=s=>document.querySelector(s);
-const names=['Carousels','Rings','Grids','Rolls','Fields','Reveals','Trails'];
+const names=['Ideas','Concepts','Colors','Typography','Layouts','Visuals','Creatives'];
 const times=[9.65,10.8,11.55,12.25,13,14,15];
 const menu=names.map((name,i)=>{
  const b=document.createElement('button');
