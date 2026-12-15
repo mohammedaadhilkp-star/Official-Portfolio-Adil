@@ -102,10 +102,13 @@ function render(){
  }
  $('.screen').dataset.type=t>18.65?'Chickart':'';
  $('.screen').style.background=t>19.1?'#b42819':'';
- const cx=w*(m?.5:.675),cy=h*(m?.675:.51);
- // Leave room under the menu for all six rows of the grid.
+ const cx=w*(m?.5:.675),cy=h*(m?.69:.51);
+ // Fit all 24 designs below the mobile menu, centring any partial row.
+ const columns=w/h>.59?6:5;
+ const rows=Math.ceil(tiles.length/columns);
+ const pitch=Math.min(w*.995/columns,h*.62/(rows*1.13));
  const grid=smooth((t-11.05)/.43)*smooth((12.19-t)/.44);
- const size=m?Math.min(w*.88,h*(.48-.16*grid)):Math.min(w*.50,h*(1.07-.44*grid));
+ const size=m?Math.min(w*1.01,h*(.57-.16*grid)):Math.min(w*.50,h*(1.07-.44*grid));
  tiles.forEach((tile,i)=>{
    const a=i*2.4+t*.48,j=i-11.5,r=.23+(i%5)*.065;
    // Each pose stores centre, depth, width, three rotations and opacity.
@@ -126,9 +129,18 @@ function render(){
    move(7.65+i*.042,.82,[cx+size*.43*Math.sin(b),cy+size*.08*Math.cos(b),size*.38*Math.cos(b),size*.215,-12,(i%12-6)*30+(t-9.5)*83-111,0,i<12?1:0]);
    const c=i*pi/8+t*.85,rad=i<16?.43:.22;
    move(10.17,.58,[cx+size*rad*Math.cos(c),cy+size*rad*Math.sin(c),0,size*(i<16?.145:.105),0,0,(i%16-8)*22.5+(t-11)*49+86,1]);
-   move(11.05,.43,[cx+col*size*.224,cy+row*size*.254,0,size*.21,0,0,0,1]);
+   if(m){
+     const line=Math.floor(i/columns);
+     const count=Math.min(columns,tiles.length-line*columns);
+     const x=cx+(i%columns-(count-1)/2)*pitch;
+     const y=h*.68+(line-(rows-1)/2)*pitch*1.13;
+     move(11.05,.43,[x,y,0,pitch*.97,0,0,0,1]);
+   }else move(11.05,.43,[cx+col*size*.224,cy+row*size*.254,0,size*.21,0,0,0,1]);
    move(11.75,.44,[cx,cy+size*(i-5-(t-12.2)*2),0,size*.84,0,0,0,Math.abs(i-5)<3?1:0]);
-   move(12.47,.5,[cx+size*.34*Math.cos(a)*r,cy+size*.44*Math.sin(a)*r,j*14,size*.19,12,20*Math.sin(a),j,1]);
+   if(m){
+     const field=Math.min(w,h*.57);
+     move(12.47,.5,[cx+field*.62*Math.cos(a)*r,h*.68+field*.56*Math.sin(a)*r,j*9,field*.35,12,20*Math.sin(a),j,1]);
+   }else move(12.47,.5,[cx+size*.34*Math.cos(a)*r,cy+size*.44*Math.sin(a)*r,j*14,size*.19,12,20*Math.sin(a),j,1]);
    move(13.28,.6,[cx,cy-size*1.3*smooth((t-13.95-i*.1)/.36),-i*18,size*.84,0,0,i*2,i<6?1:0]);
    const trail=t*4-i*.22;
    move(14.39,.48,[cx+size*.33*Math.cos(trail),cy+size*.49*Math.sin(trail),-i*3,size*.26,0,0,j,i<13?1:0]);
@@ -143,7 +155,7 @@ function render(){
    tile.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg)';
  });
  const crop=smooth((t-5.1)/.65)*smooth((8.48-t)/.68);
- const menuInset=m?44*smooth((t-8.6)/.45)*smooth((15.8-t)/.45):0;
+ const menuInset=m?37*smooth((t-8.6)/.45)*smooth((15.8-t)/.45):0;
  canvas.style.clipPath=menuInset?'inset('+menuInset+'% 0 0)':crop?'inset(0 '+(m?0:48*crop)+'% '+(m?50*crop:0)+'% 0)':'none';
  if(drift) schedule();
 }
