@@ -71,10 +71,17 @@ const span=()=>section.offsetHeight-stage.offsetHeight;
 function seek(value){
  window.scrollTo(0,span()*value/duration);
 }
-function render(){
- t=duration*clamp(scrollY/Math.max(1,span()));
+let previous;
+function render(now){
+ const target=duration*clamp(scrollY/Math.max(1,span()));
+ const dt=Math.min(32,Math.max(1,now-previous));
+ const mobile=stage.clientWidth<=900;
+ t=!mobile||previous===undefined||reduced.matches?target:
+   target+(t-target)*Math.exp(-dt/70);
+ previous=now;
+ if(Math.abs(t-target)<.00025)t=target;
  const drift=reduced.matches||dialog.open?0:1-smooth((t-1.6)/.5);
- const seconds=performance.now()/1000;
+ const seconds=now/1000;
  const w=stage.clientWidth,h=stage.clientHeight,m=w/h<.8;
  const u=Math.min(w,h*1.52),pi=Math.PI;
  function show(el,a,b,d=.45){
@@ -147,24 +154,28 @@ function render(){
    move(15.35+i*.021,.75,[w*.5+u*.015*(i-3),h*.5,-i*8,u*.19,0,0,(i-3)*4,i<7?1:0]);
    move(17.15,.82,[w*(m?.5:.33),h*(m?.28:.5),0,u*.075,0,0,0,0]);
    const [x,y,z,width,rx,ry,rz,opacity]=pose;
-   tile.hidden=opacity<.01;
+   if(tile.hidden!==(opacity<.01))tile.hidden=opacity<.01;
    if(tile.hidden)return;
    tile.style.opacity=opacity;
-   tile.style.width=width+'px';
-   tile.style.height=width*1.13+'px';
-   tile.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg)';
+   // Keep the raster size stable while the artwork moves through depth.
+   const base=mobile?180:320;
+   if(tile.style.width!==base+'px'){
+     tile.style.width=base+'px';
+     tile.style.height=base*1.13+'px';
+   }
+   tile.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+(width/base)+')';
  });
  const crop=smooth((t-5.1)/.65)*smooth((8.48-t)/.68);
  const menuInset=m?37*smooth((t-8.6)/.45)*smooth((15.8-t)/.45):0;
  canvas.style.clipPath=menuInset?'inset('+menuInset+'% 0 0)':crop?'inset(0 '+(m?0:48*crop)+'% '+(m?50*crop:0)+'% 0)':'none';
- if(drift) schedule();
+ if(drift||t!==target) schedule();
 }
 let frame=0;
 function schedule(){
  if(frame||document.hidden)return;
- frame=requestAnimationFrame(()=>{
+ frame=requestAnimationFrame(now=>{
    frame=0;
-   render();
+   render(now);
  });
 }
 addEventListener('scroll',schedule,{passive:true});
@@ -172,5 +183,5 @@ addEventListener('resize',schedule);
 dialog.addEventListener('close',schedule);
 document.addEventListener('visibilitychange',schedule);
 reduced.addEventListener('change',schedule);
-render();
+render(performance.now());
 })();
