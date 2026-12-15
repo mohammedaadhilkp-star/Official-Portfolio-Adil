@@ -1,0 +1,164 @@
+(() => {
+'use strict';
+const works = [
+    ['Coconut water campaign',1220,28,400,355],
+    ['Finder app concept',553,111,275,335],
+    ['Noir Élan perfume campaign',810,266,320,366],
+    ['Brand identity study',423,526,263,356],
+    ['Purple app identity',731,725,326,382],
+    ['Chickart fried chicken creative',1170,464,383,388],
+    ['Chickart launch campaign',1645,218,405,382],
+    ['App icon visual',1950,44,397,345],
+    ['Academy admissions campaign',1995,477,387,393],
+    ['Urbanhub website creative',2819,90,280,330],
+    ['Food photography campaign',2440,264,352,363],
+    ['Biryani menu creative',2906,500,302,382],
+    ['Website design promotion',2502,733,344,389],
+    ['Coconut water product visual',711,1211,331,388],
+    ['Career skills campaign',1649,1201,383,413],
+    ['Urbanhub ecommerce creative',2010,971,391,399],
+    ['Chickart burger campaign',2020,1495,379,406],
+    ['Chickart website design',2490,1245,384,393],
+    ['Ecommerce mobile experience',2486,1755,366,365],
+    ['Noir Élan product branding',2920,1971,279,368],
+    ['Academy course creative',380,980,263,379],
+    ['Football poster study',383,1454,258,365],
+    ['Helmet product campaign',426,1914,283,331],
+    ['Football tribute artwork',835,2166,306,319]
+  ];
+const canvas = document.querySelector('.creative-canvas');
+const section = document.querySelector('.creative-scroll');
+const stage = document.querySelector('.creative-stage');
+const dialog = document.querySelector('.creative-dialog');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let opener;
+function art(work) {
+ const [,x,y,w,h] = work; const el = document.createElement('span');
+ el.className = 'creative-art';
+ el.style.backgroundImage = 'url("/assets/work/design-collage.jpg")';
+ el.style.backgroundSize = `${3840/w*100}% ${2621/h*100}%`;
+ el.style.backgroundPosition = `${x/(3840-w)*100}% ${y/(2621-h)*100}%`;
+ return el;
+}
+const tiles = works.map((work,i) => {
+ const button = document.createElement('button'); button.className = 'creative-tile'; button.setAttribute('aria-label',work[0]); button.setAttribute('aria-haspopup','dialog'); button.append(art(work)); canvas.append(button);
+ button.addEventListener('click', () => { opener = button; document.querySelector('#art-title').textContent = work[0]; document.querySelector('.creative-preview').replaceChildren(art(work)); dialog.showModal(); document.body.style.overflow = 'hidden'; });
+ return button;
+});
+document.querySelector('.creative-close').onclick = () => dialog.close();
+dialog.addEventListener('click',e => {if(e.target === dialog) dialog.close();});
+dialog.addEventListener('close',() => {document.body.style.overflow = ''; opener?.focus({preventScroll:true});});
+const $=s=>document.querySelector(s);
+const names=['Carousels','Rings','Grids','Rolls','Fields','Reveals','Trails'];
+const times=[9.65,10.8,11.55,12.25,13,14,15];
+const menu=names.map((name,i)=>{
+ const b=document.createElement('button');
+ b.textContent=name;
+ b.onclick=()=>seek(times[i]);
+ $('aside').append(b);
+ return b;
+});
+$('article button').onclick=()=>seek(9.7);
+for(let i=0;i<10;i++){
+ $('.track').append(art(works[i]));
+ if(i<6) $('.thumbs').append(art(works[i]));
+}
+const clamp=x=>Math.max(0,Math.min(1,x));
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+const duration=19.5;
+let t=0;
+const span=()=>section.offsetHeight-stage.offsetHeight;
+function seek(value){
+ window.scrollTo(0,span()*value/duration);
+}
+function render(){
+ t=duration*clamp(scrollY/Math.max(1,span()));
+ const drift=reduced.matches||dialog.open?0:1-smooth((t-1.6)/.5);
+ const seconds=performance.now()/1000;
+ const w=stage.clientWidth,h=stage.clientHeight,m=w/h<.8;
+ const u=Math.min(w,h*1.52),pi=Math.PI;
+ function show(el,a,b,d=.45){
+   const alpha=smooth((t-a)/d)*smooth((b-t)/d);
+   el.style.opacity=alpha;
+   el.inert=alpha<.1;
+   el.style.visibility=alpha?'visible':'hidden';
+   return alpha;
+ }
+ for(const sel of ['.nav','h1','.intro'])show($(sel),-1,2.85);
+ const copy=show($('article'),5.7,8.15);
+ $('article').style.transform='translateY('+(1-copy)*45+'px)';
+ show($('aside'),9,15.8);
+ const current=times.reduce((k,v,i)=>t>=v-.22?i:k,0);
+ menu.forEach((b,i)=>b.classList.toggle('active',i===current));
+ show($('.message'),15.5,16.95);
+ $('.message').style.transform='translateX('+(16-t)*90+'vw)';
+ const studio=show($('.studio'),17.18,26,.88);
+ $('.studio').style.transform='scale('+(.55+.45*studio)+')';
+ document.querySelectorAll('.steps p').forEach((p,i)=>show(p,17.8+i*.46,26));
+ const media=t<18.3?5:16;
+ if($('.screen').dataset.media!=media){
+   $('.screen').dataset.media=media;
+   $('.screen').replaceChildren(art(works[media]));
+ }
+ $('.screen').dataset.type=t>18.65?'Chickart':'';
+ $('.screen').style.background=t>19.1?'#b42819':'';
+ const cx=w*(m?.5:.675),cy=h*(m?.675:.51);
+ // Leave room under the menu for all six rows of the grid.
+ const grid=smooth((t-11.05)/.43)*smooth((12.19-t)/.44);
+ const size=m?Math.min(w*.88,h*(.48-.16*grid)):Math.min(w*.50,h*(1.07-.44*grid));
+ tiles.forEach((tile,i)=>{
+   const a=i*2.4+t*.48,j=i-11.5,r=.23+(i%5)*.065;
+   // Each pose stores centre, depth, width, three rotations and opacity.
+   let pose=[w*(.5+r*Math.cos(a)),h*(.52+.82*r*Math.sin(a)),85*Math.sin(a),u*(.075+.022*(i%4)),25*Math.sin(a),45*Math.cos(a),35*Math.sin(i+t),i<17?1:0];
+   const phase=seconds*.85+i*2.4;
+   pose[0]+=3*drift*Math.cos(phase);
+   pose[1]+=6*drift*Math.sin(phase);
+   function move(start,duration,next){
+     const f=smooth((t-start)/duration);
+     if(f)pose=pose.map((v,k)=>v+(next[k]-v)*f);
+   }
+   const angle=i*pi/12+t*.7;
+   move(2.12+i*.018,.85,[w*.5+u*.18*Math.sin(angle),h*.51+u*.05*Math.cos(angle),140*Math.cos(angle),u*.145,8,(i-12)*15+(t-3)*40+30,0,1]);
+   const col=i%4-1.5,row=Math.floor(i/4)-2.5;
+   const cell=m?w*.21:Math.max(w*.155,h*.18);
+   move(3.8+i*.065,1.02,[w*(m?.5:.23)+cell*(col+.36*row),h*(m?.23:.5)+cell*(row*.96-col*.29),0,cell*.96,29,0,-17,1]);
+   const b=i*pi/6+t*1.45;
+   move(7.65+i*.042,.82,[cx+size*.43*Math.sin(b),cy+size*.08*Math.cos(b),size*.38*Math.cos(b),size*.215,-12,(i%12-6)*30+(t-9.5)*83-111,0,i<12?1:0]);
+   const c=i*pi/8+t*.85,rad=i<16?.43:.22;
+   move(10.17,.58,[cx+size*rad*Math.cos(c),cy+size*rad*Math.sin(c),0,size*(i<16?.145:.105),0,0,(i%16-8)*22.5+(t-11)*49+86,1]);
+   move(11.05,.43,[cx+col*size*.224,cy+row*size*.254,0,size*.21,0,0,0,1]);
+   move(11.75,.44,[cx,cy+size*(i-5-(t-12.2)*2),0,size*.84,0,0,0,Math.abs(i-5)<3?1:0]);
+   move(12.47,.5,[cx+size*.34*Math.cos(a)*r,cy+size*.44*Math.sin(a)*r,j*14,size*.19,12,20*Math.sin(a),j,1]);
+   move(13.28,.6,[cx,cy-size*1.3*smooth((t-13.95-i*.1)/.36),-i*18,size*.84,0,0,i*2,i<6?1:0]);
+   const trail=t*4-i*.22;
+   move(14.39,.48,[cx+size*.33*Math.cos(trail),cy+size*.49*Math.sin(trail),-i*3,size*.26,0,0,j,i<13?1:0]);
+   move(15.35+i*.021,.75,[w*.5+u*.015*(i-3),h*.5,-i*8,u*.19,0,0,(i-3)*4,i<7?1:0]);
+   move(17.15,.82,[w*(m?.5:.33),h*(m?.28:.5),0,u*.075,0,0,0,0]);
+   const [x,y,z,width,rx,ry,rz,opacity]=pose;
+   tile.hidden=opacity<.01;
+   if(tile.hidden)return;
+   tile.style.opacity=opacity;
+   tile.style.width=width+'px';
+   tile.style.height=width*1.13+'px';
+   tile.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) translate(-50%,-50%) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg)';
+ });
+ const crop=smooth((t-5.1)/.65)*smooth((8.48-t)/.68);
+ const menuInset=m?44*smooth((t-8.6)/.45)*smooth((15.8-t)/.45):0;
+ canvas.style.clipPath=menuInset?'inset('+menuInset+'% 0 0)':crop?'inset(0 '+(m?0:48*crop)+'% '+(m?50*crop:0)+'% 0)':'none';
+ if(drift) schedule();
+}
+let frame=0;
+function schedule(){
+ if(frame||document.hidden)return;
+ frame=requestAnimationFrame(()=>{
+   frame=0;
+   render();
+ });
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',schedule);
+dialog.addEventListener('close',schedule);
+document.addEventListener('visibilitychange',schedule);
+reduced.addEventListener('change',schedule);
+render();
+})();

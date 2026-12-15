@@ -268,7 +268,7 @@ if (reelFilterBtns.length) {
 
 // Animate the proof statistics once as each card enters the viewport.
 (function initStatisticCounters() {
-  const statistics = document.querySelectorAll('.bento-stat-giant, .card-stat');
+  const statistics = document.querySelectorAll('.bento-stat-giant, .card-stat, .result-number, .result-project-count, .result-followers strong');
   if (reduced.matches || !('IntersectionObserver' in window)) return;
   const formatter = new Intl.NumberFormat('en-IN');
   const observer = new IntersectionObserver(entries => {
