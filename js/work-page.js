@@ -84,7 +84,7 @@ function render(){
    el.style.visibility=alpha?'visible':'hidden';
    return alpha;
  }
- for(const sel of ['.nav','h1','.intro'])show($(sel),-1,2.85);
+ for(const sel of ['h1','.intro'])show($(sel),-1,2.85);
  const copy=show($('article'),5.7,8.15);
  $('article').style.transform='translateY('+(1-copy)*45+'px)';
  show($('aside'),9,15.8);

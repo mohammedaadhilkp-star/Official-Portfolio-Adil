@@ -3533,3 +3533,24 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
  .capability-copy h3{font-size:12px;line-height:1.4;max-width:82px}
 }
 @media(max-width:360px){.creative-capabilities{gap:8px}.creative-capability{gap:5px}.capability-copy h3{font-size:11px}.capability-icon svg{width:15px;height:15px}}
+
+.menu-backdrop { display: none; }
+@media (max-width: 900px) {
+  .menu-backdrop { display: block; }
+  .floating-header { font-family: var(--font-body); }
+  .menu-backdrop {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 999;
+    height: 94px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #fffffff5, #ffffff70 50%, transparent);
+    -webkit-backdrop-filter: blur(32px);
+    backdrop-filter: blur(32px);
+    -webkit-mask-image: linear-gradient(black 62%, transparent);
+    mask-image: linear-gradient(black 62%, transparent);
+  }
+
+  .floating-header .header-pill-inner,
+  .floating-header.is-scrolled .header-pill-inner { background: #fff; }
+}
