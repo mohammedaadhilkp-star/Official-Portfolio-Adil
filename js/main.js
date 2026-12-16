@@ -317,9 +317,8 @@ if (reelFilterBtns.length) {
 
 // The video carousel is handled by video-carousel.js.
 
-// Reveal every available FAQ using the reference's overview action.
+// Jump to the questions without changing the selected answer.
 document.querySelector('.faq-expand-all')?.addEventListener('click', () => {
-  document.querySelectorAll('#faq details').forEach(item => { item.open = true; });
   document.querySelector('.faq-v2-accordion')?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
 });
 

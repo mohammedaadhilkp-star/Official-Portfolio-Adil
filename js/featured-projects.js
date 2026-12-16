@@ -21,6 +21,27 @@
       });
       buttons[index].addEventListener('click', () => select(index));
       buttons[index].addEventListener('focus', () => select(index));
+      const preview = panel.querySelector('video');
+      if (preview) {
+        const stop = () => {
+          preview.pause();
+          preview.classList.remove('is-playing');
+        };
+        const play = () => {
+          if (panel.dataset.active !== 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          preview.play().then(() => {
+            if (!preview.paused) preview.classList.add('is-playing');
+          }).catch(() => {}); // Keep the poster if playback is blocked.
+        };
+        panel.addEventListener('pointerleave', stop);
+        buttons[index].addEventListener('focus', () => {
+          if (buttons[index].matches(':focus-visible')) play();
+        });
+        buttons[index].addEventListener('blur', stop);
+        panel.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') play();
+        });
+      }
       buttons[index].addEventListener('keydown', event => {
         let next;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % panels.length;

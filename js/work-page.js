@@ -59,13 +59,9 @@ const menu=names.map((name,i)=>{
  return b;
 });
 $('article button').onclick=()=>seek(9.7);
-for(let i=0;i<10;i++){
- $('.track').append(art(works[i]));
- if(i<6) $('.thumbs').append(art(works[i]));
-}
 const clamp=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}
-const duration=19.5;
+const duration=17;
 let t=0;
 const span=()=>section.offsetHeight-stage.offsetHeight;
 function seek(value){
@@ -99,16 +95,6 @@ function render(now){
  menu.forEach((b,i)=>b.classList.toggle('active',i===current));
  show($('.message'),15.5,16.95);
  $('.message').style.transform='translateX('+(16-t)*90+'vw)';
- const studio=show($('.studio'),17.18,26,.88);
- $('.studio').style.transform='scale('+(.55+.45*studio)+')';
- document.querySelectorAll('.steps p').forEach((p,i)=>show(p,17.8+i*.46,26));
- const media=t<18.3?5:16;
- if($('.screen').dataset.media!=media){
-   $('.screen').dataset.media=media;
-   $('.screen').replaceChildren(art(works[media]));
- }
- $('.screen').dataset.type=t>18.65?'Chickart':'';
- $('.screen').style.background=t>19.1?'#b42819':'';
  const cx=w*(m?.5:.675),cy=h*(m?.69:.51);
  // Fit all 24 designs below the mobile menu, centring any partial row.
  const columns=w/h>.59?6:5;
@@ -152,7 +138,6 @@ function render(now){
    const trail=t*4-i*.22;
    move(14.39,.48,[cx+size*.33*Math.cos(trail),cy+size*.49*Math.sin(trail),-i*3,size*.26,0,0,j,i<13?1:0]);
    move(15.35+i*.021,.75,[w*.5+u*.015*(i-3),h*.5,-i*8,u*.19,0,0,(i-3)*4,i<7?1:0]);
-   move(17.15,.82,[w*(m?.5:.33),h*(m?.28:.5),0,u*.075,0,0,0,0]);
    const [x,y,z,width,rx,ry,rz,opacity]=pose;
    if(tile.hidden!==(opacity<.01))tile.hidden=opacity<.01;
    if(tile.hidden)return;
@@ -185,3 +170,24 @@ document.addEventListener('visibilitychange',schedule);
 reduced.addEventListener('change',schedule);
 render(performance.now());
 })();
+
+const player = document.querySelector('.film-player');
+const film = player.querySelector('video');
+document.querySelectorAll('.film-card').forEach(card => {
+  card.addEventListener('click', () => {
+    player.querySelector('h2').textContent = card.querySelector('.film-title').textContent;
+    film.poster = card.querySelector('img').src;
+    film.src = card.dataset.film;
+    player.showModal();
+    film.play().catch(() => {}); // Native controls remain available.
+  });
+});
+player.querySelector('button').onclick = () => player.close();
+player.addEventListener('click', event => {
+  if (event.target === player) player.close();
+});
+player.addEventListener('close', () => {
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+});
