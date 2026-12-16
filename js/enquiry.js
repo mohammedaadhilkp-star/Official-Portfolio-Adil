@@ -29,6 +29,23 @@
     document.body.classList.add('enquiry-confirmation-open');
     confirmation.showModal();
   }
+  function offerEmail(form, status) {
+    const address = 'mohammedaadhilkp@gmail.com';
+    const link = document.createElement('a');
+    link.textContent = 'open an email draft';
+    link.style.textDecoration = 'underline';
+    link.href = 'mailto:' + address;
+    link.addEventListener('click', () => {
+      const body = Array.from(new FormData(form))
+        .filter(([name, value]) => !name.startsWith('_') && value)
+        .map(([name, value]) => name[0].toUpperCase() + name.slice(1) + ': ' + value)
+        .join('\r\n');
+      link.href = 'mailto:' + address + '?subject=Portfolio%20enquiry&body=' + encodeURIComponent(body);
+    });
+    status.replaceChildren('Delivery is unconfirmed. Your message may already have arrived. If you need to follow up, ', link,
+      ' and press Send, or email ' + address + ' directly.');
+    status.style.overflowWrap = 'anywhere';
+  }
   document.querySelectorAll('[data-email-enquiry]').forEach(form => {
     let sending = false;
     form.addEventListener('submit', async event => {
@@ -40,35 +57,39 @@
       const status = form.querySelector('[data-email-status]');
       const original = button.textContent;
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 20000);
+      const pending = setTimeout(() => {
+        button.textContent = 'Awaiting confirmation…';
+        status.textContent = 'You can keep browsing. We’re waiting for confirmation. Please don’t send the same enquiry again.';
+      }, 3500);
+      const timeout = setTimeout(() => controller.abort(), 90000);
       sending = true;
       button.disabled = true;
       button.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
-      form.querySelectorAll('.form-status').forEach(el => { el.style.display = 'none'; });
+      const data = new FormData(form);
       status.textContent = 'Sending your enquiry…';
       try {
         const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
+          keepalive: true,
           headers: { Accept: 'application/json' },
           signal: controller.signal
         });
         const result = await response.json();
-        if (/activat|confirm.*email/i.test(result.message || '')) {
-          status.textContent = 'Email setup is awaiting activation. Please contact me on WhatsApp for now.';
-        } else if (response.ok && (result.success === true || result.success === 'true')) {
-          form.reset();
-          status.textContent = 'Your enquiry has been submitted successfully.';
-          showConfirmation(button);
-        } else {
-          status.textContent = 'Your enquiry could not be sent. Your details are still here. Please try again or contact me on WhatsApp.';
+        if (!response.ok || ![true, 'true'].includes(result.success) ||
+            /activat|confirm.*email/i.test(result.message || '')) {
+          throw new Error('Delivery unconfirmed');
         }
-      } catch (error) {
-        status.textContent = error.name === 'AbortError'
-          ? 'Sending is taking longer than expected; delivery is unconfirmed. Your details are still here. Please contact me on WhatsApp.'
-          : 'Connection problem. Your details are still here. Please try again or contact me on WhatsApp.';
+        const current = new FormData(form);
+        if (Array.from(data).every(([name, value]) => current.get(name) === value)) form.reset();
+        status.textContent = 'Your enquiry has been submitted successfully.';
+        if (form.getBoundingClientRect().bottom > 0 && form.getBoundingClientRect().top < innerHeight &&
+            !document.hidden && !document.querySelector('dialog[open]')) showConfirmation(button);
+      } catch {
+        offerEmail(form, status);
       } finally {
+        clearTimeout(pending);
         clearTimeout(timeout);
         sending = false;
         button.disabled = false;

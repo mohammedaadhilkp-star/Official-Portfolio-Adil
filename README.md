@@ -12,6 +12,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://127.0.0.1:8000/index.html. The pages are also readable directly from disk; HTTP is recommended for verification.
 
+## Project enquiries
+
+Both project forms send directly to FormSubmit. A delayed response can occur even when Gmail receives the message. The browser waits for confirmation without automatically resending. If confirmation never arrives, the visitor can use a prefilled email draft. The site does not store a backup of enquiries.
+
 ## Latest visual direction
 
 The hero uses the supplied `adil.png` photograph, compressed to `assets/adil-portrait.webp` with its transparent background and original aspect ratio preserved. The portrait is scaled by height, centered, and softly blended at its lower edge. Desktop has a location badge, professional introduction on the right, and a large moving name across the lower hero. Mobile reorganizes the professional text and links below the portrait.
