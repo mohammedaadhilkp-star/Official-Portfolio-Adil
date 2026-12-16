@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   let confirmation;
-  function showConfirmation(trigger) {
+  function showConfirmation(trigger, message) {
     if (!confirmation) {
       confirmation = document.createElement('dialog');
       confirmation.className = 'enquiry-confirmation';
@@ -11,7 +11,7 @@
       confirmation.innerHTML = `<div class="enquiry-confirmation-content">
         <span class="enquiry-confirmation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
         <h2 id="enquiry-confirmation-title">Thank you!</h2>
-        <p id="enquiry-confirmation-description">Your enquiry has been submitted successfully. I’ll get back to you soon.</p>
+        <p id="enquiry-confirmation-description" aria-live="polite"></p>
         <button type="button" class="enquiry-confirmation-close" autofocus>Done</button>
       </div>`;
       document.body.append(confirmation);
@@ -22,13 +22,37 @@
       });
       confirmation.addEventListener('close', () => {
         document.body.classList.remove('enquiry-confirmation-open');
-        confirmation.returnTarget?.focus();
+        confirmation.returnTarget?.focus({ preventScroll: true });
       });
     }
+    confirmation.querySelector('p').textContent = message;
     confirmation.returnTarget = trigger;
     document.body.classList.add('enquiry-confirmation-open');
     confirmation.showModal();
   }
+  function leadEmail(data) {
+    const lead = new FormData();
+    const service = data.get('service') || data.get('interest') || 'Project enquiry';
+    const client = data.get('name').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 70);
+    lead.set('_subject', `New lead · ${service} · ${client}`);
+    lead.set('_template', data.get('_template'));
+    lead.set('_honey', data.get('_honey') || '');
+    // FormSubmit uses the lowercase email field for Gmail replies.
+    const details = [
+      ['Client', data.get('name')],
+      ['Company', data.get('company')],
+      ['email', data.get('email')],
+      ['Phone', data.get('phone')],
+      ['Service', service],
+      ['Budget', data.get('budget')],
+      ['Message', data.get('message')]
+    ];
+    for (const [label, value] of details) {
+      if (value?.trim()) lead.set(label, value.trim());
+    }
+    return lead;
+  }
+
   function offerEmail(form, status) {
     const address = 'mohammedaadhilkp@gmail.com';
     const link = document.createElement('a');
@@ -57,21 +81,18 @@
       const status = form.querySelector('[data-email-status]');
       const original = button.textContent;
       const controller = new AbortController();
-      const pending = setTimeout(() => {
-        button.textContent = 'Awaiting confirmation…';
-        status.textContent = 'You can keep browsing. We’re waiting for confirmation. Please don’t send the same enquiry again.';
-      }, 3500);
       const timeout = setTimeout(() => controller.abort(), 90000);
       sending = true;
-      button.disabled = true;
+      button.setAttribute('aria-disabled', 'true');
       button.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
       const data = new FormData(form);
-      status.textContent = 'Sending your enquiry…';
+      status.textContent = 'Your enquiry is sending in the background.';
+      if (typeof HTMLDialogElement !== 'undefined') showConfirmation(button, 'Your enquiry is sending in the background. You can keep browsing.');
       try {
         const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
           method: 'POST',
-          body: data,
+          body: leadEmail(data),
           keepalive: true,
           headers: { Accept: 'application/json' },
           signal: controller.signal
@@ -84,15 +105,14 @@
         const current = new FormData(form);
         if (Array.from(data).every(([name, value]) => current.get(name) === value)) form.reset();
         status.textContent = 'Your enquiry has been submitted successfully.';
-        if (form.getBoundingClientRect().bottom > 0 && form.getBoundingClientRect().top < innerHeight &&
-            !document.hidden && !document.querySelector('dialog[open]')) showConfirmation(button);
+        if (confirmation?.open) confirmation.querySelector('p').textContent = 'Your enquiry was submitted. I’ll get back to you soon.';
       } catch {
         offerEmail(form, status);
+        if (confirmation?.open) confirmation.close();
       } finally {
-        clearTimeout(pending);
         clearTimeout(timeout);
         sending = false;
-        button.disabled = false;
+        button.removeAttribute('aria-disabled');
         button.textContent = original;
         form.removeAttribute('aria-busy');
       }
