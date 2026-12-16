@@ -3594,3 +3594,7 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 .floating-header > .header-cta-btn {
   border-radius: 100px;
 }
+
+.contact-icons { display:flex; flex-wrap:wrap; gap:clamp(2px,1vw,12px); margin-block:24px 30px; }
+.contact-icons a { display:grid; place-items:center; width:44px; height:44px; color:var(--ink); }
+.contact-icons a:is(:hover,:focus-visible) { color:var(--blue); }
