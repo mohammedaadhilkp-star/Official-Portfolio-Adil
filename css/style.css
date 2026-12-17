@@ -3646,3 +3646,23 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
 .contact-icons { display:flex; flex-wrap:wrap; gap:clamp(2px,1vw,12px); margin-block:24px 30px; }
 .contact-icons a { display:grid; place-items:center; width:44px; height:44px; color:var(--ink); }
 .contact-icons a:is(:hover,:focus-visible) { color:var(--blue); }
+
+/* Shared section typography across portfolio pages. */
+:root {
+  --section-title:clamp(32px,4.5vw,48px);
+  --section-copy:16px;
+  --section-gap:clamp(44px,5vw,70px);
+}
+main#main :is(
+  #proof-title, #growth-intro-title, #services-title, #about-bento-title,
+  #featured-showcase-title, #work-dome-title, #videos-title, #global-title,
+  #experience-title, #testimonials-title, #faq-title, #contact-heading,
+  #ads-heading, #editing-heading, #film-heading, #upcoming-blogs-heading,
+  #enquiry-title, #consultation-title, #contact-faq-title, #project-timelines-title,
+  .services-list-heading h2, .services-directory-contact h2
+) {
+  font-size:var(--section-title);
+  font-weight:500;
+  line-height:1.1;
+  letter-spacing:-.035em;
+}

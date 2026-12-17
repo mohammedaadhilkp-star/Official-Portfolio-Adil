@@ -106,9 +106,9 @@ function render(now){
    const a=i*2.4+t*.48,j=i-11.5,r=.23+(i%5)*.065;
    // Each pose stores centre, depth, width, three rotations and opacity.
    let pose=[w*(.5+r*Math.cos(a)),h*(.52+.82*r*Math.sin(a)),85*Math.sin(a),u*(.075+.022*(i%4)),25*Math.sin(a),45*Math.cos(a),35*Math.sin(i+t),i<17?1:0];
-   const phase=seconds*.85+i*2.4;
-   pose[0]+=3*drift*Math.cos(phase);
-   pose[1]+=6*drift*Math.sin(phase);
+   const phase=seconds*1.05+i*2.4;
+   pose[0]+=(m?4:6)*drift*Math.cos(phase);
+   pose[1]+=(m?9:12)*drift*Math.sin(phase);
    function move(start,duration,next){
      const f=smooth((t-start)/duration);
      if(f)pose=pose.map((v,k)=>v+(next[k]-v)*f);
