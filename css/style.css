@@ -3418,6 +3418,11 @@ text-fx-word{display:inline-block;vertical-align:baseline;font:inherit;color:inh
   background:#deff00 url('../assets/tools/higgsfield.png') center/cover no-repeat;
   animation-delay:-1.6s;
 }
+.portrait-apps .app-muse {
+  left:21%; top:69%; --yaw:18deg; --tilt:-12deg;
+  background:#fff url(../assets/tools/muse.svg?v=2) center/80% auto no-repeat;
+  animation-delay:-2.6s;
+}
 .app-google-ads::before,.app-chatgpt::before,.app-claude::before { content:""; width:73%; aspect-ratio:1; background:center/contain no-repeat; }
 .app-google-ads::before { background-image:url('../assets/tools/google-ads-brand.png'); }
 .app-chatgpt::before { background-image:url('../assets/tools/chatgpt.svg'); }
