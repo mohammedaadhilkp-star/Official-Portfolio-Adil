@@ -1,8 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selected Work — Mohammed Adil KP</title><meta name="description" content="Explore advertising, branding and digital design by Mohammed Adil KP in an interactive gallery."><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/css/style.css?v=114">
-<link rel="stylesheet" href="/css/work-page.css?v=17">
+<link rel="stylesheet" href="/css/work-page.css?v=26">
 <script defer src="/js/config.js"></script>
 <script defer src="/js/main.js?v=19"></script>
-<script defer src="/js/work-page.js?v=21"></script></head>
+<script defer src="/js/work-page.js?v=24"></script>
+<script defer src="/js/text-fx.js?v=4"></script></head>
 <body class="work-page">
 <div class="menu-backdrop" aria-hidden="true"></div>
 <header class="floating-header" id="site-header">
@@ -38,17 +39,66 @@
 <div class="creative-canvas"></div>
 <h1><span>Creative<br>thinking.</span><span>Visual<br>storytelling.</span></h1>
 <div class="intro"><p>Selected work by<br>Mohammed Adil KP</p><p>Campaigns, branding<br>and digital design.</p></div>
-<article><h2>Creativity<br>in every<br>pixel</h2><p>From a Chickart launch to an Urbanhub website. Explore the designs behind the campaigns.</p><button class="pill">Explore designs ↘</button></article>
+<article data-text-fx="off"><h2>Creativity<br>in every<br>pixel</h2><p>From a Chickart launch to an Urbanhub website. Explore the designs behind the campaigns.</p><button class="pill">Explore designs ↘</button></article>
 <aside></aside>
 <div class="message">Where creativity meets performance.</div>
 </div></section>
 <section class="work-block wrap" id="meta-ads" aria-labelledby="ads-heading">
   <h2 id="ads-heading">Meta Ads results<span>.</span></h2>
-  <div class="lead-result">
-    <img src="/assets/meta-logo.svg" alt="" width="44" height="44">
-    <p><strong>500+</strong> leads generated</p>
-    <p>Across Meta ads and organic marketing combined.</p>
+  <p class="meta-intro">Select a card to see the full report.</p>
+  <div class="meta-rail" aria-label="Meta campaign results" role="region" tabindex="0">
+    <article class="meta-card">
+      <div class="meta-preview " aria-hidden="true"><div class="meta-report">
+        <header><img src="/assets/meta-logo.svg" alt="" width="32" height="32">Dentacademy · 18 Oct – 16 Nov 2026</header>
+        <div class="meta-bar" aria-hidden="true"><span>56</span><span>35</span></div>
+      <table>
+        <thead><tr><th>Campaign</th><th>Leads</th><th>Cost per lead</th><th>Spend</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dentacademy Leads</th><td>56</td><td>₹22.82</td><td>₹1,278.05</td></tr>
+          <tr><th scope="row">Dentacademy Leads – December 6</th><td>35</td><td>₹25.83</td><td>₹903.95</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+      <div class="meta-caption">
+        <p>Dentacademy · Lead generation</p>
+        <h3><button type="button" aria-haspopup="dialog" aria-label="View Dentacademy · Lead generation report">91 form leads</button></h3>
+        <p>₹23.98 per lead from ₹2,182 in spend and 72,376 impressions across two campaigns.</p>
+      </div>
+    </article>
+    <article class="meta-card">
+      <div class="meta-preview aligner" aria-hidden="true"><img src="/assets/results/aligner.png" alt="" loading="lazy"></div>
+      <div class="meta-caption">
+        <p>Aligner · Lead forms</p>
+        <h3><button type="button" aria-haspopup="dialog" aria-label="View Aligner · Lead forms report">₹13.96 per lead</button></h3>
+        <p>40 form submissions from ₹558.24 in ad spend over a 30-day reporting window.</p>
+      </div>
+    </article>
+    <article class="meta-card">
+      <div class="meta-preview engagement" aria-hidden="true"><img src="/assets/results/engagement.png" alt="" loading="lazy"></div>
+      <div class="meta-caption">
+        <p>Engagement · India and GCC</p>
+        <h3><button type="button" aria-haspopup="dialog" aria-label="View Engagement · India and GCC report">11 conversations</button></h3>
+        <p>₹290.20 spent across two ad sets, averaging ₹26.38 per messaging conversation.</p>
+      </div>
+    </article>
+    <article class="meta-card">
+      <div class="meta-preview daily-leads" aria-hidden="true"><img src="/assets/results/daily-leads.png" alt="" loading="lazy"></div>
+      <div class="meta-caption">
+        <p>Lead activity · 14 Nov 2026</p>
+        <h3><button type="button" aria-haspopup="dialog" aria-label="View Lead activity · 14 Nov 2026 report">22 leads in one day</button></h3>
+        <p>Daily lead volume peaked at 22 on 14 November in the period shown.</p>
+      </div>
+    </article>
   </div>
+  <div class="meta-controls">
+    <p>Swipe or use the arrows to browse results.</p>
+    <button type="button" aria-label="Previous result">←</button>
+    <button type="button" aria-label="Next result">→</button>
+  </div>
+  <dialog data-text-fx="off" class="meta-view" aria-labelledby="meta-view-title">
+    <header><h3 id="meta-view-title"></h3><form method="dialog"><button aria-label="Close report">×</button></form></header>
+    <div class="meta-content"></div>
+  </dialog>
 </section>
 <section class="work-block wrap" id="video-editing" aria-labelledby="editing-heading">
   <h2 id="editing-heading">Video editing &amp; shoots<span>.</span></h2>
@@ -57,38 +107,134 @@
 <section class="work-block wrap" id="videos" aria-labelledby="film-heading">
   <h2 id="film-heading">AI videos<span>.</span></h2>
   <div class="film-grid">
+    <a class="film-card" href="https://www.instagram.com/reel/DhLIRkkybxA/" target="_blank" rel="noopener noreferrer" aria-label="Watch the full MANBEHIND brand film on Instagram">
+      <video poster="/assets/videos/manbehind-poster.jpg" data-src="/assets/videos/manbehind-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <span class="film-title">MANBEHIND</span><span class="film-social">Watch on Instagram ↗</span>
+      <span class="film-meta">#Fashion #Brand <span>1:02</span></span>
+    </a>
     <button class="film-card" data-film="/assets/videos/chickart.mp4" aria-haspopup="dialog" aria-label="Play Chickart">
       <img loading="lazy" src="/assets/videos/chickart.jpg" alt="">
-      <span class="film-time">0:18</span><span class="film-title">Chickart</span>
+      <span class="film-title">Chickart</span>
+      <span class="film-meta">#Food #Advertising <span>0:18</span></span>
     </button>
-    <button class="film-card" data-film="/assets/videos/urbanhub-story-preview-hd.mp4" aria-haspopup="dialog" aria-label="Play Urbanhub preview">
-      <img loading="lazy" src="/assets/videos/urbanhub-story-poster-hd.jpg" alt="">
-      <span class="film-time">0:12</span><span class="film-title">Urbanhub preview</span>
-    </button>
+    <a class="film-card" href="https://www.instagram.com/urbanhubinnovations/" target="_blank" rel="noopener noreferrer" aria-label="Visit Urbanhub Innovations on Instagram">
+      <video poster="/assets/videos/urbanhub-story-poster-hd.jpg" data-src="/assets/videos/urbanhub-story-preview-hd.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <span class="film-title">URBANHUB</span><span class="film-social">Watch on Instagram ↗</span>
+      <span class="film-meta">#Brand #Storytelling <span>0:12</span></span>
+    </a>
     <button class="film-card" data-film="/assets/videos/ai-rolex.mp4" aria-haspopup="dialog" aria-label="Play Rolex concept">
       <img loading="lazy" src="/assets/videos/ai-rolex.jpg" alt="">
-      <span class="film-time">0:08</span><span class="film-title">Rolex concept</span>
+      <span class="film-title">Rolex concept</span>
+      <span class="film-meta">#Product #Luxury <span>0:08</span></span>
     </button>
     <button class="film-card" data-film="/assets/videos/ai-bike.mp4" aria-haspopup="dialog" aria-label="Play Bike concept">
       <img loading="lazy" src="/assets/videos/ai-bike.jpg" alt="">
-      <span class="film-time">0:08</span><span class="film-title">Bike concept</span>
+      <span class="film-title">Bike concept</span>
+      <span class="film-meta">#Automotive #Concept <span>0:08</span></span>
     </button>
     <button class="film-card" data-film="/assets/videos/ai-smile.mp4" aria-haspopup="dialog" aria-label="Play Smile animation">
       <img loading="lazy" src="/assets/videos/ai-smile.jpg" alt="">
-      <span class="film-time">1:01</span><span class="film-title">Smile animation</span>
+      <span class="film-title">Smile animation</span>
+      <span class="film-meta">#Character #Animation <span>1:01</span></span>
     </button>
     <button class="film-card" data-film="/assets/videos/ai-dent.mp4" aria-haspopup="dialog" aria-label="Play Dental explainer">
       <img loading="lazy" src="/assets/videos/ai-dent.jpg" alt="">
-      <span class="film-time">0:50</span><span class="film-title">Dental explainer</span>
+      <span class="film-title">Dental explainer</span>
+      <span class="film-meta">#Dental #Explainer <span>0:50</span></span>
     </button>
     <button class="film-card" data-film="/assets/videos/restaurant-walkthrough.mp4" aria-haspopup="dialog" aria-label="Play Restaurant tour">
       <img loading="lazy" src="/assets/videos/restaurant-walkthrough.webp" alt="">
-      <span class="film-time">0:08</span><span class="film-title">Restaurant tour</span>
+      <span class="film-title">Restaurant tour</span>
+      <span class="film-meta">#Restaurant #Walkthrough <span>0:08</span></span>
     </button>
   </div>
 </section>
-<dialog class="film-player" aria-labelledby="film-name">
+<section class="work-cta wrap" id="start-project" aria-labelledby="work-cta-title">
+  <span data-text-fx class="work-cta-label">Let’s work together</span>
+  <h2 id="work-cta-title">Have a project<br>in mind?</h2>
+  <p>Tell me what you’re launching and who you want to reach. I’ll help you plan the creative work and the ads.</p>
+  <a href="/contact/">Tell me about it <span aria-hidden="true">↗</span></a>
+</section>
+<dialog data-text-fx="off" class="film-player" aria-labelledby="film-name">
   <div><h2 id="film-name"></h2><button aria-label="Close video" autofocus>×</button></div>
   <video controls playsinline preload="none"></video>
 </dialog>
-</main><dialog class="creative-dialog" aria-labelledby="art-title"><header><h2 id="art-title">Design preview</h2><button class="creative-close" aria-label="Close preview">Close ×</button></header><div class="creative-preview"></div></dialog></body></html>
+</main>
+<footer class="footer-luxury">
+    <div class="wrap">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a class="footer-logo" href="/">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>marketing.adil</span>
+          </a>
+          <p class="footer-tagline-text">Digital marketer from Kerala. Building brands that scale with strategy, not luck.</p>
+
+          <a class="footer-project-link" href="/contact/">Let’s work together <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="footer-nav-cols">
+          <div>
+            <div class="footer-col-title">Explore</div>
+            <div class="footer-col-links">
+              <a href="/">Home</a>
+              <a href="/#about">About Me</a>
+              <a href="/#faq">FAQ</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Services</div>
+            <div class="footer-col-links">
+              <a href="/#services">Performance Ads</a>
+              <a href="/#services">Social Media</a>
+              <a href="/#services">SEO &amp; GEO</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Works</div>
+            <div class="footer-col-links">
+              <a href="/#work">Selected Projects</a>
+              <a href="#videos">Motion &amp; AI Video</a>
+              <a href="/contact/">Get Quote</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <div class="footer-col-links">
+              <a href="https://wa.me/917736735421" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href="https://www.linkedin.com/in/mohammedadilkp/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.instagram.com/aadhil.l/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://x.com/mohdadilkp" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+              <a href="https://www.behance.net/adil-digitalmarketer" target="_blank" rel="noopener noreferrer">Behance</a>
+              <a href="mailto:mohammedaadhilkp@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-info-bar">
+        <div class="footer-company-info">
+          <strong>Mohammed Adil KP</strong><br>
+          Kannur, Kerala — India • <a href="mailto:mohammedaadhilkp@gmail.com">mohammedaadhilkp@gmail.com</a>
+        </div>
+        <div class="footer-social-icons">
+          <a href="https://wa.me/917736735421" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer"><img class="whatsapp-icon" src="/assets/whatsapp-white.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+          <a href="https://www.linkedin.com/in/mohammedadilkp/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg></a>
+          <a href="https://www.behance.net/adil-digitalmarketer" aria-label="Behance" title="Behance" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h5a3 3 0 0 1 0 6H2V6Zm0 6h5a3 3 0 0 1 0 6H2v-6ZM16 6h5M14 14h8a4 4 0 0 0-8 0v1a4 4 0 0 0 7.2 2.4"/></svg></a>
+          <a href="https://x.com/mohdadilkp" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3l13.31 17.403Z"/></svg></a>
+          <a href="https://www.instagram.com/aadhil.l/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:mohammedaadhilkp@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href="tel:+917736735421" aria-label="Phone" title="Phone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 3 3 5-2 2a16 16 0 0 0 6 6l2-2 5 3v3a2 2 0 0 1-2 1C10 20 4 14 3 5a2 2 0 0 1 1-2Z"/></svg></a>
+
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>© 2026 Mohammed Adil KP. All rights reserved.</span>
+        <span>Built with passion in Kerala.</span>
+      </div>
+      <div class="footer-giant-watermark" aria-hidden="true">Mohammed Adil<span class="footer-name-highlight">Mohammed Adil</span></div>
+    </div>
+  </footer>
+<script defer src="/js/footer-glow.js?v=1"></script>
+<dialog data-text-fx="off" class="creative-dialog" aria-labelledby="art-title"><header><h2 id="art-title">Design preview</h2><button class="creative-close" aria-label="Close preview">Close ×</button></header><div class="creative-preview"></div></dialog></body></html>

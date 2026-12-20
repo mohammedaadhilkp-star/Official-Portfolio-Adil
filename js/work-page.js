@@ -173,7 +173,21 @@ render(performance.now());
 
 const player = document.querySelector('.film-player');
 const film = player.querySelector('video');
-document.querySelectorAll('.film-card').forEach(card => {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const previewObserver = new IntersectionObserver(entries => {
+    for (const { target: video, intersectionRatio } of entries) {
+      if (intersectionRatio < 0.25) {
+        video.pause();
+        continue;
+      }
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+    }
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.film-card video[data-src]').forEach(video => previewObserver.observe(video));
+}
+
+document.querySelectorAll('.film-card[data-film]').forEach(card => {
   card.addEventListener('click', () => {
     player.querySelector('h2').textContent = card.querySelector('.film-title').textContent;
     film.poster = card.querySelector('img').src;
@@ -190,4 +204,35 @@ player.addEventListener('close', () => {
   film.pause();
   film.removeAttribute('src');
   film.load();
+});
+
+const resultsRail = document.querySelector('.meta-rail');
+const resultView = document.querySelector('.meta-view');
+const resultArrows = document.querySelectorAll('.meta-controls button');
+function updateResultArrows() {
+  resultArrows[0].disabled = resultsRail.scrollLeft <= 1;
+  resultArrows[1].disabled = resultsRail.scrollLeft + resultsRail.clientWidth >= resultsRail.scrollWidth - 1;
+}
+resultArrows.forEach((arrow, i) => arrow.addEventListener('click', () => {
+  const step = resultsRail.children[1].offsetLeft - resultsRail.children[0].offsetLeft;
+  resultsRail.scrollBy({left: i ? step : -step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}));
+resultsRail.addEventListener('scroll', updateResultArrows, {passive:true});
+new ResizeObserver(updateResultArrows).observe(resultsRail);
+resultsRail.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.meta-card');
+    const label = card.querySelector('.meta-caption p').textContent;
+    const report = card.querySelector('.meta-preview').firstElementChild.cloneNode(true);
+    if (report.tagName === 'IMG') {
+      report.loading = 'eager';
+      report.alt = label + ' — ' + button.textContent;
+    }
+    resultView.querySelector('h3').textContent = label;
+    resultView.querySelector('.meta-content').replaceChildren(report);
+    resultView.showModal();
+  });
+});
+resultView.addEventListener('click', event => {
+  if (event.target === resultView) resultView.close();
 });

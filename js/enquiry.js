@@ -41,6 +41,7 @@
     const details = [
       ['Client', data.get('name')],
       ['Company', data.get('company')],
+      ['Website', data.get('website')],
       ['email', data.get('email')],
       ['Phone', data.get('phone')],
       ['Service', service],

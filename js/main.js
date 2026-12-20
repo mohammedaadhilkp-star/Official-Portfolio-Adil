@@ -323,3 +323,11 @@ document.querySelector('.faq-expand-all')?.addEventListener('click', () => {
 });
 
 // Experience path progress is maintained independently in journey.js.
+
+// Keep the backup portrait visible if the full photograph fails to load.
+const aboutPhoto = document.querySelector('.about-studio-portrait-photo img');
+if (aboutPhoto) {
+  aboutPhoto.addEventListener('error', () => { aboutPhoto.hidden = true; });
+  aboutPhoto.addEventListener('load', () => { aboutPhoto.hidden = false; });
+  aboutPhoto.hidden = aboutPhoto.complete && !aboutPhoto.naturalWidth;
+}
