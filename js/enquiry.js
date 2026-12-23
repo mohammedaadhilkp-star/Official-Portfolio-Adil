@@ -30,30 +30,6 @@
     document.body.classList.add('enquiry-confirmation-open');
     confirmation.showModal();
   }
-  function leadEmail(data) {
-    const lead = new FormData();
-    const service = data.get('service') || data.get('interest') || 'Project enquiry';
-    const client = data.get('name').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 70);
-    lead.set('_subject', `New lead · ${service} · ${client}`);
-    lead.set('_template', data.get('_template'));
-    lead.set('_honey', data.get('_honey') || '');
-    // FormSubmit uses the lowercase email field for Gmail replies.
-    const details = [
-      ['Client', data.get('name')],
-      ['Company', data.get('company')],
-      ['Website', data.get('website')],
-      ['email', data.get('email')],
-      ['Phone', data.get('phone')],
-      ['Service', service],
-      ['Budget', data.get('budget')],
-      ['Message', data.get('message')]
-    ];
-    for (const [label, value] of details) {
-      if (value?.trim()) lead.set(label, value.trim());
-    }
-    return lead;
-  }
-
   function offerEmail(form, status) {
     const address = 'mohammedaadhilkp@gmail.com';
     const link = document.createElement('a');
@@ -101,18 +77,15 @@
       status.textContent = 'Your enquiry is sending in the background.';
       if (typeof HTMLDialogElement !== 'undefined') showConfirmation(button, 'Your enquiry is sending in the background. You can keep browsing.');
       try {
-        const isAudit = form.getAttribute('action') === '/api/audit';
-        const endpoint = isAudit ? form.action : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-        const response = await fetch(endpoint, {
+        const response = await fetch(form.action, {
           method: 'POST',
-          body: isAudit ? new URLSearchParams(data) : leadEmail(data),
+          body: new URLSearchParams(data),
           keepalive: true,
           headers: { Accept: 'application/json' },
           signal: controller.signal
         });
         const result = await response.json();
-        if (!response.ok || ![true, 'true'].includes(result.success) ||
-            /activat|confirm.*email/i.test(result.message || '')) {
+        if (!response.ok || result.success !== true) {
           throw new Error('Delivery unconfirmed');
         }
         const current = new FormData(form);

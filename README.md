@@ -14,7 +14,8 @@ Open http://127.0.0.1:8000/index.html. The pages are also readable directly from
 
 ## Project enquiries
 
-Both project forms send directly to FormSubmit. A delayed response can occur even when Gmail receives the message. The browser waits for confirmation without automatically resending. If confirmation never arrives, the visitor can use a prefilled email draft. The site does not store a backup of enquiries.
+Project enquiries and audit requests use Brevo. WhatsApp drafts stay separate.
+If delivery is unconfirmed, the visitor can open a prefilled email draft.
 
 ## Latest visual direction
 
@@ -75,9 +76,9 @@ Each page has a unique title and description. Add domain-dependent canonical URL
 
 One H1 per page, visible keyboard focus, semantic headings/landmarks, keyboard-operable mobile navigation and accordions, image alt text, and reduced-motion handling. Mobile navigation remains expanded without JavaScript. The hero photo reserves its dimensions and the About image is lazy-loaded. Motion uses bounded transforms; native scrolling is retained. No remote media or oversized 3D asset is loaded.
 
-### Audit email delivery
+### Brevo lead automation
 
-Both free audit forms post to the Vercel function at `/api/audit`. Set
+Audit and project forms post to `/api/audit` and `/api/enquiry`. Set
 `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` (a verified Brevo sender) in the
 Vercel project's server environment and redeploy. Keep secrets out of the
 repository and browser. Use Vercel's development server for local delivery
@@ -85,4 +86,13 @@ tests. A static HTTP server only previews the forms.
 
 Requests go to mohammedaadhilkp@gmail.com with the visitor as Reply-To.
 Success means Brevo accepted the message. Check Brevo transactional logs
-for delivery. The forms do not subscribe visitors to marketing lists.
+for delivery. The API key needs transactional email and contact write access.
+
+Each submission saves the email in Brevo Contacts without changing opt-out
+flags. Full details go to the inbox. Optional BREVO_AUDIT_LIST_ID and
+BREVO_PROJECT_LIST_ID select dedicated internal lead lists by numeric ID.
+Leave these unset for unlisted contacts. Check existing Brevo automations
+before enabling list assignment. Contact sync failures are flagged in the
+notification. No customer email is sent by the website.
+
+Run mocked tests with `node --test tests/lead.test.js`.
