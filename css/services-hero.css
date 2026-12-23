@@ -1,0 +1,28 @@
+.blog-hero.services-hero {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 110%, #1055c6, #061538 55%, #03091c);
+}
+.service-mosaic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 54% 41% at 50% 53%, #0001 24%, #000 100%);
+}
+.services-hero .services-hero-actions {
+  background: radial-gradient(ellipse, #03091c55, transparent 65%);
+}
+
+/* Blend the animated tiles into the services directory at every frame. */
+.services-page { --directory-bg: #f0f0f0; background-color: var(--directory-bg); }
+.services-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(100px, 20%, 180px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #f0f0f033 32%, #f0f0f0d9 82%, var(--directory-bg) 99%);
+}

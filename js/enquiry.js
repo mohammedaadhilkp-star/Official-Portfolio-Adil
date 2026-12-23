@@ -59,6 +59,19 @@
       updateCount();
     }
     let sending = false;
+    const fold = form.querySelector('.fold-send');
+    const label = fold?.querySelector('.fold-label');
+    const idleText = label?.textContent;
+    let restoreTimer;
+    function restoreButton() {
+      clearTimeout(restoreTimer);
+      delete fold.dataset.state;
+      label.textContent = idleText;
+    }
+    if (fold) {
+      form.addEventListener('reset', () => { if (!sending) restoreButton(); });
+      form.addEventListener('input', () => { if (!sending && fold.dataset.state) restoreButton(); });
+    }
     form.addEventListener('submit', async event => {
       if (event.submitter?.value === 'whatsapp') return;
       event.preventDefault();
@@ -71,11 +84,15 @@
       const timeout = setTimeout(() => controller.abort(), 90000);
       sending = true;
       button.setAttribute('aria-disabled', 'true');
-      button.textContent = 'Sending…';
+      if (fold) {
+        clearTimeout(restoreTimer);
+        fold.dataset.state = 'sending';
+        label.textContent = 'Sending…';
+      } else button.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
       const data = new FormData(form);
       status.textContent = 'Your enquiry is sending in the background.';
-      if (typeof HTMLDialogElement !== 'undefined') showConfirmation(button, 'Your enquiry is sending in the background. You can keep browsing.');
+      if (!fold && typeof HTMLDialogElement !== 'undefined') showConfirmation(button, 'Your enquiry is sending in the background. You can keep browsing.');
       try {
         const response = await fetch(form.action, {
           method: 'POST',
@@ -91,15 +108,22 @@
         const current = new FormData(form);
         if (Array.from(data).every(([name, value]) => current.get(name) === value)) form.reset();
         status.textContent = 'Your enquiry has been submitted successfully.';
-        if (confirmation?.open) confirmation.querySelector('p').textContent = 'Your enquiry was submitted. I’ll get back to you soon.';
+        if (fold) {
+          fold.dataset.state = 'sent';
+          label.textContent = 'Sent!';
+          restoreTimer = setTimeout(restoreButton, 2800);
+        } else if (confirmation?.open) confirmation.querySelector('p').textContent = 'Your enquiry was submitted. I’ll get back to you soon.';
       } catch {
         offerEmail(form, status);
-        if (confirmation?.open) confirmation.close();
+        if (fold) {
+          fold.dataset.state = 'retry';
+          label.textContent = 'Try again';
+        } else if (confirmation?.open) confirmation.close();
       } finally {
         clearTimeout(timeout);
         sending = false;
         button.removeAttribute('aria-disabled');
-        button.textContent = original;
+        if (!fold) button.textContent = original;
         form.removeAttribute('aria-busy');
       }
     });

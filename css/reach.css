@@ -1,4 +1,4 @@
-#enquiry { padding: 64px 16px 96px; scroll-margin-top: 70px }
+#enquiry { padding: 64px 0 96px; scroll-margin-top: 70px }
 .reach {
   display:grid;
   grid-template-columns:43.5% 56.5%;
@@ -50,7 +50,7 @@
 .reach-message { position:relative }
 .reach textarea { display:block; resize:vertical; min-height:110px; padding-bottom:30px }
 .reach-count { position:absolute; right:19px; bottom:8px; pointer-events:none }
-.reach-actions { display:flex; align-items:center; gap:10px; border-top:1px solid #eee; padding-top:18px; margin-top:6px }
+.reach-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-top:1px solid #eee; padding-top:18px; margin-top:6px }
 .reach-actions small { margin-right:auto; color:#666 }
 .reach button { width:auto; cursor:pointer; padding:9px 18px }
 .reach button[value=email] { background:#242424; color:white; border-color:#242424 }
@@ -98,8 +98,115 @@
 .consultation-form button:hover { background:#343434 }
 
 @media (min-width: 1000px) {
-  #enquiry .reach { max-width:1050px; font-size:16px }
-  #enquiry .reach-info, #enquiry .reach-panel { padding:26px }
-  #enquiry .reach form { gap:19px 16px }
-  #enquiry .reach textarea { min-height:124px }
+  .reach { max-width:1050px; font-size:16px }
+  .reach-info, .reach-panel { padding:26px }
+  .reach form { gap:19px 16px }
+  .reach textarea { min-height:124px }
+}
+
+/* Keep the moving portfolio tiles strongest at the edges of the hero. */
+.dome-hero { isolation: isolate }
+.dome-hero > .hero-grid { z-index: -1 }
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  mask-image: radial-gradient(ellipse 55% 52% at 50% 55%, transparent 28%, #000 100%),
+              linear-gradient(#000 74%, transparent 98%);
+  mask-composite: intersect;
+}
+.hero-grid-row {
+  display: flex;
+  gap: 12px;
+  rotate: -10deg;
+  transform-origin: center var(--pivot);
+  transition: transform 1.2s cubic-bezier(.2,.75,.25,1);
+  transform: translateX(var(--shift, 0px));
+}
+.hero-grid-row > div {
+  width: max(18vw, 240px);
+  aspect-ratio: 1.6;
+  flex: none;
+  border-radius: 16px;
+  background: center / cover;
+  opacity: .22;
+  transition: opacity .6s;
+  animation: hero-grid-drift 12s ease-in-out infinite alternate;
+}
+.hero-grid-row:nth-child(even) > div { animation-direction: alternate-reverse }
+.hero-grid-row > div.is-lit { opacity: .4 }
+@keyframes hero-grid-drift {
+  from { translate: -32px }
+  to { translate: 32px }
+}
+@media (max-width: 600px) {
+  .hero-grid-row > div { width: 180px; opacity: .16 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-row > div { animation: none }
+  .hero-grid-row { transform: none; transition: none }
+}
+
+/* Project enquiry: fold the sheet while waiting, fly only on acceptance. */
+.reach button.fold-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 148px;
+  padding-inline: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s;
+}
+.reach button.fold-send:is(:hover, :focus-visible, [data-state="sending"], [data-state="sent"]) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.fold-send[data-state="sending"] { cursor: progress }
+.fold-paper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transform: rotate(12deg);
+  transition: transform .3s;
+}
+.fold-paper::before, .fold-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(0 42%, 100% 0, 39% 57%);
+  transition: clip-path .35s ease;
+}
+.fold-paper::after {
+  opacity: .72;
+  clip-path: polygon(46% 64%, 100% 0, 72% 100%);
+}
+.fold-send:hover .fold-paper { transform: translate(2px,-1px) }
+.fold-send[data-state="retry"] .fold-paper { transform: rotate(-180deg) }
+.fold-send[data-state="sent"] .fold-label { transform: translateX(13px); transition: transform .4s .35s }
+.fold-send[data-state="sent"] .fold-paper { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .fold-send:is([data-state="sending"],[data-state="sent"]) .fold-paper::before {
+    animation: fold-top .36s ease-out backwards;
+  }
+  .fold-send:is([data-state="sending"],[data-state="sent"]) .fold-paper::after {
+    animation: fold-bottom .36s ease-out backwards;
+  }
+  .fold-send[data-state="sending"] .fold-paper { animation: plane-ready .75s .36s infinite alternate ease-in-out }
+  .fold-send[data-state="sent"] .fold-paper { animation: plane-launch .55s .36s both cubic-bezier(.6,0,.4,1) }
+}
+@keyframes fold-top { from { clip-path: polygon(6% 6%,94% 6%,6% 94%) } }
+@keyframes fold-bottom { from { clip-path: polygon(6% 94%,94% 6%,94% 94%) } }
+@keyframes plane-ready { from { transform: translateY(2px) rotate(15deg) } to { transform: translateY(-2px) } }
+@keyframes plane-launch {
+  0% { opacity: 1; transform: translate(0,0) }
+  30% { opacity: 1; transform: translate(-5px,3px) rotate(10deg) }
+  100% { opacity: 0; transform: translate(56px,-32px) rotate(14deg) }
 }

@@ -9,11 +9,11 @@
   <link rel="canonical" href="https://adilkp.vercel.app/blog">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css?v=114">
-  <link rel="preload" as="image" href="assets/hero-background.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/css/blog-hero.css?v=3">
   <script defer src="/js/text-fx.js?v=4"></script>
 
 
-  <script defer src="js/blog.js?v=2"></script>
+  <script defer src="js/blog.js?v=3"></script>
   <link rel="preload" href="/assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -47,17 +47,57 @@
     <a href="https://calendly.com/mohammedaadhilkp" class="header-cta-btn" data-schedule-call target="_blank" rel="noopener noreferrer"><span class="schedule-call-dot" aria-hidden="true"></span>Schedule a call</a>
   </header>
   <main id="main">
-    <section class="blog-hero" aria-labelledby="blog-heading">
+    <section class="blog-hero blog-wave" aria-labelledby="blog-heading">
+      <div class="gradient-bars" aria-hidden="true"></div>
       <div class="wrap">
         <h1 id="blog-heading">Your All-in-One<br>Digital Marketer’s Guide to Growth</h1>
         <p class="blog-hero-description">Insights on marketing, design, motion, and web development—all in one place.</p>
       </div>
-      <a class="blog-scroll-cue" href="#upcoming-blogs">Scroll for more <span aria-hidden="true">↓</span></a>
+      <a class="blog-scroll-cue" href="/blog/#upcoming-blogs">Scroll for more <span aria-hidden="true">↓</span></a>
     </section>
-    <section class="blog-coming-soon" id="upcoming-blogs" aria-labelledby="upcoming-blogs-heading">
-      <p class="eyebrow">THE BLOG</p>
-      <h2 id="upcoming-blogs-heading">Blogs coming soon</h2>
-      <p>Marketing insights, creative ideas, and lessons in digital growth. Stay tuned.</p>
+    <section class="blog-library wrap" id="upcoming-blogs" aria-labelledby="upcoming-blogs-heading" data-text-fx="off">
+      <div class="blog-feature">
+        <h2 id="upcoming-blogs-heading">Featured essay</h2>
+        <details>
+          <summary>
+            <img src="/assets/services/performance-marketing-optimized.jpg" alt="" width="960" height="505">
+            <span class="blog-topic">Performance marketing</span>
+            <strong>What happens after the click?</strong>
+            <span class="blog-deck">A simple way to spot where a promising ad loses people on the way to an enquiry.</span>
+            <span class="blog-read">Read essay</span>
+          </summary>
+          <div class="blog-copy">
+            <p>Imagine tapping an ad for a free website review. The page opens with “We build digital experiences.” You scroll past a team photo, six services and a client logo wall. Where did the review go?</p>
+            <p>Try the same journey with your own ad on a phone. Read the last line of the ad aloud, tap through and read the first line of the page. Do they sound like two halves of the same conversation?</p>
+            <p>For the review offer, start with “Get a free review of your homepage.” Explain what the visitor will receive, show a sample finding and ask for the website address and an email. Save the project budget question for a later conversation.</p>
+            <p>Keep the ad running unchanged while you test the new page. Compare the number of qualified enquiries per hundred visits. That tells you whether the clearer promise helped the right people take the next step.</p>
+          </div>
+        </details>
+      </div>
+      <div class="blog-list">
+        <h2>Reading list</h2>
+        <details>
+          <summary>
+            <img src="/assets/services/seo-selected-optimized.jpg" alt="" loading="lazy">
+            <span><span class="blog-topic">SEO</span><strong>Turn a customer question into a useful page</strong></span>
+          </summary>
+          <div class="blog-copy"><p>Look through your last ten enquiries. Pick a question that came up twice, such as “How long does a website redesign take?” Use those words as the headline.</p><p>Give a direct answer first. Then walk through one example timeline and explain what might delay it. Link to the page from your service description so visitors can find it before they reach the enquiry form.</p></div>
+        </details>
+        <details>
+          <summary>
+            <img src="/assets/services/motion-photo-optimized.jpg" alt="" loading="lazy">
+            <span><span class="blog-topic">Motion design</span><strong>Test your video’s opening with the sound off</strong></span>
+          </summary>
+          <div class="blog-copy"><p>Mute the first three seconds and pause. Can someone tell what changed? For a furniture restoration reel, open with a scratched tabletop and a single clean stripe of polished wood.</p><p>Now play the clip with sound. Let the scrape of the tool land on the first visible stroke. The viewer can follow the idea either way, and the audio adds texture.</p></div>
+        </details>
+        <details>
+          <summary>
+            <img src="/assets/services/web-photo-optimized.jpg" alt="" loading="lazy">
+            <span><span class="blog-topic">Web design</span><strong>A five-minute mobile form check</strong></span>
+          </summary>
+          <div class="blog-copy"><p>Open your contact form on a phone and fill it out with one thumb. Watch what happens when the keyboard appears. Is the field label still visible? Does the email field give you an @ key?</p><p>Leave one required field blank and press Send. Check that the page shows you exactly what to fix and keeps the answers you already typed. Stop before sending a real enquiry.</p></div>
+        </details>
+      </div>
     </section>
   </main>
 
@@ -137,6 +177,6 @@
       <div class="footer-giant-watermark" aria-hidden="true">Mohammed Adil<span class="footer-name-highlight">Mohammed Adil</span></div>
     </div>
   </footer>
-<script defer src="/js/footer-glow.js?v=1"></script>
+<script defer src="/js/footer-glow.js?v=2"></script>
 </body>
 </html>

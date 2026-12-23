@@ -175,7 +175,8 @@
   <link rel="preload" href="/assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/marketing.css?v=6">
   <script defer src="/js/marketing.js?v=3"></script>
-  <link rel="stylesheet" href="/css/reach.css?v=6">
+  <link rel="stylesheet" href="/css/reach.css?v=10">
+  <script defer src="/js/hero-grid.js?v=1"></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -211,6 +212,7 @@
 
   <main id="main">
 <section class="dome-hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-pill-badge">
         <span class="badge-spark" aria-hidden="true"></span>
         <span>Digital Marketing Specialist</span>
@@ -856,7 +858,10 @@
           <div class="reach-actions">
             <small>* Required fields</small>
             <button type="reset">Reset</button>
-            <button type="submit" name="channel" value="email">Send message</button>
+            <button class="fold-send" type="submit" name="channel" value="email">
+              <span class="fold-label">Send message</span>
+              <span class="fold-paper" aria-hidden="true"></span>
+            </button>
           </div>
           <p data-email-status id="enquiry-feedback" role="status" aria-live="polite"></p>
         </form>
@@ -946,8 +951,8 @@
   <script defer src="js/work-gallery.js?v=9"></script>
   <script defer src="js/featured-projects.js?v=3"></script>
   <script defer src="js/services.js?v=2"></script>
-  <script defer src="js/enquiry.js?v=9"></script>
-  <script defer src="/js/footer-glow.js?v=1"></script>
+  <script defer src="js/enquiry.js?v=10"></script>
+  <script defer src="/js/footer-glow.js?v=2"></script>
   <script defer src="js/globe.js?v=6"></script>
   <script defer src="js/video-carousel.js?v=8"></script>
 </body>
