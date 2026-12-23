@@ -58,7 +58,6 @@
     const address = 'mohammedaadhilkp@gmail.com';
     const link = document.createElement('a');
     link.textContent = 'open an email draft';
-    link.style.textDecoration = 'underline';
     link.href = 'mailto:' + address;
     link.addEventListener('click', () => {
       const body = Array.from(new FormData(form))
@@ -72,6 +71,17 @@
     status.style.overflowWrap = 'anywhere';
   }
   document.querySelectorAll('[data-email-enquiry]').forEach(form => {
+    const counter = form.querySelector('.reach-count');
+    if (counter) {
+      const message = form.elements.message;
+      const updateCount = () => { counter.textContent = message.value.length + '/' + message.maxLength; };
+      message.addEventListener('input', updateCount);
+      form.addEventListener('reset', () => requestAnimationFrame(updateCount));
+      form.querySelector('[type="reset"]').addEventListener('click', () => {
+        if (!sending) form.querySelector('[data-email-status]').replaceChildren();
+      });
+      updateCount();
+    }
     let sending = false;
     form.addEventListener('submit', async event => {
       if (event.submitter?.value === 'whatsapp') return;
@@ -91,9 +101,11 @@
       status.textContent = 'Your enquiry is sending in the background.';
       if (typeof HTMLDialogElement !== 'undefined') showConfirmation(button, 'Your enquiry is sending in the background. You can keep browsing.');
       try {
-        const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        const isAudit = form.getAttribute('action') === '/api/audit';
+        const endpoint = isAudit ? form.action : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        const response = await fetch(endpoint, {
           method: 'POST',
-          body: leadEmail(data),
+          body: isAudit ? new URLSearchParams(data) : leadEmail(data),
           keepalive: true,
           headers: { Accept: 'application/json' },
           signal: controller.signal

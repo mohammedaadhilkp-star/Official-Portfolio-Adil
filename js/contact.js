@@ -33,26 +33,6 @@
     showDraft('enquiry-feedback', `https://wa.me/917736735421?text=${encodeURIComponent(message)}`, 'WhatsApp');
   });
 
-  const booking = document.getElementById('consultation-request');
-  const date = document.getElementById('booking-date');
-  const time = document.getElementById('booking-time');
-  const todayIST = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  date.min = todayIST();
-  const clearDateError = () => { date.setCustomValidity(''); time.setCustomValidity(''); };
-  date.addEventListener('input', clearDateError); time.addEventListener('change', clearDateError);
-  booking.addEventListener('submit', event => {
-    event.preventDefault(); clearDateError(); date.min = todayIST();
-    const [clock, meridiem] = time.value.split(' ');
-    if (date.value && clock && meridiem) {
-      let [hours, minutes] = clock.split(':').map(Number); hours = hours % 12 + (meridiem === 'PM' ? 12 : 0);
-      const requested = new Date(`${date.value}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00+05:30`);
-      if (requested <= new Date()) time.setCustomValidity('Please choose a future date and time in IST.');
-    }
-    if (!booking.reportValidity()) return;
-    const data = new FormData(booking);
-    const message = ['Hi Adil, I’d like to request a 30-minute consultation.', '', `Name: ${data.get('name')}`, `Email: ${data.get('email')}`, `Preferred date: ${data.get('date')}`, `Preferred time: ${data.get('time')} IST (UTC+05:30)`, `Topic: ${data.get('topic') || 'Discuss my project and goals'}`, '', 'Please confirm whether this time is available and share the call details.'].join('\n');
-    showDraft('booking-feedback', `https://wa.me/917736735421?text=${encodeURIComponent(message)}`, 'WhatsApp');
-  });
   function showDraft(id, url, destination) {
     const status = document.getElementById(id);
     status.replaceChildren(document.createTextNode(`Your draft is ready. Review and send it in ${destination}. `));

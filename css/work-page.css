@@ -168,7 +168,7 @@ html:has(.meta-view[open]) { overflow:hidden; }
   letter-spacing:.08em;
   color:#666;
 }
-.film-card:is(:hover,:focus-visible) .film-title { text-decoration:underline; text-underline-offset:.16em; }
+.film-card:is(:hover,:focus-visible) .film-title { opacity:.8; }
 html:has(.film-player[open]) { overflow:hidden; }
 .film-player { width:fit-content; max-width:96vw; background:#101010; color:white; border-radius:16px; padding:0; }
 .film-player div { display:flex; align-items:center; justify-content:space-between; padding:4px 6px 4px 16px; }

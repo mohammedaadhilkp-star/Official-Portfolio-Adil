@@ -74,3 +74,15 @@ Each page has a unique title and description. Add domain-dependent canonical URL
 ## Accessibility and performance
 
 One H1 per page, visible keyboard focus, semantic headings/landmarks, keyboard-operable mobile navigation and accordions, image alt text, and reduced-motion handling. Mobile navigation remains expanded without JavaScript. The hero photo reserves its dimensions and the About image is lazy-loaded. Motion uses bounded transforms; native scrolling is retained. No remote media or oversized 3D asset is loaded.
+
+### Audit email delivery
+
+Both free audit forms post to the Vercel function at `/api/audit`. Set
+`BREVO_API_KEY` and `BREVO_SENDER_EMAIL` (a verified Brevo sender) in the
+Vercel project's server environment and redeploy. Keep secrets out of the
+repository and browser. Use Vercel's development server for local delivery
+tests. A static HTTP server only previews the forms.
+
+Requests go to mohammedaadhilkp@gmail.com with the visitor as Reply-To.
+Success means Brevo accepted the message. Check Brevo transactional logs
+for delivery. The forms do not subscribe visitors to marketing lists.
