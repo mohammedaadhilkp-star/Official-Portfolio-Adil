@@ -593,6 +593,7 @@ html.preloader-active{overflow:hidden;background:#fff}
   background: linear-gradient(#fff, #f8f6f2 48%, #fff);
   overflow: hidden;
 }
+.brand-trust { margin: 0 0 16px; text-align: center; font-size: 13px; color: #626262; }
 .brand-marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -2854,7 +2855,7 @@ video.featured-panel-image.is-playing { opacity: 1; }
 
 /* Dedicated services directory and homepage link. */
 .service-all-button { flex-shrink: 0; letter-spacing: 0; white-space: nowrap; }
-.services-page { background: #f0f0f0; }
+.services-page { --wave-end: #f0f0f0; background: #f0f0f0; }
 .services-directory { padding-top: 100px; }
 .services-directory-intro { padding: 45px 0 65px; border-bottom: 1px solid #cecdc9; }
 .services-directory-intro h1 { font-size: clamp(42px, 6vw, 80px); max-width: 1000px; }
