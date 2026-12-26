@@ -4,7 +4,7 @@
   const rail=document.querySelector('.bend-carousel');
   if(!rail)return;
   const section=document.querySelector('#videos'),cards=[...rail.querySelectorAll('.bend-card')];
-  const toolbar=section.querySelector('.bend-toolbar'),pause=section.querySelector('.bend-pause'),count=section.querySelector('.bend-count');
+  const pause=section.querySelector('.bend-pause'),count=section.querySelector('.bend-count');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),dialog=section.querySelector('.bend-dialog'),player=section.querySelector('.bend-dialog-player');
   let width=0,cw=0,ch=0,step=0,radius=0,focal=0,pos=0,velocity=0,target=null,frame=0,last=0;
   let visible=false,paused=reduced.matches,hover=false,focused=false,pointer=null,px=0,py=0,startX=0,startY=0,prevTime=0,lastManual=0;
@@ -161,5 +161,5 @@
   document.addEventListener('visibilitychange',()=>{syncPreviews();if(document.hidden){cancelAnimationFrame(frame);frame=0;}else{last=0;schedule();}});
   new ResizeObserver(geometry).observe(rail);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncPreviews();if(visible){last=0;schedule();}else{cancelAnimationFrame(frame);frame=0;}},{threshold:.1}).observe(rail);
-  rail.classList.add('is-enhanced');toolbar.hidden=false;geometry();syncPause();
+  rail.classList.add('is-enhanced');geometry();syncPause();
 })();

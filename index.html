@@ -27,9 +27,9 @@
   <meta name="twitter:image" content="https://adilkp.vercel.app/assets/adil-share-card.jpg">
   <meta name="twitter:image:alt" content="Mohammed Adil KP, Performance Marketing Specialist">
 
-  <link rel="preload" as="image" href="assets/hero-background.jpg" type="image/jpeg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css?v=131">
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=140">
+  <script defer src="/js/faq.js?v=1"></script>
   <script defer src="/js/text-fx.js?v=4"></script>
 
 
@@ -176,7 +176,8 @@
   <link rel="stylesheet" href="/css/marketing.css?v=6">
   <script defer src="/js/marketing.js?v=3"></script>
   <link rel="stylesheet" href="/css/reach.css?v=10">
-  <script defer src="/js/hero-grid.js?v=1"></script>
+  <link rel="stylesheet" href="/css/blog-hero.css?v=5">
+  <script defer src="/js/hero-wave.js?v=1"></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -186,8 +187,7 @@
     <header class="floating-header" id="site-header">
     <div class="header-pill-inner">
       <a class="brand-pill" href="#hero" aria-label="Adil KP home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">adilKP</span>
+        <img src="/assets/favicon.svg?v=3" width="40" height="40" alt="">
       </a>
 
       <nav class="nav-pill-track" id="navigation" aria-label="Main navigation">
@@ -211,26 +211,18 @@
   </header>
 
   <main id="main">
-<section class="dome-hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-pill-badge">
-        <span class="badge-spark" aria-hidden="true"></span>
-        <span>Digital Marketing Specialist</span>
-      </div>
-
-      <h1 class="hero-h1 split-blur" id="hero-title">World first all in one<br>Digital Marketer</h1>
-      <p class="hero-sub split-blur">Strategy, ads, content and video, all from one marketer,<br>built to bring you leads and sales.</p>
-
+<section class="blog-hero blog-wave" id="hero" aria-labelledby="hero-title">
+    <div class="gradient-bars" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 id="hero-title">World first all in one<br>Digital Marketer</h1>
+      <p class="blog-hero-description">Strategy, ads, content and video, all from one marketer,<br>built to bring you leads and sales.</p>
       <div class="hero-cta-buttons">
         <a href="/contact/" class="hero-btn-white"><span>Let’s talk</span><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         <a href="/work/" class="hero-btn-glass"><span>View work</span><svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
-
-      <a class="hero-scroll-cue" href="#proof">
-        <span>Scroll for more</span>
-        <span aria-hidden="true">↓</span>
-      </a>
-    </section>
+    </div>
+    <a class="blog-scroll-cue" aria-label="Scroll to next section" href="#proof"><span aria-hidden="true">↓</span></a>
+  </section>
 
 <section id="brands" class="brand-logos-section" aria-label="Brands and Clients">
         <p class="brand-trust">Trusted by 12+ companies</p>
@@ -341,12 +333,11 @@
               <button class="service-select" type="button" aria-controls="service-panel-6" aria-pressed="false"><span class="service-number">07</span><span>AI Video Creations</span></button>
               <button class="service-select" type="button" aria-controls="service-panel-7" aria-pressed="false"><span class="service-number">08</span><span>Branding Graphics design</span></button>
               <button class="service-select" type="button" aria-controls="service-panel-8" aria-pressed="false"><span class="service-number">09</span><span>Motion Graphics &amp; Video Editing</span></button>
-            <p class="service-scroll-hint">Scroll to explore <span aria-hidden="true">↓</span></p>
           </div>
           <div class="service-panels">              <article class="service-panel" id="service-panel-0" aria-labelledby="service-heading-0">
                 <img src="assets/services/performance-marketing-clean.png" alt="Meta Ads and Google Ads icons on an iridescent ring with growth, targeting and funnel symbols" width="1624" height="969" loading="lazy" decoding="async">
                 <h3 id="service-heading-0">Performance Marketing</h3>
-                <p>Meta Ads and Google Ads strategies designed to turn advertising budgets into measurable business growth. I focus on audience targeting, high-converting creatives, campaign optimisation and lead generation.</p>
+                <p>I run Meta and Google Ads, test audiences and ads, and track how much each enquiry costs.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk advertising</a>
               </article>
               <article class="service-panel" id="service-panel-1" aria-labelledby="service-heading-1">
@@ -358,19 +349,19 @@
               <article class="service-panel" id="service-panel-2" aria-labelledby="service-heading-2">
                 <img src="assets/services/social-selected-optimized.jpg" alt="Social media platform icons surrounding a hand against a blue background" width="960" height="505" loading="lazy" decoding="async">
                 <h3 id="service-heading-2">Social Media Marketing (SMM)</h3>
-                <p>Grow your brand across Instagram, Facebook and other social platforms. From content strategy and creative planning to social media management and audience engagement, I turn social presence into business opportunities.</p>
+                <p>I plan and publish posts for Instagram and Facebook, reply to comments and track which posts bring in enquiries.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk social media</a>
               </article>
               <article class="service-panel" id="service-panel-3" aria-labelledby="service-heading-3">
                 <img src="assets/services/content-creation-studio.jpg" alt="Camera on a tripod filming a content creator speaking in a studio" width="1440" height="720" style="object-position: 65% center" loading="lazy" decoding="async">
                 <h3 id="service-heading-3">Content Creation</h3>
-                <p>Bring your brand’s story to life with content made for your audience. From reels and short-form videos to social media posts, product visuals and engaging copy, I create content that captures attention and builds meaningful connections.</p>
+                <p>I make reels, product visuals and social posts, and write the captions that go with them.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk content</a>
               </article>
               <article class="service-panel" id="service-panel-4" aria-labelledby="service-heading-4">
                 <img src="assets/services/web-development-tablet.jpg" alt="Hands holding a tablet displaying a high-contrast website design" width="736" height="553" loading="lazy" decoding="async">
                 <h3 id="service-heading-4">Website Development</h3>
-                <p>Build powerful, responsive and user-friendly websites tailored to your business goals. From modern business websites and e-commerce stores to custom web solutions, I create digital experiences designed to engage visitors and drive conversions.</p>
+                <p>I build business websites and online stores that make it easy to browse products, buy or get in touch.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk websites</a>
               </article>
               <article class="service-panel" id="service-panel-5" aria-labelledby="service-heading-5">
@@ -382,19 +373,19 @@
               <article class="service-panel" id="service-panel-6" aria-labelledby="service-heading-6">
                 <img src="assets/services/ai-video-selected.jpg" alt="Human profile wrapped in colorful filmstrips and digital code representing AI video creation" width="960" height="720" loading="lazy" decoding="async">
                 <h3 id="service-heading-6">AI Video Creations</h3>
-                <p>Create engaging AI-powered video content for brands, products and advertising campaigns. From creative concepts and AI visuals to promotional videos and brand storytelling, I bring ideas to life.</p>
+                <p>I script and edit product demos and video ads using AI-generated visuals.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk AI video</a>
               </article>
               <article class="service-panel" id="service-panel-7" aria-labelledby="service-heading-7">
                 <img src="assets/services/branding-selected-optimized.jpg" alt="Designer creating a brand logo and identity using a drawing tablet" width="960" height="520" loading="lazy" decoding="async">
                 <h3 id="service-heading-7">Branding Graphics design</h3>
-                <p>Create a memorable brand identity with strategic graphic design. From logo concepts and brand identity to social media creatives, advertising designs and marketing materials, I make brands stand out.</p>
+                <p>I design logos, brand identities, social posts and ads.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk branding</a>
               </article>
               <article class="service-panel" id="service-panel-8" aria-labelledby="service-heading-8">
                 <img src="assets/services/motion-editing-selected.jpg" alt="Video editing workstation with a curved monitor, editing timeline and floating film graphics" width="960" height="720" loading="lazy" decoding="async">
                 <h3 id="service-heading-8">Motion Graphics &amp; Video Editing</h3>
-                <p>Transform ideas into engaging visual stories through professional motion graphics and video editing. I create animated advertisements, promotional videos, product showcases and social media content that capture attention.</p>
+                <p>I edit footage and animate text and graphics for ads, product videos and reels.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk motion</a>
               </article>
           </div>
@@ -453,8 +444,7 @@
     <section class="featured-showcase" id="featured-projects" aria-labelledby="featured-showcase-title">
       <div class="wrap">
         <div class="featured-showcase-heading">
-          <div><p class="featured-eyebrow">A SELECTION OF MY WORK</p><h2 class="split-blur" id="featured-showcase-title">Featured projects</h2></div>
-          <p>Strategy meets creativity.<br>Explore the work behind the ideas.</p>
+          <div><h2 class="split-blur" id="featured-showcase-title">Featured projects</h2></div>
         </div>
         <div class="featured-panels" aria-label="Featured projects">
           <article class="featured-panel" data-active="true">
@@ -483,32 +473,30 @@
 
     <section class="work-dome-section" id="work" aria-labelledby="work-dome-title">
       <div class="wrap work-dome-heading">
-        <div><p class="work-dome-eyebrow">DESIGNED TO MAKE YOU LOOK</p><h2 class="split-blur" id="work-dome-title">A world of my work</h2></div>
-        <p>Brand stories, bold visuals, and digital experiences.<br>Take a look around.</p>
+        <div><h2 class="split-blur" id="work-dome-title">Design gallery</h2></div>
       </div>
-      <div class="work-dome" tabindex="0" role="group" aria-label="Interactive work gallery. Drag to explore, or use the arrow keys. Select an artwork to enlarge it." aria-describedby="work-dome-help">
+      <div class="work-dome" tabindex="0" role="group" aria-label="Interactive work gallery. Drag to explore, or use the arrow keys. Select an artwork to enlarge it.">
         <div class="work-dome-sphere"></div>
         <div class="work-dome-shade" aria-hidden="true"></div>
         <noscript><img class="work-dome-fallback" src="assets/work/design-collage.jpg" width="3840" height="2621" alt="A collection of my advertising creatives, branding, website designs, and social media artwork"></noscript>
       </div>
       <div class="wrap work-dome-footer">
-        <p id="work-dome-help">Drag to explore <span aria-hidden="true">·</span> Click to zoom <span aria-hidden="true">·</span> Arrow keys to rotate</p>
         <div class="work-dome-controls"><button type="button" class="work-dome-motion" aria-pressed="false">Pause motion</button><button type="button" class="work-dome-reset">Reset view</button></div>
       </div>
       <dialog class="work-art-dialog" aria-labelledby="work-art-title">
         <div class="work-art-dialog-top"><h3 id="work-art-title">Design preview</h3><button type="button" class="work-art-close" aria-label="Close artwork preview">Close <span aria-hidden="true">×</span></button></div>
         <div class="work-art-preview"></div>
-        <div class="work-art-dialog-bottom"><p>From my creative collection</p><a href="/contact/">Let’s create something together</a></div>
+        <div class="work-art-dialog-bottom"><a href="/contact/">Let’s create something together</a></div>
       </dialog>
     </section>
 
 <section class="video-showcase-section" id="videos" aria-labelledby="videos-title">
       <div class="video-showcase-header">
-        <h2 class="video-showcase-title" id="videos-title">AI videos that get<br>watched to the end</h2>
-        <p class="video-showcase-sub">Creative ads, explainers and reels, scripted, generated and edited in one workflow.</p>
+        <h2 class="video-showcase-title" id="videos-title">AI video ads and reels</h2>
+        <p class="video-showcase-sub">I write the scripts, generate the visuals and edit the final videos.</p>
         <div class="video-cta-group">
           <a href="/contact/" class="video-btn-primary">Start a project ↗</a>
-          <a href="#work" class="video-btn-secondary">See my works</a>
+          <a href="#work" class="video-btn-secondary">View designs</a>
         </div>
       </div>
       <div class="bend-carousel" tabindex="0" role="region" aria-label="AI video showcase. Drag or use the arrow keys to explore." data-text-fx="off">
@@ -536,9 +524,6 @@
           <video class="bend-local-preview" data-src="assets/videos/restaurant-walkthrough-preview.mp4?v=2" poster="assets/videos/restaurant-walkthrough.webp?v=2" preload="none" muted loop playsinline tabindex="-1" aria-hidden="true" width="360" height="640"></video>
           <button class="bend-watch" type="button" aria-label="Play restaurant homepage walkthrough"><span class="bend-play" aria-hidden="true">▶</span><span>Watch video</span></button>
         </article>
-      </div>
-      <div class="wrap bend-toolbar" hidden>
-        <p>Drag to see</p>
       </div>
       <dialog class="bend-dialog" aria-labelledby="bend-dialog-title">
         <div class="bend-dialog-top"><h3 id="bend-dialog-title">AI video showcase</h3><button class="bend-close" type="button" aria-label="Close video">Close ×</button></div>
@@ -597,8 +582,8 @@
           <p class="global-availability">Based in Kerala. Working worldwide.</p>
         </div>
         <div class="global-visual">
-          <canvas class="global-canvas" tabindex="0" role="img" aria-label="Interactive world globe with routes from Kerala to Sharjah, Canada, Qatar, Saudi Arabia and UAE. Drag to rotate, or use the arrow keys." aria-describedby="global-drag-help"></canvas>
-          <p class="global-drag-help" id="global-drag-help">Drag to turn the globe</p>
+          <canvas class="global-canvas" tabindex="0" role="img" aria-label="Interactive world globe with routes from Kerala to Sharjah, Canada, Qatar, Saudi Arabia and UAE. Drag to rotate, or use the arrow keys."></canvas>
+          <p class="global-drag-help"></p>
           <button class="global-motion" type="button" aria-pressed="false">Pause globe</button>
         </div>
       </div>
@@ -877,8 +862,7 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <a class="footer-logo" href="/">
-            <span class="brand-dot" aria-hidden="true"></span>
-            <span>marketing.adil</span>
+            <img src="/assets/favicon.svg?v=4#hero" alt="Adil KP home" width="72" height="72">
           </a>
           <p class="footer-tagline-text">Digital marketer from Kerala. Building brands that scale with strategy, not luck.</p>
           
@@ -955,6 +939,6 @@
   <script defer src="js/enquiry.js?v=10"></script>
   <script defer src="/js/footer-glow.js?v=2"></script>
   <script defer src="js/globe.js?v=6"></script>
-  <script defer src="js/video-carousel.js?v=8"></script>
+  <script defer src="js/video-carousel.js?v=9"></script>
 </body>
 </html>
