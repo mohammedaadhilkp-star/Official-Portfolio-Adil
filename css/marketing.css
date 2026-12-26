@@ -17,13 +17,34 @@
   align-items:start;
 }
 #framework {
+  --ink:#f8f8f6;
+  --blue:#8eabfa;
+  --line:rgba(192,211,255,.2);
+  scroll-margin-top:96px;
+  border:0;
+  padding:clamp(32px,3.5vw,52px) clamp(24px,5vw,80px);
   display:grid;
   grid-template-columns:1fr 1fr;
   align-items:center;
   gap:clamp(24px,4vw,60px);
 }
 #framework header {grid-column:1/-1}
-#framework h2 {max-width:none}
+#framework h2 {max-width:none;margin:0;color:var(--ink)}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    #framework h2 {
+      width:fit-content;
+      background:linear-gradient(105deg,#fff 3%,#c4dcff 42%,#85afff 72%,#ac95ff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+  }
+}
+#framework .method p {color:#c2cadb}
+#framework .method small {color:var(--blue);font-variant-numeric:tabular-nums}
+#framework summary:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+#framework .funnel {background:radial-gradient(ellipse closest-side,#19346a66,transparent)}
 .funnel {width:100%;overflow:visible;display:block}
 .marketing h2 span {color:inherit}
 .tier {
@@ -35,7 +56,7 @@
 }
 .tier > path:first-child,.tier .rim {fill:url(#funnel-ink);fill-opacity:.28;transition:fill-opacity .36s;stroke:none}
 .tier .filaments {pointer-events:none;transition:stroke .36s,opacity .36s;opacity:.54}
-.tier:hover,.tier.selected {stroke:#123989;transform:translateY(-4px)}
+.tier:hover,.tier.selected {stroke:var(--blue);transform:translateY(-4px)}
 .tier:hover > path:first-child,.tier:hover .rim {fill-opacity:.56}
 .tier.selected > path:first-child,.tier.selected .rim {fill-opacity:1}
 .tier.selected .filaments {stroke:white;opacity:.42}
@@ -56,7 +77,7 @@
 .method svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .method p {margin:0 0 22px calc(38px + clamp(20px,3vw,44px));max-width:44ch;color:#555;line-height:1.6}
 @media(max-width:760px){
-  #framework {grid-template-columns:1fr;gap:20px}
+  #framework {grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 20px 30px}
   .funnel {max-height:clamp(210px,32vh,310px)}
   .method p {margin-left:0;font-size:15px}
 }
@@ -154,6 +175,8 @@
 html:has(.marketing:target) {scroll-behavior:auto}
 .marketing:target {scroll-margin-top:calc(12px - clamp(68px,9vw,136px))}
 @media(min-width:1000px) {
-  #framework {row-gap:36px}
+  #framework {row-gap:26px;grid-template-columns: .9fr 1.1fr}
+  #framework summary {padding-block:clamp(14px,1.1vw,18px)}
+  #framework .method p {max-width:52ch}
   .funnel {max-height:58vh}
 }

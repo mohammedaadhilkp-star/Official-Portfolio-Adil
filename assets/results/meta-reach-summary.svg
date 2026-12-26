@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img">
+<title>Performance overview</title><desc>Reach was 79,123. Cost per result was ₹2.04 and spend was ₹161.02. Reach peaked in February.</desc>
+<rect width="960" height="480" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1d2b38">
+<text x="32" y="48" font-size="30" font-weight="bold">Performance overview</text>
+<text x="928" y="47" text-anchor="end" font-size="22" fill="#546473">Meta Ads</text>
+<path d="M32 71H928" stroke="#e1e6eb" stroke-width="2"/>
+<path d="M32 71h272" stroke="#087e89" stroke-width="6"/>
+<text x="32" y="111" font-size="23" fill="#087e89">Reach</text><text x="32" y="161" font-size="44" font-weight="600">79,123</text>
+<text x="330" y="111" font-size="23" fill="#405060">Cost per result</text><text x="330" y="161" font-size="44" font-weight="600">₹2.04</text>
+<text x="628" y="111" font-size="23" fill="#405060">Amount spent</text><text x="628" y="161" font-size="44" font-weight="600">₹161.02</text>
+<path d="M102 390.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="397.0" text-anchor="end" font-size="20" fill="#596978">0</text>
+<path d="M102 330.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="337.0" text-anchor="end" font-size="20" fill="#596978">20,000</text>
+<path d="M102 270.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="277.0" text-anchor="end" font-size="20" fill="#596978">40,000</text>
+<path d="M102 210.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="217.0" text-anchor="end" font-size="20" fill="#596978">60,000</text>
+<text x="123.0" y="421" font-size="19" fill="#596978" text-anchor="middle">14 Jan</text>
+<text x="315.0" y="421" font-size="19" fill="#596978" text-anchor="middle">21 Jan</text>
+<text x="507.0" y="421" font-size="19" fill="#596978" text-anchor="middle">28 Jan</text>
+<text x="699.0" y="421" font-size="19" fill="#596978" text-anchor="middle">5 Feb</text>
+<text x="891.0" y="421" font-size="19" fill="#596978" text-anchor="middle">12 Feb</text>
+<path d="M839 382L865 236L891 313" stroke="#087e89" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M32 454h35" stroke="#087e89" stroke-width="5"/><text x="80" y="461" font-size="20">Reach</text>
+</g></svg>

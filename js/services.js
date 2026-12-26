@@ -18,8 +18,6 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = -1;
   let pending = false;
-  let previousScrollY = scrollY;
-  let returnMode = false;
   const enabled = () => desktop.matches && !reducedMotion.matches;
   function select(index) {
     if (active === index) return;
@@ -33,49 +31,19 @@
   function update() {
     pending = false;
     if (!enabled()) return;
-    const movingUp = scrollY < previousScrollY;
-    previousScrollY = scrollY;
-    // Remove the extra pinned distance on the return trip, preserving the
-    // viewport position below the section so the rest of the page does not jump.
-    if (movingUp && !returnMode && active !== -1) {
-      const sectionTop = scrollY + section.getBoundingClientRect().top;
-      if (scrollY > sectionTop) {
-        const oldHeight = section.offsetHeight;
-        const oldScrollY = scrollY;
-        const belowShowcase = section.getBoundingClientRect().bottom <= 0;
-        const followingSection = section.nextElementSibling;
-        const anchorTop = followingSection?.getBoundingClientRect().top;
-        returnMode = true;
-        section.style.height = '100vh';
-        const removedHeight = oldHeight - section.offsetHeight;
-        // Measure the actual shift: browser scroll anchoring may already have
-        // compensated for the height change. Never subtract that distance twice.
-        const nextY = belowShowcase && followingSection
-          ? scrollY + followingSection.getBoundingClientRect().top - anchorTop
-          : Math.max(sectionTop, oldScrollY - removedHeight);
-        scrollTo({ top: nextY, behavior: 'instant' });
-        previousScrollY = scrollY;
-      }
-    }
-    if (returnMode) return;
     const travel = section.offsetHeight - innerHeight;
     const progress = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / travel));
     select(Math.min(panels.length - 1, Math.floor(progress * panels.length)));
   }
   function configure() {
     section.classList.toggle('is-scroll-ready', enabled());
-    section.style.height = enabled() && returnMode ? '100vh' : '';
-    const previousActive = active;
     active = -1;
-    if (enabled() && returnMode) select(Math.max(0, previousActive));
-    previousScrollY = scrollY;
     if (enabled()) update();
     else panels.forEach(panel => { panel.removeAttribute('aria-hidden'); panel.inert = false; });
   }
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => {
       if (!enabled()) return;
-      if (returnMode) { select(index); return; }
       const top = scrollY + section.getBoundingClientRect().top;
       const travel = section.offsetHeight - innerHeight;
       // Land in the middle of the selected service's scroll interval.

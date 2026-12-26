@@ -208,17 +208,167 @@ player.addEventListener('close', () => {
 
 const resultsRail = document.querySelector('.meta-rail');
 const resultView = document.querySelector('.meta-view');
-const resultArrows = document.querySelectorAll('.meta-controls button');
-function updateResultArrows() {
-  resultArrows[0].disabled = resultsRail.scrollLeft <= 1;
-  resultArrows[1].disabled = resultsRail.scrollLeft + resultsRail.clientWidth >= resultsRail.scrollWidth - 1;
+const resultCards = Array.from(resultsRail.children);
+const reportTrack = document.querySelector('.meta-track');
+const reportStage = reportTrack.firstElementChild;
+const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+let reportStep = 0;
+let stageTop = 0;
+const reportCaption = reportStage.querySelector('.meta-current');
+const dotBar = reportStage.querySelector('.meta-dots');
+const reportDots = resultCards.map((card, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', 'Show ' + card.querySelector('.meta-caption p').textContent);
+  dot.addEventListener('click', () => {
+    if (reportStep) {
+      const count = resultCards.length;
+      let delta = (index - targetReport % count + count) % count;
+      if (delta > count / 2) delta -= count;
+      if (delta) turnReport(delta);
+    } else {
+      resultsRail.scrollTo({left:card.offsetLeft - resultCards[0].offsetLeft,
+        behavior:motionAllowed.matches ? 'smooth' : 'instant'});
+    }
+  });
+  dotBar.append(dot);
+  return dot;
+});
+let selectedDot = -1;
+function selectReportDot(index) {
+  if (selectedDot === index) return;
+  reportDots[selectedDot]?.removeAttribute('aria-current');
+  reportDots[index].setAttribute('aria-current', 'true');
+  selectedDot = index;
 }
-resultArrows.forEach((arrow, i) => arrow.addEventListener('click', () => {
-  const step = resultsRail.children[1].offsetLeft - resultsRail.children[0].offsetLeft;
-  resultsRail.scrollBy({left: i ? step : -step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-}));
-resultsRail.addEventListener('scroll', updateResultArrows, {passive:true});
-new ResizeObserver(updateResultArrows).observe(resultsRail);
+let reportPosition = 0;
+let targetReport = 0;
+let scrollIndex = 0;
+let turnFrame = 0;
+let autoSlide;
+let reportsVisible = false;
+
+function scheduleReport() {
+  clearTimeout(autoSlide);
+  if (!reportStep || !reportsVisible || document.hidden || resultView.open ||
+      reportStage.matches(':focus-within')) return;
+  autoSlide = setTimeout(() => turnReport(1), 3800);
+}
+
+function paintReports() {
+  const width = resultCards[0].offsetWidth;
+  const step = width + parseFloat(getComputedStyle(resultsRail).columnGap);
+  const visibleLimit = (resultsRail.clientWidth + width) / 2;
+  const count = resultCards.length;
+  const center = ((Math.round(reportPosition) % count) + count) % count;
+  resultCards.forEach((card, i) => {
+    // Wrap the fourth card only after it has cleared the visible row.
+    const d = ((i - reportPosition + count / 2) % count + count) % count - count / 2;
+    card.style.transform = `translate3d(${d * step}px,0,0)`;
+    card.inert = Math.abs(d * step) >= visibleLimit;
+    card.querySelector('button').tabIndex = i === center ? 0 : -1;
+  });
+  selectReportDot(center);
+  const label = resultCards[center].querySelector('.meta-caption p').textContent;
+  if (reportCaption.textContent !== label) reportCaption.textContent = label;
+}
+
+function renderReports() {
+  if (!reportStep) return;
+  const offset = (stageTop - reportTrack.getBoundingClientRect().top) / reportStep;
+  const next = Math.max(0, Math.min(resultCards.length - 1, Math.round(offset)));
+  if (next !== scrollIndex) {
+    turnReport(next - scrollIndex);
+    scrollIndex = next;
+  }
+}
+function configureReports() {
+  reportTrack.classList.toggle('is-spatial', motionAllowed.matches);
+  const available = innerHeight - reportStage.offsetHeight;
+  reportStep = motionAllowed.matches && available >= 78 ? Math.round(innerHeight * .65) : 0;
+  reportTrack.classList.toggle('is-spatial', !!reportStep);
+  stageTop = Math.max(78, Math.round(available / 2));
+  reportTrack.style.setProperty('--report-top', stageTop + 'px');
+  reportTrack.style.setProperty('--report-travel', reportStep * (resultCards.length - 1) + 'px');
+  if (reportStep) {
+    resultsRail.scrollLeft = 0;
+    paintReports();
+    renderReports();
+  } else {
+    cancelAnimationFrame(turnFrame);
+    turnFrame = scrollIndex = targetReport = reportPosition = 0;
+    resultCards.forEach(card => {
+      card.style.removeProperty('transform');
+      card.querySelector('button').removeAttribute('tabindex');
+      card.inert = false;
+    });
+    updateRailDots();
+  }
+  scheduleReport();
+}
+function turnReport(direction) {
+  if (!reportStep) return;
+  cancelAnimationFrame(turnFrame);
+  const from = reportPosition;
+  targetReport += direction;
+  const start = performance.now();
+  function animate(now) {
+    const t = Math.max(0, Math.min(1, (now - start) / 650));
+    reportPosition = from + (targetReport - from) * t * t * (3 - 2 * t);
+    paintReports();
+    turnFrame = t < 1 ? requestAnimationFrame(animate) : 0;
+  }
+  turnFrame = requestAnimationFrame(animate);
+  scheduleReport();
+}
+new IntersectionObserver(([entry]) => {
+  reportsVisible = entry.intersectionRatio >= .6;
+  scheduleReport();
+}, {threshold:.6}).observe(resultsRail);
+document.addEventListener('visibilitychange', scheduleReport);
+reportStage.addEventListener('focusin', scheduleReport);
+reportStage.addEventListener('focusout', () => requestAnimationFrame(scheduleReport));
+resultView.addEventListener('close', scheduleReport);
+let swipeTotal = 0;
+let lastSwipe = -Infinity;
+let swipeHandled = false;
+reportStage.addEventListener('wheel', event => {
+  if (!reportStep || event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  // Trackpad momentum emits many events for a single swipe.
+  if (event.timeStamp - lastSwipe > 160) {
+    swipeTotal = 0;
+    swipeHandled = false;
+  }
+  lastSwipe = event.timeStamp;
+  if (swipeHandled) return;
+  swipeTotal += event.deltaX * (event.deltaMode === 1 ? 16 : 1);
+  if (Math.abs(swipeTotal) >= 24) {
+    turnReport(Math.sign(swipeTotal));
+    swipeHandled = true;
+  }
+}, { passive:false });
+let reportFrame;
+addEventListener('scroll', () => {
+  if (!reportStep || reportFrame) return;
+  reportFrame = requestAnimationFrame(() => { reportFrame = 0; renderReports(); });
+}, {passive:true});
+addEventListener('resize', configureReports);
+motionAllowed.addEventListener('change', configureReports);
+document.fonts.ready.then(configureReports);
+resultsRail.addEventListener('keydown', event => {
+  if (!reportStep || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  turnReport(event.key === 'ArrowRight' ? 1 : -1);
+});
+configureReports();
+function updateRailDots() {
+  if (reportStep) return;
+  const step = resultCards[1].offsetLeft - resultCards[0].offsetLeft;
+  if (step) selectReportDot(Math.max(0, Math.min(resultCards.length - 1, Math.round(resultsRail.scrollLeft / step))));
+}
+resultsRail.addEventListener('scroll', updateRailDots, {passive:true});
+new ResizeObserver(updateRailDots).observe(resultsRail);
 resultsRail.querySelectorAll('button').forEach(button => {
   button.addEventListener('click', () => {
     const card = button.closest('.meta-card');
@@ -228,11 +378,54 @@ resultsRail.querySelectorAll('button').forEach(button => {
       report.loading = 'eager';
       report.alt = label + ' — ' + button.textContent;
     }
+    const screenshot = report.querySelector('img[loading="lazy"]');
+    if (screenshot) screenshot.loading = 'eager';
     resultView.querySelector('h3').textContent = label;
     resultView.querySelector('.meta-content').replaceChildren(report);
+    clearTimeout(autoSlide);
     resultView.showModal();
   });
 });
 resultView.addEventListener('click', event => {
   if (event.target === resultView) resultView.close();
 });
+
+// Keep touch scrolling native and let mouse users drag the reports.
+let reportDrag;
+resultsRail.addEventListener('dragstart', event => event.preventDefault());
+resultsRail.addEventListener('pointerdown', event => {
+  if ((!reportStep && event.pointerType !== 'mouse') || event.button !== 0) return;
+  clearTimeout(autoSlide);
+  reportDrag = { id:event.pointerId, x:event.clientX, left:resultsRail.scrollLeft };
+});
+resultsRail.addEventListener('pointermove', event => {
+  if (reportDrag?.id !== event.pointerId || !event.buttons) return;
+  const delta = event.clientX - reportDrag.x;
+  if (!reportDrag.active) {
+    if (Math.abs(delta) < 6) return;
+    reportDrag.active = true;
+    resultsRail.setPointerCapture(event.pointerId);
+    resultsRail.classList.add('is-dragging');
+  }
+  if (!reportStep) resultsRail.scrollLeft = reportDrag.left - delta;
+});
+function finishReportDrag(event) {
+  if (reportDrag?.id !== event.pointerId) return;
+  const drag = reportDrag;
+  reportDrag = null;
+  scheduleReport();
+  if (!drag.active) return;
+  if (reportStep) {
+    resultsRail.classList.remove('is-dragging');
+    const dx = drag.x - event.clientX;
+    if (event.type === 'pointerup' && Math.abs(dx) > 28) turnReport(Math.sign(dx));
+    return;
+  }
+  const step = resultCards[1].offsetLeft - resultCards[0].offsetLeft;
+  const distance = drag.x - event.clientX;
+  const slides = Math.abs(distance) < 30 ? 0 : Math.sign(distance) * Math.max(1, Math.round(Math.abs(distance) / step));
+  resultsRail.classList.remove('is-dragging');
+  resultsRail.scrollTo({left:drag.left + slides * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}
+resultsRail.addEventListener('pointerup', finishReportDrag);
+resultsRail.addEventListener('pointercancel', finishReportDrag);

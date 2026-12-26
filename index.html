@@ -28,7 +28,9 @@
   <meta name="twitter:image:alt" content="Mohammed Adil KP, Performance Marketing Specialist">
 
   <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css?v=140">
+  <link rel="stylesheet" href="/css/style.css?v=153">
+  <link rel="stylesheet" href="/css/growth.css?v=6">
+  <script defer src="/js/growth.js"></script>
   <script defer src="/js/faq.js?v=1"></script>
   <script defer src="/js/text-fx.js?v=4"></script>
 
@@ -174,6 +176,9 @@
   <link rel="preload" href="/assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/marketing.css?v=6">
+  <link rel="stylesheet" href="/css/meta-report.css">
+  <link rel="stylesheet" href="/css/report-deck.css?v=9">
+  <script defer src="/js/report-deck.js?v=6"></script>
   <script defer src="/js/marketing.js?v=3"></script>
   <link rel="stylesheet" href="/css/reach.css?v=10">
   <link rel="stylesheet" href="/css/blog-hero.css?v=5">
@@ -296,33 +301,51 @@
 
     <section class="growth-introduction" id="growth-introduction" aria-labelledby="growth-intro-title">
       <div class="wrap">
-        <header class="growth-intro-heading">
-          <h2 class="split-blur" id="growth-intro-title">One marketer Every aspect<br>of <span>digital growth</span></h2>
-          <p>Based in Kerala. Available worldwide.</p>
+        <header class="growth-lead">
+          <h2 id="growth-intro-title">One marketer.<br>Every aspect of <span>digital growth.</span></h2>
+          <p>I plan your campaigns, create the content and build the pages your ads lead to.</p>
         </header>
-        <div class="growth-intro-grid">
-          <article class="growth-profile-card">
-            <img src="assets/about-profile-full.png" alt="Mohammed Adil KP looking at his phone" width="969" height="1001" loading="lazy">
-            <span class="growth-profile-badge">PERFORMANCE MARKETING</span>
-            <div class="growth-profile-caption"><h3>Mohammed Adil KP</h3><p>Performance Marketing Specialist</p></div>
-                      <a class="growth-profile-about" href="#about" aria-label="About Mohammed Adil KP"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <div class="growth-deck" data-text-fx="off">
+          <article class="growth-panel">
+            <button type="button" aria-expanded="true" aria-controls="growth-copy-0" aria-label="Mohammed Adil KP">
+              <img src="/assets/about-profile-full.png" alt="" loading="lazy">
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="growth-copy" id="growth-copy-0">
+              <h3>Mohammed<br>Adil KP</h3>
+              <p>Performance marketing specialist based in Kannur, Kerala. I work directly with brands worldwide.</p>
+              <a href="#about">About me <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
-          <article class="growth-strategy-card">
-            <h3>Strategy<br>meets<br><span>creativity</span></h3>
-            <p>Performance marketing, creative design and AI-powered content — built to grow brands online.</p>
-            <div class="growth-platforms"><span><img class="platform-logo" src="assets/meta-logo.svg" width="28" height="24" alt="">Meta Ads</span><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-7 13a4 4 0 0 0 7 4l7-13Z" fill="#fbbc04"/><path d="m9 8 7 13a4 4 0 0 0 7-4L16 4a4 4 0 0 0-7 4Z" fill="#4285f4"/><circle cx="5.5" cy="19" r="4" fill="#34a853"/></svg>Google Ads</span><span><img class="platform-logo" src="assets/linkedin-logo.svg" width="24" height="24" alt="">LinkedIn Ads</span></div>
+          <article class="growth-panel">
+            <button type="button" aria-expanded="false" aria-controls="growth-copy-1" aria-label="Strategy meets creativity">
+              <img src="/assets/services/content-creation-studio.jpg" alt="" loading="lazy">
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="growth-copy" id="growth-copy-1">
+              <h3>Strategy meets<br>creativity</h3>
+              <p>I pair creative design and AI video with campaigns on Meta, Google and LinkedIn.</p>
+              <a href="/work/">View work <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
-          <div class="growth-intro-stack">
-            <article class="growth-fullstack-card"><h3>Full-stack<br>digital marketing</h3><p>Ads • SEO • Social Media • AI Video</p></article>
-            <article class="growth-worldwide-card"><h3>Kerala <span aria-hidden="true">→</span> Worldwide</h3></article>
-          </div>
+          <article class="growth-panel">
+            <button type="button" aria-expanded="false" aria-controls="growth-copy-2" aria-label="Full-stack digital marketing">
+              <img src="/assets/services/web-photo-optimized.jpg" alt="" loading="lazy">
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="growth-copy" id="growth-copy-2">
+              <h3>Full-stack digital marketing</h3>
+              <p>From Kerala to worldwide audiences, I bring ads, SEO, social media and AI video together.</p>
+              <a href="/services.html">Explore services <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="service-scroll" id="services" aria-labelledby="services-title">
+    <section class="service-scroll wide-service-images" id="services" aria-labelledby="services-title">
       <div class="service-stage wrap">
-        <header class="service-heading"><div><p class="service-eyebrow">ONE MARKETER. EVERY DIGITAL SOLUTION.</p><h2 id="services-title">Services</h2></div><a class="button service-all-button" href="/services/">See all services</a></header>
+        <header class="service-heading"><div><h2 id="services-title">Services</h2></div><a class="button service-all-button" href="/services/">See all services</a></header>
         <div class="service-layout">
           <div class="service-menu" aria-label="Choose a service">              <button class="service-select" type="button" aria-controls="service-panel-0" aria-pressed="true"><span class="service-number">01</span><span>Performance Marketing</span></button>
               <button class="service-select" type="button" aria-controls="service-panel-1" aria-pressed="false"><span class="service-number">02</span><span>Search Engine Optimization (SEO)</span></button>
@@ -335,13 +358,13 @@
               <button class="service-select" type="button" aria-controls="service-panel-8" aria-pressed="false"><span class="service-number">09</span><span>Motion Graphics &amp; Video Editing</span></button>
           </div>
           <div class="service-panels">              <article class="service-panel" id="service-panel-0" aria-labelledby="service-heading-0">
-                <img src="assets/services/performance-marketing-clean.png" alt="Meta Ads and Google Ads icons on an iridescent ring with growth, targeting and funnel symbols" width="1624" height="969" loading="lazy" decoding="async">
+                <img src="assets/services/performance-marketing-laptop.jpg" alt="Reviewing campaign visuals on a laptop" width="1170" height="867" loading="lazy" decoding="async">
                 <h3 id="service-heading-0">Performance Marketing</h3>
                 <p>I run Meta and Google Ads, test audiences and ads, and track how much each enquiry costs.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk advertising</a>
               </article>
               <article class="service-panel" id="service-panel-1" aria-labelledby="service-heading-1">
-                <img class="service-image-contain" src="assets/services/seo-selected-optimized.jpg" alt="Binoculars beneath a search bar reading Make Your Business on Top" width="960" height="552" loading="lazy" decoding="async">
+                <img src="assets/services/seo-selected-optimized.jpg" alt="Binoculars beneath a search bar reading Make Your Business on Top" width="960" height="552" loading="lazy" decoding="async">
                 <h3 id="service-heading-1">Search Engine Optimization (SEO)</h3>
                 <p>I research what customers search for, fix crawl and indexing issues, and improve page titles, content and internal links. I track organic clicks and enquiries from Google Search.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk SEO</a>
@@ -365,7 +388,7 @@
                 <a class="service-enquire" href="/contact/">Let’s talk websites</a>
               </article>
               <article class="service-panel" id="service-panel-5" aria-labelledby="service-heading-5">
-                <img class="service-image-contain" src="assets/services/ai-search-selected-optimized.jpg" alt="Interlocking puzzle pieces representing AEO, GEO and SEO" width="960" height="552" loading="lazy" decoding="async">
+                <img src="assets/services/ai-search-selected-optimized.jpg" alt="Interlocking puzzle pieces representing AEO, GEO and SEO" width="960" height="552" loading="lazy" decoding="async">
                 <h3 id="service-heading-5">AI Search Visibility (AEO &amp; GEO)</h3>
                 <p>I check how AI assistants describe your business, then turn customer questions into clear answers, comparison pages and FAQs backed by verifiable sources.</p>
                 <a class="service-enquire" href="/contact/">Let’s talk AI search</a>
@@ -410,7 +433,6 @@
       <figcaption><span>Mohammed Adil KP</span><span>Kannur, Kerala ↗</span></figcaption>
     </figure>
     <div class="about-studio-copy">
-      <p class="eyebrow">A LITTLE ABOUT ME</p>
       <h2 id="about-bento-title">Why I am the world’s first all in one digital marketer</h2>
       <p class="about-studio-intro">I want the story people see in your ad to carry through to your website. That’s why I design the visuals, shoot and edit the videos, build the landing pages and run the campaigns myself.</p>
       <p>If a video gets plenty of views but few enquiries, I can look at the whole journey. Did the opening shot attract the right people? Does the page answer the question that made them click? I can recut the video or rebuild the page, then see what changes.</p>
@@ -419,7 +441,7 @@
     </div>
   </div>
   <div class="about-tools">
-    <div class="wrap about-tools-heading"><div><p class="eyebrow">BEHIND THE SCENES</p><h3>43 tools. Plenty of hands-on experience.</h3></div><p>From the first idea to the final edit,<br>these are the tools I work with.</p></div>
+    <div class="wrap about-tools-heading"><div><h3>43 tools. Plenty of hands-on experience.</h3></div></div>
     <div class="about-tools-rows" role="group" aria-label="My everyday tools">
       <div class="about-tools-window"><div class="about-tools-track">
         <ul class="about-tools-group"><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/meta.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Meta Ads</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/google-ads-brand.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Google Ads</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/chatgpt.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>ChatGPT</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Claude</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/higgsfield.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Higgsfield</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/codex.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Codex</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/t3-code.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>T3 Code</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/code.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>VS Code</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/github.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>GitHub</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/vercel.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>Vercel</span></li><li class="about-tool"><span class="about-tool-icon" aria-hidden="true"><img src="assets/tools/search.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span>AIO / GEO / SEO</span></li></ul>
@@ -441,6 +463,35 @@
   </div>
 </section>
 
+    <section id="behind-the-scenes" class="studio-moments" aria-labelledby="moments-title" data-text-fx="off">
+      <div class="wrap">
+        <h2 id="moments-title">Behind the scenes<br><span>from shoot to screen</span></h2>
+        <p class="moments-intro">A few moments from both sides of the camera.</p>
+        <div class="moment-prints">
+          <figure>
+            <img src="/assets/moments/coast.jpg" alt="Adil filming with a phone by the sea" loading="lazy" decoding="async">
+            <figcaption>On location</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/moments/tripod.jpg" alt="Adil adjusting a phone on a tripod" loading="lazy" decoding="async">
+            <figcaption>Setting the frame</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/adil-behind-the-scenes.jpg" alt="Adil being filmed with a smartphone on a tripod" loading="lazy" decoding="async">
+            <figcaption>On camera</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/moments/urbanhub.jpg" alt="Adil recording a video at Urbanhub Innovations" loading="lazy" decoding="async">
+            <figcaption>Mic in hand</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/moments/laptop.jpg" alt="Adil reviewing visuals on his laptop" loading="lazy" decoding="async">
+            <figcaption>At my desk</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="featured-showcase" id="featured-projects" aria-labelledby="featured-showcase-title">
       <div class="wrap">
         <div class="featured-showcase-heading">
@@ -450,20 +501,20 @@
           <article class="featured-panel" data-active="true">
             <img class="featured-panel-image" src="assets/featured/urbanhub.jpg" alt="" loading="lazy" width="1122" height="1402">
             <button class="featured-panel-select" type="button" aria-label="Explore Urbanhub" aria-expanded="true" aria-controls="featured-detail-1"></button>
-            <div class="featured-panel-top"><span>MOTION & AI VIDEO</span><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
+            <div class="featured-panel-top"><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
             <div class="featured-panel-bottom"><h3>Urbanhub</h3><div class="featured-panel-detail" id="featured-detail-1"><p>Performance marketing, paid ads, and social media marketing (SMM) for agency clients, with motion graphics, AI-assisted reels, and visual storytelling.</p><a href="/work/" class="featured-panel-link">Explore project</a></div></div>
           </article>
           <article class="featured-panel" data-active="false">
             <img class="featured-panel-image" src="assets/featured/chickart.jpg" alt="" loading="lazy" width="540" height="720">
             <video class="featured-panel-image" src="assets/videos/chickart-preview.mp4?v=2" muted playsinline loop preload="none" aria-hidden="true"></video>
             <button class="featured-panel-select" type="button" aria-label="Explore Chickart" aria-expanded="false" aria-controls="featured-detail-2"></button>
-            <div class="featured-panel-top"><span>PERFORMANCE MARKETING</span><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
+            <div class="featured-panel-top"><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
             <div class="featured-panel-bottom"><h3>Chickart</h3><div class="featured-panel-detail" id="featured-detail-2"><p>Campaigns built around a food brand, its audience, and the next order.</p><a href="/work/" class="featured-panel-link">Explore project</a></div></div>
           </article>
           <article class="featured-panel" data-active="false">
             <img class="featured-panel-image" src="assets/featured/built-to-connect.jpg" alt="" loading="lazy" width="675" height="1200">
             <button class="featured-panel-select" type="button" aria-label="Explore Built to connect" aria-expanded="false" aria-controls="featured-detail-3"></button>
-            <div class="featured-panel-top"><span>WEBSITES & PORTFOLIOS</span><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
+            <div class="featured-panel-top"><span class="featured-panel-symbol" aria-hidden="true">+</span></div>
             <div class="featured-panel-bottom"><h3>Built to connect</h3><div class="featured-panel-detail" id="featured-detail-3"><p>Responsive websites that bring design, content, and clear enquiry paths together.</p><a href="/work/" class="featured-panel-link">Explore project</a></div></div>
           </article>
         </div>
@@ -546,36 +597,62 @@
       </ul>
     </section>
 
-<section id="performance" class="marketing wrap" aria-labelledby="performance-title">
-      <header><p class="eyebrow">PAID MEDIA</p>
-        <h2 id="performance-title">Performance Backed by Data.</h2>
-      </header>
-      <div class="reports" data-text-fx="off">
-        <p>I compare what the ad platforms report with what happens after someone gets in touch. How many enquiries turn into paying customers?</p>
-        <p class="pending">Campaign screenshots and figures are pending.</p>
-        <details name="reports">
-          <summary>Meta Ads Manager</summary>
-          <p>Which ad brings in enquiries that turn into bookings? I compare the cost per lead with the quality of the conversations that follow.</p>
-          <div class="report-media"></div>
-        </details>
-        <details name="reports">
-          <summary>Google Ads dashboard</summary>
-          <p>I check the search terms behind each click. Someone looking for a tutorial has a different intent from someone asking for a quote.</p>
-          <div class="report-media"></div>
-        </details>
-        <details name="reports">
-          <summary>Campaign performance charts</summary>
-          <p>I compare spend and conversions over the same dates to see whether a larger budget is still bringing in customers at a sustainable cost.</p>
-          <div class="report-media"></div>
-        </details>
+    <section id="performance" class="report-show" aria-labelledby="performance-title" aria-roledescription="carousel" data-text-fx="off">
+      <h2 id="performance-title">Performance Backed by Data.</h2>
+      <p>Meta Ads campaign results</p>
+      <div class="report-stage" role="group" aria-label="Campaign reports" aria-describedby="report-swipe-hint" tabindex="0">
+        <article class="report-sheet" data-slot="0" data-caption="Lead generation">
+          <h3>Dentacademy</h3>
+          <p>91 <span>form leads</span></p>
+          <div class="meta-preview " aria-hidden="true"><div class="meta-report">
+        <header><img src="/assets/meta-logo.svg" alt="" width="32" height="32">Dentacademy · 18 Oct – 16 Nov 2026</header>
+        <div class="meta-bar" aria-hidden="true"><span>56</span><span>35</span></div>
+      <table>
+        <thead><tr><th>Campaign</th><th>Leads</th><th>Cost per lead</th><th>Spend</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dentacademy Leads</th><td>56</td><td>₹22.82</td><td>₹1,278.05</td></tr>
+          <tr><th scope="row">Dentacademy Leads – December 6</th><td>35</td><td>₹25.83</td><td>₹903.95</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+          <footer>₹23.98 per lead · ₹2,182 spent</footer>
+        </article>
+        <article class="report-sheet" data-slot="1" data-caption="Lead forms">
+          <h3>Aligner</h3>
+          <p>₹13.96 <span>per lead</span></p>
+          <div class="meta-preview aligner" aria-hidden="true"><img src="/assets/results/aligner.png" alt="" loading="lazy"></div>
+          <footer>40 leads · ₹558.24 spent</footer>
+        </article>
+        <article class="report-sheet" data-slot="2" data-caption="Engagement">
+          <h3>India and GCC</h3>
+          <p>11 <span>conversations</span></p>
+          <div class="meta-preview engagement" aria-hidden="true"><img src="/assets/results/engagement.png" alt="" loading="lazy"></div>
+          <footer>₹26.38 per conversation · ₹290.20 spent</footer>
+        </article>
+        <article class="report-sheet" data-slot="-1" data-caption="Daily lead volume">
+          <h3>Lead activity</h3>
+          <p>22 <span>leads in one day</span></p>
+          <div class="meta-preview daily-leads" aria-hidden="true"><img src="/assets/results/daily-leads.png" alt="" loading="lazy"></div>
+          <footer>14 Nov 2026</footer>
+        </article>
       </div>
-      <dl><div><dt>ROAS</dt><dd aria-label="Pending"></dd></div><div><dt>Cost per lead</dt><dd aria-label="Pending"></dd></div><div><dt>Click-through rate</dt><dd aria-label="Pending"></dd></div><div><dt>Ad spend</dt><dd aria-label="Pending"></dd></div><div><dt>Conversions</dt><dd aria-label="Pending"></dd></div></dl>
+      <dialog class="report-detail" aria-labelledby="report-detail-title">
+        <form method="dialog"><strong id="report-detail-title"></strong><button aria-label="Close report">×</button></form>
+        <div></div>
+      </dialog>
+      <div class="report-status" aria-live="off">Lead generation</div>
+      <div class="report-dots" aria-hidden="true"></div>
+      <p id="report-swipe-hint"><span aria-hidden="true">↔</span> <span class="report-desktop-hint">Swipe with two fingers or click a report to enlarge it.</span><span class="report-touch-hint">Swipe to browse. Tap a report to enlarge it.</span></p>
+      <div class="report-nav">
+        <button type="button" aria-label="Previous campaign">←</button>
+        <a href="/work/#meta-ads">View all reports ↗</a>
+        <button type="button" aria-label="Next campaign">→</button>
+      </div>
     </section>
 
 <section class="global-section" id="worldwide" aria-labelledby="global-title">
       <div class="wrap global-layout">
         <div class="global-copy">
-          <p class="eyebrow">WORLD’S FIRST ALL IN ONE DIGITAL MARKETER</p>
           <h2 id="global-title">Your all in one<br>digital marketer.<br><span>Worldwide.</span></h2>
           <p class="global-description">You run your business. I bring the marketing together—Meta Ads, Google Ads, SEO, web design and AI videos. Based in Kannur, Kerala, I work directly with businesses in Sharjah and across the UAE, Qatar, Saudi Arabia, Canada and beyond. One person to talk to, from the first idea to launch.</p>
           <a class="button global-cta" href="/contact/">Let’s talk about your business</a>
@@ -597,7 +674,7 @@
 
 <section class="reviews-riff-section" id="testimonials" aria-labelledby="testimonials-title" aria-roledescription="carousel">
       <header class="wrap reviews-riff-heading">
-        <div><p class="eyebrow">A FEW WORDS ABOUT WORKING TOGETHER</p><h2 id="testimonials-title">Good work gets<br>people talking.</h2></div>
+        <div><h2 id="testimonials-title">Good work gets<br>people talking.</h2></div>
         <div class="reviews-riff-arrows" role="group" aria-label="Review navigation">
           <button class="reviews-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
           <button class="reviews-next" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
@@ -620,7 +697,7 @@
     </section>
 
 <section id="audit" data-text-fx="off" class="marketing wrap" aria-labelledby="audit-title">
-      <header><p class="eyebrow">FREE MARKETING AUDIT</p>
+      <header>
         <h2 id="audit-title">Discover What's Holding Your <span>Business Back.</span></h2>
       </header>
       <div class="audit-copy">
@@ -643,7 +720,6 @@
 <section class="faq-v2-section" id="faq" aria-labelledby="faq-title">
       <div class="faq-v2-layout wrap">
         <div class="faq-v2-left">
-          <p class="faq-v2-eyebrow">FAQ</p>
           <h2 class="faq-v2-title" id="faq-title">Have doubts?<br>I have clarity</h2>
           <p class="faq-v2-sub">Straight answers on results, services and how we’d work together. Still unsure? Message me on WhatsApp.</p>
           <button class="faq-wa-btn faq-expand-all" type="button">See all FAQs<span class="faq-button-arrow" aria-hidden="true">↗</span></button>
@@ -758,8 +834,8 @@
 
 
     <section class="wrap" id="contact" style="padding-top:80px;margin-bottom:80px;" aria-labelledby="contact-heading">
-      <div class="section-heading" style="text-align:center;max-width:700px;margin:0 auto 48px;">
-        <h2 id="contact-heading" class="split-blur">Let’s work<br><em>together</em></h2>
+      <div style="text-align:center;margin:0 auto 48px;text-wrap:balance;">
+        <h2 id="contact-heading">What’s your next project?</h2>
         <p style="font-size:16px;color:var(--muted);margin-top:12px;">Tell me about your business and your goal. I’ll reply with a clear next step.</p>
       </div>
 
@@ -935,7 +1011,7 @@
   <script defer src="js/reviews.js?v=13"></script>
   <script defer src="js/work-gallery.js?v=9"></script>
   <script defer src="js/featured-projects.js?v=3"></script>
-  <script defer src="js/services.js?v=2"></script>
+  <script defer src="js/services.js?v=3"></script>
   <script defer src="js/enquiry.js?v=10"></script>
   <script defer src="/js/footer-glow.js?v=2"></script>
   <script defer src="js/globe.js?v=6"></script>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img">
+<title>Chickart · Google Analytics</title><desc>Chickart recorded 32 active users, 234 events, 0 key events and 32 new users over seven days.</desc>
+<rect width="960" height="480" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1d2b38">
+<text x="32" y="48" font-size="30" font-weight="bold">Chickart · Google Analytics</text>
+<text x="928" y="47" text-anchor="end" font-size="22" fill="#546473">Last 7 days</text>
+<path d="M32 71H928" stroke="#e1e6eb" stroke-width="2"/>
+<path d="M32 71h198" stroke="#185abc" stroke-width="6"/>
+<text x="32" y="111" font-size="23" fill="#185abc">Active users</text><text x="32" y="161" font-size="44" font-weight="600">32</text>
+<text x="32" y="192" font-size="21" fill="#087952">↑ 966.7%</text>
+<text x="256" y="111" font-size="23" fill="#405060">Event count</text><text x="256" y="161" font-size="44" font-weight="600">234</text>
+<text x="256" y="192" font-size="21" fill="#087952">↑ 532.4%</text>
+<text x="480" y="111" font-size="23" fill="#405060">Key events</text><text x="480" y="161" font-size="44" font-weight="600">0</text>
+<text x="704" y="111" font-size="23" fill="#405060">New users</text><text x="704" y="161" font-size="44" font-weight="600">32</text>
+<text x="704" y="192" font-size="21" fill="#087952">↑ 966.7%</text>
+<path d="M102 390.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="397.0" text-anchor="end" font-size="20" fill="#596978">0</text>
+<path d="M102 354.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="361.0" text-anchor="end" font-size="20" fill="#596978">5</text>
+<path d="M102 318.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="325.0" text-anchor="end" font-size="20" fill="#596978">10</text>
+<path d="M102 282.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="289.0" text-anchor="end" font-size="20" fill="#596978">15</text>
+<path d="M102 246.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="253.0" text-anchor="end" font-size="20" fill="#596978">20</text>
+<path d="M102 210.0H922" stroke="#dce3ea" stroke-width="2"/><text x="88" y="217.0" text-anchor="end" font-size="20" fill="#596978">25</text>
+<text x="123.0" y="421" font-size="19" fill="#596978" text-anchor="middle">10 Feb</text>
+<text x="251.0" y="421" font-size="19" fill="#596978" text-anchor="middle">11</text>
+<text x="379.0" y="421" font-size="19" fill="#596978" text-anchor="middle">12</text>
+<text x="507.0" y="421" font-size="19" fill="#596978" text-anchor="middle">13</text>
+<text x="635.0" y="421" font-size="19" fill="#596978" text-anchor="middle">14</text>
+<text x="763.0" y="421" font-size="19" fill="#596978" text-anchor="middle">15</text>
+<text x="891.0" y="421" font-size="19" fill="#596978" text-anchor="middle">16</text>
+<path d="M123 363L251 390H891" fill="none" stroke="#7092cb" stroke-width="3" stroke-dasharray="9 7"/>
+<path d="M123 390H379L507 383L635 368L763 246L891 311" stroke="#185abc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M32 454h35" stroke="#185abc" stroke-width="5"/><text x="80" y="461" font-size="20">Last 7 days</text>
+<path d="M267 454h35" stroke="#7092cb" stroke-width="3" stroke-dasharray="8 6"/><text x="314" y="461" font-size="20">Previous period</text>
+</g></svg>

@@ -19,7 +19,7 @@ const tiers = document.querySelectorAll('.funnel .tier');
 tiers.forEach((tier, index) => {
   const stage = stages[index];
   tier.parentElement.style.setProperty('--delay', index * 85 + 'ms');
-  // Connect the two elliptical rims with a single static SVG path.
+  // One filament spacing completes a seamless turn of the repeating mesh.
   const [top, bottom] = tier.querySelectorAll('ellipse');
   function point(rim, angle) {
     const x = rim.rx.baseVal.value * Math.cos(angle);
@@ -28,11 +28,19 @@ tiers.forEach((tier, index) => {
   }
   const mesh = document.createElementNS(tier.namespaceURI, 'path');
   mesh.classList.add('filaments');
-  const lines = Array.from({ length: 92 }, (_, line) => {
-    const angle = line * Math.PI / 46;
-    return 'M' + point(top, angle) + 'L' + point(bottom, angle + .32);
-  });
-  mesh.setAttribute('d', lines.join(''));
+  function meshAt(phase) {
+    return Array.from({ length: 92 }, (_, line) => {
+      const angle = (line + phase) * Math.PI / 46;
+      return 'M' + point(top, angle) + 'L' + point(bottom, angle + .32);
+    }).join('');
+  }
+  mesh.setAttribute('d', meshAt(0));
+  const spin = document.createElementNS(tier.namespaceURI, 'animate');
+  spin.setAttribute('attributeName', 'd');
+  spin.setAttribute('values', [0, .5, 1].map(meshAt).join(';'));
+  spin.setAttribute('dur', '0.52s');
+  spin.setAttribute('repeatCount', 'indefinite');
+  mesh.append(spin);
   tier.append(mesh);
   tier.addEventListener('click', () => {
     stage.open = true;
@@ -42,3 +50,21 @@ tiers.forEach((tier, index) => {
   });
   stage.addEventListener('toggle', () => tier.classList.toggle('selected', stage.open));
 });
+
+const funnelGraphic = document.querySelector('#framework .funnel');
+if (funnelGraphic && funnelGraphic.pauseAnimations) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = true;
+  function syncRotation() {
+    if (visible && !reducedMotion.matches) funnelGraphic.unpauseAnimations();
+    else funnelGraphic.pauseAnimations();
+  }
+  reducedMotion.addEventListener('change', syncRotation);
+  syncRotation();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncRotation();
+    }).observe(funnelGraphic);
+  }
+}
