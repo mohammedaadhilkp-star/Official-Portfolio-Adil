@@ -172,6 +172,7 @@ html:has(.meta-view[open]) { overflow:hidden; }
 .motion-work-controls button:hover:not(:disabled) { background: var(--blue); color: #fff; }
 .motion-work-controls button:disabled { opacity: .32; cursor: default; }
 .motion-work-rail {
+  position: relative;
   display: flex;
   gap: var(--motion-gap);
   padding: 4px var(--motion-gutter) 12px;
@@ -250,13 +251,40 @@ html:has(.meta-view[open]) { overflow:hidden; }
 .motion-work-caption small,
 .motion-work-duration { color: #59616f; font-size: 12px; }
 .motion-work-duration { flex: none; font-variant-numeric: tabular-nums; }
+.motion-work-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: 6px auto 0;
+}
+.motion-work-dots[hidden] { display: none; }
+.motion-work-dots button {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  min-height: 36px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+}
+.motion-work-dots button::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 10px;
+  background: #d5e1f8;
+  content: "";
+  transition: width .28s, background .28s;
+}
+.motion-work-dots button:hover::after { background: #9cb5e7; }
+.motion-work-dots button[aria-current]::after { width: 22px; background: var(--blue); }
 @media (max-width: 700px) {
   #video-editing { --motion-height: 45vw; }
   .motion-work-controls { align-self: flex-start; }
   .motion-work-controls button { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-work-media video, .motion-work-play { transition: none; }
+  .motion-work-media video, .motion-work-play, .motion-work-dots button::after { transition: none; }
   .motion-work-card:hover .motion-work-play,
   .motion-work-card:focus-visible .motion-work-play { transform: none; }
 }

@@ -28,7 +28,7 @@ export default function WorkPage({ content }) {
         {seo.robots && <meta name="robots" content={seo.robots} />}
         <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" /><link rel="stylesheet" href="/css/style.css?v=154" />
         <link rel="stylesheet" href="/css/meta-report.css" />
-        <link rel="stylesheet" href="/css/work-page.css?v=43" />
+        <link rel="stylesheet" href="/css/work-page.css?v=44" />
         {(seo.socialTitle ?? seo.title) && <meta property="og:title" content={seo.socialTitle ?? seo.title} />}
         {(seo.socialDescription ?? seo.description) && <meta property="og:description" content={seo.socialDescription ?? seo.description} />}
         {seo.socialImage && <meta property="og:image" content={seo.socialImage} />}
@@ -195,6 +195,9 @@ export default function WorkPage({ content }) {
               </span>
             </button>;
           })}
+        </div>
+        <div className="motion-work-dots" role="group" aria-label="Choose a video preview" hidden>
+          {motionClips.map(({ id, title }) => <button key={id} type="button" aria-label={`Show ${title}`} aria-controls="motion-work-rail" />)}
         </div>
       </section>
       <section className="work-block wrap" id="videos" aria-labelledby="film-heading">

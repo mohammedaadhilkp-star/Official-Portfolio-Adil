@@ -211,11 +211,15 @@ const motionControls = document.querySelector('.motion-work-controls');
 const motionReduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motionVideos = [...motionRail.querySelectorAll('video')];
 const motionVisibility = new Map();
+let motionIndex = 0;
+let motionSelection = null;
 
 function updateMotionPreviews() {
   const visible = motionVideos.filter(video => (motionVisibility.get(video) ?? 0) >= 0.6);
+  const selected = motionVideos[motionIndex];
   const active = !motionReduced.matches && !navigator.connection?.saveData && !player.open && !document.hidden
-    ? visible[0] : undefined;
+    ? visible.includes(selected) ? selected : visible[0]
+    : undefined;
   for (const video of motionVideos) {
     if (video === active) {
       if (!video.getAttribute('src')) video.src = video.dataset.src;
@@ -240,21 +244,53 @@ document.addEventListener('visibilitychange', updateMotionPreviews);
 new MutationObserver(updateMotionPreviews).observe(player, { attributes: true, attributeFilter: ['open'] });
 
 const motionArrows = [...motionControls.querySelectorAll('button')];
-function updateMotionArrows() {
-  motionArrows[0].disabled = motionRail.scrollLeft <= 1;
-  motionArrows[1].disabled = motionRail.scrollLeft + motionRail.clientWidth >= motionRail.scrollWidth - 1;
-  motionControls.hidden = motionArrows.every(button => button.disabled);
+const motionDots = document.querySelector('.motion-work-dots');
+const motionDotButtons = [...motionDots.querySelectorAll('button')];
+const motionCards = [...motionRail.children];
+
+function motionScrollPositions() {
+  const start = motionCards[0].offsetLeft;
+  const limit = motionRail.scrollWidth - motionRail.clientWidth;
+  return motionCards.map(card => Math.min(limit, card.offsetLeft - start));
 }
-for (const button of motionArrows) {
-  button.addEventListener('click', () => {
-    const first = motionRail.firstElementChild;
-    const step = first.offsetWidth + parseFloat(getComputedStyle(motionRail).columnGap);
-    motionRail.scrollBy({ left: Number(button.dataset.motionStep) * step, behavior: motionReduced.matches ? 'instant' : 'smooth' });
+
+function updateMotionNavigation() {
+  const positions = motionScrollPositions();
+  const closest = positions.reduce((index, position, candidate) =>
+    Math.abs(position - motionRail.scrollLeft) <= Math.abs(positions[index] - motionRail.scrollLeft) ? candidate : index, 0);
+  motionIndex = motionSelection ?? closest;
+  motionArrows[0].disabled = motionIndex === 0;
+  motionArrows[1].disabled = motionIndex === motionCards.length - 1;
+  for (const [index, dot] of motionDotButtons.entries()) {
+    if (index === motionIndex) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  }
+  updateMotionPreviews();
+}
+
+function showMotionCard(index) {
+  motionSelection = index;
+  motionRail.scrollTo({
+    left: motionScrollPositions()[index],
+    behavior: motionReduced.matches ? 'instant' : 'smooth',
   });
+  updateMotionNavigation();
 }
-motionRail.addEventListener('scroll', updateMotionArrows, { passive: true });
-new ResizeObserver(updateMotionArrows).observe(motionRail);
-updateMotionArrows();
+
+for (const button of motionArrows) {
+  button.addEventListener('click', () => showMotionCard(motionIndex + Number(button.dataset.motionStep)));
+}
+for (const [index, button] of motionDotButtons.entries()) {
+  button.addEventListener('click', () => showMotionCard(index));
+}
+for (const event of ['pointerdown', 'wheel', 'keydown']) {
+  motionRail.addEventListener(event, () => { motionSelection = null; }, { passive: true });
+}
+motionRail.addEventListener('scroll', updateMotionNavigation, { passive: true });
+new ResizeObserver(updateMotionNavigation).observe(motionRail);
+motionControls.hidden = false;
+motionDots.hidden = false;
+updateMotionNavigation();
 
 const resultsRail = document.querySelector('.meta-rail');
 const resultView = document.querySelector('.meta-view');
