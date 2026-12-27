@@ -28,7 +28,7 @@ export default function WorkPage({ content }) {
         {seo.robots && <meta name="robots" content={seo.robots} />}
         <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" /><link rel="stylesheet" href="/css/style.css?v=154" />
         <link rel="stylesheet" href="/css/meta-report.css" />
-        <link rel="stylesheet" href="/css/work-page.css?v=44" />
+        <link rel="stylesheet" href="/css/work-page.css?v=45" />
         {(seo.socialTitle ?? seo.title) && <meta property="og:title" content={seo.socialTitle ?? seo.title} />}
         {(seo.socialDescription ?? seo.description) && <meta property="og:description" content={seo.socialDescription ?? seo.description} />}
         {seo.socialImage && <meta property="og:image" content={seo.socialImage} />}

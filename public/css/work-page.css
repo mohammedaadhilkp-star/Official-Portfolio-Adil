@@ -180,9 +180,9 @@ html:has(.meta-view[open]) { overflow:hidden; }
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--motion-gutter);
-  scrollbar-width: thin;
-  scrollbar-color: #b5c8e3 transparent;
+  scrollbar-width: none;
 }
+.motion-work-rail::-webkit-scrollbar { display: none; }
 .motion-work-card {
   display: grid;
   align-content: start;
