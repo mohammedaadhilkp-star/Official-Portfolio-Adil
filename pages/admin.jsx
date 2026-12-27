@@ -335,6 +335,7 @@ function ThemeButton({ theme, onClick }) {
 }
 
 function AdminLogin() {
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -365,16 +366,33 @@ function AdminLogin() {
       <title>Admin sign-in | Adil KP</title>
       <meta name="robots" content="noindex, nofollow" />
     </Head>
-    <main className="site-admin site-admin-standalone">
-      <div className="site-admin-shell">
-        <h1>Portfolio admin</h1>
-        <form onSubmit={signIn}>
-          <p><label>Email <input name="email" type="email" autoComplete="username" required /></label></p>
-          <p><label>Password <input name="password" type="password" autoComplete="current-password" required /></label></p>
-          {error && <p role="alert">{error}</p>}
-          <button type="submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
+    <main className="admin-login">
+      <a className="admin-login-brand" href="/">
+        <img src="/assets/admin-favicon.svg" width="32" height="32" alt="" />
+        <span>Adil KP</span>
+      </a>
+      <section className="admin-login-card" aria-labelledby="admin-login-title">
+        <header className="admin-login-heading">
+          <span className="admin-login-mark" aria-hidden="true">↳</span>
+          <h1 id="admin-login-title">Portfolio admin</h1>
+          <p>Sign in to edit and publish your portfolio.</p>
+        </header>
+        <form className="admin-login-form" onSubmit={signIn}>
+          <label htmlFor="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autoComplete="username" autoCapitalize="none" required />
+          <label htmlFor="admin-password">Password</label>
+          <div className="admin-login-password">
+            <input id="admin-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required />
+            <button type="button" aria-controls="admin-password" onClick={() => setShowPassword((shown) => !shown)}>
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
+          {error && <p className="admin-login-error" role="alert">{error}</p>}
+          <button className="admin-login-submit" type="submit" disabled={pending}>
+            {pending ? "Signing in…" : "Sign in"} <span aria-hidden="true">→</span>
+          </button>
         </form>
-      </div>
+      </section>
     </main>
   </>;
 }

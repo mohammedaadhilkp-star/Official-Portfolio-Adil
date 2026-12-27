@@ -1,3 +1,4 @@
+import "../components/admin/login.css";
 import "../components/admin/dashboard.css";
 import "../components/admin/editor.css";
 import { useEffect } from "react";
