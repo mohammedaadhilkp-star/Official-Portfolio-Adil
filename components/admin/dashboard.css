@@ -114,7 +114,16 @@
   font-weight: 200 800;
   font-display: swap;
 }
-body:has(.site-admin-standalone) { margin: 0; }
+html:has(.site-admin-standalone),
+body:has(.site-admin-standalone) {
+  margin: 0;
+  background: #122a50;
+  overscroll-behavior-y: none;
+}
+html:has(.site-admin-standalone[data-theme="dark"]),
+body:has(.site-admin-standalone[data-theme="dark"]) {
+  background: #10192d;
+}
 .site-admin-standalone {
   height: auto;
   min-height: 100svh;
