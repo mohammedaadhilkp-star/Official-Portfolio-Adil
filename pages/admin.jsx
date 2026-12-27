@@ -367,12 +367,6 @@ function AdminLogin() {
       <meta name="robots" content="noindex, nofollow" />
     </Head>
     <main className="admin-login">
-      <div className="admin-login-clouds" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
       <a className="admin-login-brand" href="/">
         <img src="/assets/admin-favicon.svg" width="32" height="32" alt="" />
         <span>Adil KP</span>
