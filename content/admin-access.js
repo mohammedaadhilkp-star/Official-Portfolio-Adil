@@ -25,7 +25,7 @@ export function sessionCookie(token, lifetime) {
 export async function getHostedAdmin(token) {
   if (!token || !process.env.SUPABASE_ADMIN_USER_ID) return false;
   const response = await supabaseRequest("/auth/v1/user", { auth: true, token });
-  return response.ok && (await response.json()).id === process.env.SUPABASE_ADMIN_USER_ID;
+  return response.ok && (await response.json()).id === process.env.SUPABASE_ADMIN_USER_ID.trim();
 }
 
 export async function canEdit(req) {

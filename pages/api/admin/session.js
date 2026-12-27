@@ -24,15 +24,23 @@ export default async function handler(req, res) {
       body: JSON.stringify({ email: email.trim(), password }),
     });
     if (response.status === 429) return res.status(429).json({ error: "Too many attempts. Try again later." });
-    if (response.status >= 500) throw new Error("Auth unavailable.");
-    if (response.ok) {
-      const session = await response.json();
-      if (session.user.id === process.env.SUPABASE_ADMIN_USER_ID) {
-        res.setHeader("Set-Cookie", sessionCookie(session.access_token, session.expires_in));
-        return res.status(204).end();
+    if (!response.ok) {
+      const result = await response.json().catch(() => null);
+      if (result?.error_code === "invalid_credentials") {
+        return res.status(401).json({ error: "Supabase rejected the email or password." });
       }
+      if (result?.error_code === "email_not_confirmed") {
+        return res.status(401).json({ error: "Confirm the admin email in Supabase Authentication before signing in." });
+      }
+      console.error("Supabase admin sign-in failed with upstream status", response.status);
+      return res.status(503).json({ error: "Supabase sign-in is unavailable. Check the project URL and publishable key in Vercel." });
     }
-    return res.status(401).json({ error: "Sign-in failed. Check your admin email and password." });
+    const session = await response.json();
+    if (session.user.id !== process.env.SUPABASE_ADMIN_USER_ID?.trim()) {
+      return res.status(403).json({ error: "This Supabase account does not have portfolio admin access. Check the configured User UID." });
+    }
+    res.setHeader("Set-Cookie", sessionCookie(session.access_token, session.expires_in));
+    return res.status(204).end();
   } catch {
     return res.status(503).json({ error: "Sign-in is temporarily unavailable." });
   }
