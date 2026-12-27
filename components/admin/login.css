@@ -1,8 +1,18 @@
+html:has(.admin-login),
+body:has(.admin-login) {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  background: #bfdfef;
+}
+
 .admin-login {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-items: center;
   min-height: 100svh;
@@ -24,13 +34,26 @@
 }
 
 .admin-login::before {
-  inset: 0;
+  inset: 28% -22% -12%;
   background:
-    radial-gradient(ellipse 42% 25% at 0% 84%, #faffff 0%, #faffffe6 37%, transparent 76%),
-    radial-gradient(ellipse 29% 19% at 25% 100%, #fff 21%, transparent 86%),
-    radial-gradient(ellipse 28% 16% at 82% 92%, #fff 25%, transparent 86%),
-    radial-gradient(ellipse 37% 27% at 100% 79%, #eaf6ff 23%, transparent 79%),
-    radial-gradient(ellipse 45% 13% at 38% 100%, #e0ebfe, transparent);
+    radial-gradient(ellipse 18% 22% at 17% 66%, #faffffe0 12%, #faffffab 46%, transparent 77%),
+    radial-gradient(ellipse 20% 29% at 27% 76%, #fafffff2 12%, #faffff99 49%, transparent 78%),
+    radial-gradient(ellipse 20% 24% at 38% 97%, #fff 28%, transparent 83%),
+    radial-gradient(ellipse 23% 25% at 69% 96%, #fafffff2 17%, transparent 80%),
+    radial-gradient(ellipse 15% 23% at 77% 75%, #faffffed 12%, #faffff94 50%, transparent 82%),
+    radial-gradient(ellipse 18% 27% at 88% 67%, #f3fbffd9 11%, #eef9ffaa 48%, transparent 79%);
+  animation: admin-cloud-drift 32s ease-in-out infinite alternate;
+}
+
+@keyframes admin-cloud-drift {
+  from { transform: translate3d(-5%, 2%, 0); }
+  to { transform: translate3d(5%, -3%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login::before {
+    animation: none;
+  }
 }
 
 .admin-login::after {
