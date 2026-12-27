@@ -441,7 +441,7 @@ function AdminDashboard({ initialRecords, hosted }) {
       <div className="site-admin-banner">
         <div className="site-admin-topbar">
           <button type="button" className="site-admin-brand" onClick={() => navigate("overview")} aria-label="Adil KP admin overview">
-            <img src={theme === "dark" ? "/assets/favicon.svg#hero" : "/assets/favicon.svg"} width="31" height="31" alt="" />
+            <img src="/assets/favicon.svg#hero" width="31" height="31" alt="" />
             <span>Adil KP</span>
           </button>
           <nav className="site-admin-nav" aria-label="Website admin">
@@ -449,13 +449,15 @@ function AdminDashboard({ initialRecords, hosted }) {
               <button key={id} aria-current={view === id || (id === "pages" && view === "editor") ? "page" : undefined} onClick={() => navigate(id)}>{label}</button>
             )}
           </nav>
-          <ThemeButton theme={theme} onClick={toggleTheme} />
-          {hosted && <form action="/api/admin/session" method="post" onSubmit={(event) => {
-            if (dirty && !window.confirm("Sign out? Any unsaved edits will be lost.")) event.preventDefault();
-          }}>
-            <input type="hidden" name="action" value="logout" />
-            <button type="submit" className="site-admin-hero-button">Sign out</button>
-          </form>}
+          <div className="site-admin-topbar-actions">
+            <ThemeButton theme={theme} onClick={toggleTheme} />
+            {hosted && <form action="/api/admin/session" method="post" onSubmit={(event) => {
+              if (dirty && !window.confirm("Sign out? Any unsaved edits will be lost.")) event.preventDefault();
+            }}>
+              <input type="hidden" name="action" value="logout" />
+              <button type="submit" className="site-admin-hero-button">Sign out</button>
+            </form>}
+          </div>
         </div>
         <header className="site-admin-header">
           <div>
