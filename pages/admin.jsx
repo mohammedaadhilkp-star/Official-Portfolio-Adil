@@ -2,7 +2,8 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import { AiOverview, AnswerAndEvidence } from "../components/admin/discovery";
 import { ImageField, TextField } from "../components/admin/content-fields";
-import { isLocalAdmin } from "../content/admin-access";
+import { adminCookie, getHostedAdmin, isLocalAdmin } from "../content/admin-access";
+import { usesSupabase } from "../content/supabase";
 import { readContent } from "../content/admin-store";
 import publishedSnapshot from "../content/published.json";
 import { managedPages, seoFields } from "../content/pages";
@@ -13,13 +14,17 @@ const utilitySections = new Set(["general", "navigation", "footer"]);
 const formatting = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
 export async function getServerSideProps({ req, res }) {
-  if (!isLocalAdmin(req)) return { notFound: true };
   res.setHeader("Cache-Control", "private, no-store");
+  const hosted = usesSupabase();
+  if (!hosted && !isLocalAdmin(req)) return { notFound: true };
+  if (hosted && !await getHostedAdmin(req.cookies[adminCookie])) {
+    return { props: { initialRecords: null, hosted } };
+  }
   const records = await readContent();
   for (const [key, published] of Object.entries(publishedSnapshot)) {
     if (!records[key]?.published) records[key] = { ...records[key], published };
   }
-  return { props: { initialRecords: records } };
+  return { props: { initialRecords: records, hosted } };
 }
 
 function status(record) {
@@ -109,7 +114,7 @@ function CanonicalField({ page, draft, published, update }) {
   </div>;
 }
 
-function Editor({ page, record, saved, onDirty }) {
+function Editor({ page, record, saved, onDirty, hosted }) {
   const [form, setForm] = useState(record?.draft ?? record?.published ?? blank);
   const [section, setSection] = useState(page.defaults.firstSection);
   const [selected, setSelected] = useState(null);
@@ -252,7 +257,7 @@ function Editor({ page, record, saved, onDirty }) {
             {Object.entries(activeSection?.images ?? {}).map(([key, image], index) => {
               const slot = `${section}.${key}`;
               const value = form.images?.[section]?.[key];
-              return <ImageField key={slot} id={`admin-image-${slot}`} label={`${image.label} ${index + 1}`}
+              return <ImageField maxSizeMB={hosted ? 3 : 5} key={slot} id={`admin-image-${slot}`} label={`${image.label} ${index + 1}`}
                 fallback={image} source={value?.url} alt={value?.alt} selected={selected?.kind === "image" && selected.slot === slot} focus={() => focusPreview(slot)}
                 updateSource={(next) => change(["images", section, key, "url"], next)}
                 updateAlt={(next) => change(["images", section, key, "alt"], next)}
@@ -282,7 +287,7 @@ function Editor({ page, record, saved, onDirty }) {
             <TextField key={key} label={label} value={form.seo?.[key]} fallback={page.seo[key]}
               multiline={key.toLowerCase().includes("description")} update={(next) => change(["seo", key], next)} />
           )}
-          <ImageField label="Sharing image" source={form.seo?.socialImage} alt={form.seo?.socialImageAlt}
+          <ImageField maxSizeMB={hosted ? 3 : 5} label="Sharing image" source={form.seo?.socialImage} alt={form.seo?.socialImageAlt}
             fallback={page.key === "index" ? { src: "/assets/adil-share-card.jpg", alt: "Mohammed Adil KP, Performance Marketing Specialist" } : {}}
             updateSource={(next) => change(["seo", "socialImage"], next)} updateAlt={(next) => change(["seo", "socialImageAlt"], next)}
             onBusy={(delta) => setUploads((count) => count + delta)} />
@@ -329,7 +334,56 @@ function ThemeButton({ theme, onClick }) {
   </button>;
 }
 
-export default function Admin({ initialRecords }) {
+function AdminLogin() {
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+
+  async function signIn(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
+      });
+      if (response.ok) {
+        window.location.replace("/site-admin");
+        return;
+      }
+      setError((await response.json()).error);
+    } catch {
+      setError("Sign-in is temporarily unavailable.");
+    }
+    setPending(false);
+  }
+
+  return <>
+    <Head>
+      <title>Admin sign-in | Adil KP</title>
+      <meta name="robots" content="noindex, nofollow" />
+    </Head>
+    <main className="site-admin site-admin-standalone">
+      <div className="site-admin-shell">
+        <h1>Portfolio admin</h1>
+        <form onSubmit={signIn}>
+          <p><label>Email <input name="email" type="email" autoComplete="username" required /></label></p>
+          <p><label>Password <input name="password" type="password" autoComplete="current-password" required /></label></p>
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
+        </form>
+      </div>
+    </main>
+  </>;
+}
+
+export default function Admin({ initialRecords, hosted }) {
+  return initialRecords ? <AdminDashboard initialRecords={initialRecords} hosted={hosted} /> : <AdminLogin />;
+}
+
+function AdminDashboard({ initialRecords, hosted }) {
   const [records, setRecords] = useState(initialRecords);
   const [view, setView] = useState("overview");
   const [key, setKey] = useState(null);
@@ -378,6 +432,12 @@ export default function Admin({ initialRecords }) {
             )}
           </nav>
           <ThemeButton theme={theme} onClick={toggleTheme} />
+          {hosted && <form action="/api/admin/session" method="post" onSubmit={(event) => {
+            if (dirty && !window.confirm("Sign out? Any unsaved edits will be lost.")) event.preventDefault();
+          }}>
+            <input type="hidden" name="action" value="logout" />
+            <button type="submit" className="site-admin-hero-button">Sign out</button>
+          </form>}
         </div>
         <header className="site-admin-header">
           <div>
@@ -392,7 +452,7 @@ export default function Admin({ initialRecords }) {
       <div className="site-admin-shell">
         {view === "overview" && <Overview records={records} open={open} setView={setView} />}
         {(view === "pages" || view === "drafts") && <PageList records={records} open={open} draftsOnly={view === "drafts"} />}
-        {view === "editor" && <Editor key={page.key} page={page} record={records[page.key]} onDirty={setDirty}
+        {view === "editor" && <Editor hosted={hosted} key={page.key} page={page} record={records[page.key]} onDirty={setDirty}
           saved={(record) => setRecords((previous) => ({ ...previous, [page.key]: record }))} />}
       </div>
     </main>

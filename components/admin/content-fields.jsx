@@ -17,7 +17,7 @@ export function TextField({ id, label, value, fallback = "", update, multiline =
   );
 }
 
-export function ImageField({ id, label, source, alt, fallback = {}, updateSource, updateAlt, selected, focus, onBusy }) {
+export function ImageField({ id, label, source, alt, fallback = {}, updateSource, updateAlt, selected, focus, onBusy, maxSizeMB = 5 }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
@@ -25,8 +25,8 @@ export function ImageField({ id, label, source, alt, fallback = {}, updateSource
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Choose an image up to 5 MB.");
+    if (file.size > maxSizeMB * 1024 * 1024) {
+      setError(`Choose an image up to ${maxSizeMB} MB.`);
       return;
     }
     setError("");

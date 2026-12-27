@@ -1,3 +1,4 @@
+import { usesSupabase } from "../../../../content/supabase";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { mediaDirectory, mediaPattern } from "../../../../content/admin-store";
@@ -12,6 +13,9 @@ export default async function handler(req, res) {
   }
   const { name } = req.query;
   if (typeof name !== "string" || !mediaPattern.test(name)) return res.status(404).end();
+  if (usesSupabase()) {
+    return res.redirect(307, new URL(`/storage/v1/object/public/portfolio-media/${name}`, process.env.SUPABASE_URL).href);
+  }
   let bytes;
   try {
     bytes = await readFile(join(mediaDirectory, name));

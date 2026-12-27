@@ -1,3 +1,4 @@
+import { supabaseRequest, usesSupabase } from "./supabase";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
@@ -11,6 +12,11 @@ const file = join(dataDirectory, "content.json");
 let writes = Promise.resolve();
 
 export async function readContent() {
+  if (usesSupabase()) {
+    const response = await supabaseRequest("/rest/v1/portfolio_content?select=page_key,record");
+    if (!response.ok) throw new Error("Couldn’t load portfolio content from Supabase.");
+    return Object.fromEntries((await response.json()).map(({ page_key, record }) => [page_key, record]));
+  }
   try {
     return JSON.parse(await readFile(file, "utf8"));
   } catch (error) {
@@ -75,6 +81,23 @@ function cleanOverrides(page, input) {
   return { copy, images, links, seo };
 }
 
+function revisionConflict() {
+  return Object.assign(new Error("This page changed in another tab. Open it again before saving."), { statusCode: 409 });
+}
+
+async function saveHostedContent(key, record, expectedRevision) {
+  const inserting = expectedRevision === 0;
+  const query = inserting ? "" : `?page_key=eq.${encodeURIComponent(key)}&revision=eq.${expectedRevision}`;
+  const response = await supabaseRequest(`/rest/v1/portfolio_content${query}`, {
+    method: inserting ? "POST" : "PATCH",
+    headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+    body: JSON.stringify({ page_key: key, revision: record.revision, record }),
+  });
+  if (response.status === 409) throw revisionConflict();
+  if (!response.ok) throw Object.assign(new Error("Couldn’t save to Supabase."), { statusCode: 503 });
+  if (!(await response.json()).length) throw revisionConflict();
+}
+
 export async function saveContent(key, input, publish, expectedRevision) {
   const page = managedPages.find((item) => item.key === key);
   if (!page || !input || typeof input !== "object" || !Number.isInteger(expectedRevision)) {
@@ -85,15 +108,17 @@ export async function saveContent(key, input, publish, expectedRevision) {
     const current = await readContent();
     const previous = current[key] ?? {};
     if ((previous.revision ?? 0) !== expectedRevision) {
-      const error = new Error("This page changed in another tab. Open it again before saving.");
-      error.statusCode = 409;
-      throw error;
+      throw revisionConflict();
     }
     const updatedAt = new Date().toISOString();
     const record = publish
       ? { published: overrides, publishedAt: updatedAt }
       : { ...previous, draft: overrides, draftAt: updatedAt };
     record.revision = expectedRevision + 1;
+    if (usesSupabase()) {
+      await saveHostedContent(key, record, expectedRevision);
+      return { record, path: page.path };
+    }
     current[key] = record;
     await mkdir(dataDirectory, { recursive: true, mode: 0o700 });
     const temporary = join(dataDirectory, `content-${randomUUID()}.tmp`);

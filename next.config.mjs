@@ -16,7 +16,10 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/about", destination: "/" }];
+    return [
+      { source: "/about", destination: "/" },
+      { source: "/site-admin", destination: "/admin" },
+    ];
   },
 };
 

@@ -29,3 +29,12 @@ The contact forms post to the Next.js API routes at `/api/audit` and `/api/enqui
 Open [localhost:3000/admin](http://localhost:3000/admin) after starting Next.js, or use the port printed by your dev server. Open **Pages**, choose a page, and edit the current text, images, link destinations, or SEO. The preview shows the published page and lets you select fields visually. The editor has separate **SEO** (metadata), **AEO** (direct answers), **GEO** (supporting evidence), and **AIO** (Google AI features and snippet controls) tabs. They share the same page content, settings, and publishing workflow. **Save draft** keeps changes in the editor. **Publish** updates what the site serves.
 
 The admin and write endpoints accept local loopback requests only. The data and uploaded images live in the ignored `data/` directory, or in `PORTFOLIO_DATA_DIR` if set. This setup costs nothing locally. Back up that directory to keep edits and uploads. Run `npm run export:content` after publishing dashboard changes locally, then commit `content/published.json` and any new files in `public/uploads/` and push to deploy the public site. The export copies published changes and their uploaded images. Drafts and the local admin stay on this computer.
+
+### Hosted Next.js admin with Supabase
+
+1. Run `supabase/portfolio-admin.sql` in the project's SQL Editor with the Data API enabled.
+2. In **Authentication → Users**, create and confirm your admin email/password account and copy its User UID. Disable public sign-ups for this private editor.
+3. In the Next.js hosting environment, set the five Supabase admin variables in `.env.example`. Use the project URL, publishable key, server-only secret key, the admin User UID, and the exact HTTPS origin of the portfolio (no path or trailing slash). Set these for the production deployment.
+4. Deploy Next.js and open `/site-admin` on that origin. Sign in with the account you created. The deployed site uses the checked-in published snapshot until you publish changes from the hosted editor. Local-only drafts and uploads require migration before they appear in Supabase.
+
+For a local Supabase-connected run, set the same variables in `.env.local` and use your local origin for `PORTFOLIO_ADMIN_ORIGIN`.
