@@ -49,6 +49,62 @@ body:has(.admin-login) {
   to { transform: translate3d(4%, -2%, 0); }
 }
 
+.admin-login-clouds {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.admin-login-clouds span {
+  position: absolute;
+  top: var(--cloud-top);
+  left: 0;
+  width: var(--cloud-width);
+  aspect-ratio: 3 / 1;
+  background: url("/assets/admin-cloud-layer.png") center / contain no-repeat;
+  opacity: var(--cloud-opacity);
+  animation: admin-cloud-crossing var(--cloud-duration) linear var(--cloud-delay) infinite;
+}
+
+.admin-login-clouds span:nth-child(1) {
+  --cloud-top: 5%;
+  --cloud-width: clamp(190px, 33vw, 600px);
+  --cloud-opacity: .72;
+  --cloud-duration: 46s;
+  --cloud-delay: -18s;
+}
+
+.admin-login-clouds span:nth-child(2) {
+  --cloud-top: 23%;
+  --cloud-width: clamp(240px, 43vw, 780px);
+  --cloud-opacity: .67;
+  --cloud-duration: 55s;
+  --cloud-delay: -36s;
+}
+
+.admin-login-clouds span:nth-child(3) {
+  --cloud-top: 51%;
+  --cloud-width: clamp(335px, 56vw, 990px);
+  --cloud-opacity: .8;
+  --cloud-duration: 41s;
+  --cloud-delay: -11s;
+}
+
+.admin-login-clouds span:nth-child(4) {
+  --cloud-top: 76%;
+  --cloud-width: clamp(430px, 70vw, 1200px);
+  --cloud-opacity: .91;
+  --cloud-duration: 33s;
+  --cloud-delay: -20s;
+}
+
+@keyframes admin-cloud-crossing {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+
 @media (max-width: 600px) {
   .admin-login::before {
     background-position: 26% bottom;
@@ -58,6 +114,10 @@ body:has(.admin-login) {
 @media (prefers-reduced-motion: reduce) {
   .admin-login::before {
     animation: none;
+  }
+
+  .admin-login-clouds span {
+    animation-play-state: paused;
   }
 }
 
