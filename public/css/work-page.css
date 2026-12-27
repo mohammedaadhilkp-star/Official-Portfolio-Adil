@@ -284,7 +284,7 @@ html:has(.meta-view[open]) { overflow:hidden; }
   .motion-work-controls button { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-work-media video, .motion-work-play, .motion-work-dots button::after { transition: none; }
+  .motion-work-media video, .motion-work-play, .motion-work-dots button::after, .film-card-media video { transition: none; }
   .motion-work-card:hover .motion-work-play,
   .motion-work-card:focus-visible .motion-work-play { transform: none; }
 }
@@ -317,6 +317,16 @@ html:has(.meta-view[open]) { overflow:hidden; }
   background:#eee;
 }
 .film-card video { object-position:center 30%; }
+.film-card-media { position: relative; display: block; }
+.film-card-media video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+.film-card-media video[data-playing] { opacity: 1; }
 .film-title {
   margin:clamp(12px,1.6vw,26px) 0 10px;
   font-size:clamp(19px,2vw,32px);

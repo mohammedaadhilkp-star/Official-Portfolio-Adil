@@ -173,19 +173,37 @@ render(performance.now());
 
 const player = document.querySelector('.film-player');
 const film = player.querySelector('video');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  const previewObserver = new IntersectionObserver(entries => {
-    for (const { target: video, intersectionRatio } of entries) {
-      if (intersectionRatio < 0.25) {
-        video.pause();
-        continue;
-      }
-      if (!video.src) video.src = video.dataset.src;
-      video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+const filmReduced = matchMedia('(prefers-reduced-motion: reduce)');
+const filmPreviews = [...document.querySelectorAll('.film-card video[data-src]')];
+const visibleFilmPreviews = new Set();
+
+function updateFilmPreviews() {
+  const canAnimate = !filmReduced.matches && !navigator.connection?.saveData && !player.open && !document.hidden;
+  for (const video of filmPreviews) {
+    if (canAnimate && visibleFilmPreviews.has(video)) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+    } else {
+      video.pause();
     }
-  }, { threshold: 0.25 });
-  document.querySelectorAll('.film-card video[data-src]').forEach(video => previewObserver.observe(video));
+  }
 }
+
+const filmObserver = new IntersectionObserver(entries => {
+  for (const { target, intersectionRatio } of entries) {
+    if (intersectionRatio >= 0.25) visibleFilmPreviews.add(target);
+    else visibleFilmPreviews.delete(target);
+  }
+  updateFilmPreviews();
+}, { threshold: 0.25 });
+for (const video of filmPreviews) {
+  video.addEventListener('playing', () => video.setAttribute('data-playing', ''));
+  video.addEventListener('pause', () => video.removeAttribute('data-playing'));
+  filmObserver.observe(video);
+}
+filmReduced.addEventListener('change', updateFilmPreviews);
+document.addEventListener('visibilitychange', updateFilmPreviews);
+new MutationObserver(updateFilmPreviews).observe(player, { attributes: true, attributeFilter: ['open'] });
 
 document.querySelectorAll('button[data-film]').forEach(card => {
   card.addEventListener('click', () => {

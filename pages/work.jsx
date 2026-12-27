@@ -10,6 +10,15 @@ const motionClips = [
   { id: "motion-menu", title: "Motion menu", category: "Food and drink", duration: "0:25", portrait: true },
 ];
 
+function FilmPreview({ slot, poster, alt, clip }) {
+  return (
+    <span className="film-card-media">
+      <img data-admin-image={slot} src={poster} alt={alt} loading="lazy" decoding="async" />
+      <video data-src={`/assets/videos/${clip}-preview.mp4`} muted playsInline loop preload="none" aria-hidden="true" />
+    </span>
+  );
+}
+
 export const config = { unstable_runtimeJS: false };
 
 export async function getStaticProps() {
@@ -28,7 +37,7 @@ export default function WorkPage({ content }) {
         {seo.robots && <meta name="robots" content={seo.robots} />}
         <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" /><link rel="stylesheet" href="/css/style.css?v=154" />
         <link rel="stylesheet" href="/css/meta-report.css" />
-        <link rel="stylesheet" href="/css/work-page.css?v=45" />
+        <link rel="stylesheet" href="/css/work-page.css?v=46" />
         {(seo.socialTitle ?? seo.title) && <meta property="og:title" content={seo.socialTitle ?? seo.title} />}
         {(seo.socialDescription ?? seo.description) && <meta property="og:description" content={seo.socialDescription ?? seo.description} />}
         {seo.socialImage && <meta property="og:image" content={seo.socialImage} />}
@@ -209,7 +218,7 @@ export default function WorkPage({ content }) {
             <span data-admin-text="videos.text4" className="film-meta">{text("videos.text4")}<span>1:02</span></span>
           </a>
           <button className="film-card" data-film="/assets/videos/chickart.mp4" aria-haspopup="dialog" aria-label="Play Chickart">
-            <img data-admin-image="videos.image2" loading="lazy" src={image("videos.image2")} alt={imageAlt("videos.image2")} />
+            <FilmPreview slot="videos.image2" poster={image("videos.image2")} alt={imageAlt("videos.image2")} clip="chickart" />
             <span data-admin-text="videos.text5" className="film-title">{text("videos.text5")}</span>
             <span data-admin-text="videos.text6" className="film-meta">{text("videos.text6")}<span>0:18</span></span>
           </button>
@@ -219,22 +228,22 @@ export default function WorkPage({ content }) {
             <span data-admin-text="videos.text9" className="film-meta">{text("videos.text9")}<span>0:12</span></span>
           </a>
           <button className="film-card" data-film="/assets/videos/ai-rolex.mp4" aria-haspopup="dialog" aria-label="Play Rolex concept">
-            <img data-admin-image="videos.image4" loading="lazy" src={image("videos.image4")} alt={imageAlt("videos.image4")} />
+            <FilmPreview slot="videos.image4" poster={image("videos.image4")} alt={imageAlt("videos.image4")} clip="ai-rolex" />
             <span data-admin-text="videos.text10" className="film-title">{text("videos.text10")}</span>
             <span data-admin-text="videos.text11" className="film-meta">{text("videos.text11")}<span>0:08</span></span>
           </button>
           <button className="film-card" data-film="/assets/videos/ai-bike.mp4" aria-haspopup="dialog" aria-label="Play Bike concept">
-            <img data-admin-image="videos.image5" loading="lazy" src={image("videos.image5")} alt={imageAlt("videos.image5")} />
+            <FilmPreview slot="videos.image5" poster={image("videos.image5")} alt={imageAlt("videos.image5")} clip="ai-bike" />
             <span data-admin-text="videos.text12" className="film-title">{text("videos.text12")}</span>
             <span data-admin-text="videos.text13" className="film-meta">{text("videos.text13")}<span>0:08</span></span>
           </button>
           <button className="film-card" data-film="/assets/videos/ai-dent.mp4" aria-haspopup="dialog" aria-label="Play Dental explainer">
-            <img data-admin-image="videos.image6" loading="lazy" src={image("videos.image6")} alt={imageAlt("videos.image6")} />
+            <FilmPreview slot="videos.image6" poster={image("videos.image6")} alt={imageAlt("videos.image6")} clip="ai-dent" />
             <span data-admin-text="videos.text14" className="film-title">{text("videos.text14")}</span>
             <span data-admin-text="videos.text15" className="film-meta">{text("videos.text15")}<span>0:50</span></span>
           </button>
           <button className="film-card" data-film="/assets/videos/restaurant-walkthrough.mp4" aria-haspopup="dialog" aria-label="Play Restaurant tour">
-            <img data-admin-image="videos.image7" loading="lazy" src={image("videos.image7")} alt={imageAlt("videos.image7")} />
+            <FilmPreview slot="videos.image7" poster={image("videos.image7")} alt={imageAlt("videos.image7")} clip="restaurant-walkthrough" />
             <span data-admin-text="videos.text16" className="film-title">{text("videos.text16")}</span>
             <span data-admin-text="videos.text17" className="film-meta">{text("videos.text17")}<span>0:08</span></span>
           </button>
