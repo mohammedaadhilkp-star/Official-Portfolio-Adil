@@ -4,7 +4,7 @@ body:has(.admin-login) {
   padding: 0;
   overflow-x: clip;
   overscroll-behavior-x: none;
-  background: #bfdfef;
+  background: #d7ecf6;
 }
 
 .admin-login {
@@ -19,9 +19,7 @@ body:has(.admin-login) {
   padding: 100px 20px 64px;
   overflow: hidden;
   color: #10213c;
-  background:
-    radial-gradient(ellipse at 78% 5%, #c1f3f66e, transparent 49%),
-    linear-gradient(161deg, #77b7e6 0%, #bfdfef 48%, #f3f7ff 88%);
+  background: linear-gradient(180deg, #a4d5ed, #e6f3fa 63%, #fff);
   font-family: "Admin Geist", system-ui, sans-serif;
 }
 
@@ -35,13 +33,21 @@ body:has(.admin-login) {
 
 .admin-login::before {
   inset: -8%;
-  background: url("/assets/admin-cloud-sky.jpg") center bottom / cover no-repeat;
+  background:
+    linear-gradient(180deg, #b8e2f2df 0%, #edf7fbe8 48%, #f4f9fd9c 74%, #ffffffeb 100%),
+    url("/assets/admin-cloud-sky.jpg") center bottom / cover no-repeat;
   animation: admin-cloud-drift 38s ease-in-out infinite alternate;
 }
 
 .admin-login::after {
-  inset: 0;
-  background: linear-gradient(135deg, #092b672e, transparent 46%, #e5f2ff20);
+  top: 38%;
+  left: 50%;
+  width: min(1080px, 135%);
+  aspect-ratio: 1.15;
+  transform: translateX(-50%);
+  border: 1px solid #ffffff91;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, transparent calc(100% - 35px), #ffffff59 calc(100% - 34px), transparent calc(100% - 32px));
 }
 
 @keyframes admin-cloud-drift {
@@ -51,7 +57,7 @@ body:has(.admin-login) {
 
 @media (max-width: 600px) {
   .admin-login::before {
-    background-position: 26% bottom;
+    background-position: center, 26% bottom;
   }
 }
 
