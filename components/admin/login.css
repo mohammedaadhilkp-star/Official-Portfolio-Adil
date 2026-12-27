@@ -36,7 +36,7 @@ body:has(.admin-login) {
   background:
     linear-gradient(180deg, #b8e2f2df 0%, #edf7fbe8 48%, #f4f9fd9c 74%, #ffffffeb 100%),
     url("/assets/admin-cloud-sky.jpg") center bottom / cover no-repeat;
-  animation: admin-cloud-drift 38s ease-in-out infinite alternate;
+  animation: admin-cloud-drift 50s ease-in-out infinite alternate;
 }
 
 .admin-login::after {
@@ -51,8 +51,8 @@ body:has(.admin-login) {
 }
 
 @keyframes admin-cloud-drift {
-  from { transform: translate3d(-4%, 2%, 0); }
-  to { transform: translate3d(4%, -2%, 0); }
+  from { transform: translate3d(-1.5%, .5%, 0); }
+  to { transform: translate3d(1.5%, -.5%, 0); }
 }
 
 @media (max-width: 600px) {
