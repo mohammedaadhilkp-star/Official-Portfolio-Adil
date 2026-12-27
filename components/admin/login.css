@@ -34,37 +34,31 @@ body:has(.admin-login) {
 }
 
 .admin-login::before {
-  inset: 28% -22% -12%;
-  background:
-    radial-gradient(ellipse 18% 22% at 17% 66%, #faffffe0 12%, #faffffab 46%, transparent 77%),
-    radial-gradient(ellipse 20% 29% at 27% 76%, #fafffff2 12%, #faffff99 49%, transparent 78%),
-    radial-gradient(ellipse 20% 24% at 38% 97%, #fff 28%, transparent 83%),
-    radial-gradient(ellipse 23% 25% at 69% 96%, #fafffff2 17%, transparent 80%),
-    radial-gradient(ellipse 15% 23% at 77% 75%, #faffffed 12%, #faffff94 50%, transparent 82%),
-    radial-gradient(ellipse 18% 27% at 88% 67%, #f3fbffd9 11%, #eef9ffaa 48%, transparent 79%);
-  animation: admin-cloud-drift 32s ease-in-out infinite alternate;
+  inset: -8%;
+  background: url("/assets/admin-cloud-sky.jpg") center bottom / cover no-repeat;
+  animation: admin-cloud-drift 38s ease-in-out infinite alternate;
+}
+
+.admin-login::after {
+  inset: 0;
+  background: linear-gradient(135deg, #092b672e, transparent 46%, #e5f2ff20);
 }
 
 @keyframes admin-cloud-drift {
-  from { transform: translate3d(-5%, 2%, 0); }
-  to { transform: translate3d(5%, -3%, 0); }
+  from { transform: translate3d(-4%, 2%, 0); }
+  to { transform: translate3d(4%, -2%, 0); }
+}
+
+@media (max-width: 600px) {
+  .admin-login::before {
+    background-position: 26% bottom;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .admin-login::before {
     animation: none;
   }
-}
-
-.admin-login::after {
-  top: 40%;
-  left: 50%;
-  width: min(1100px, 150vw);
-  aspect-ratio: 2 / 1;
-  transform: translateX(-50%) rotate(-12deg);
-  border: 1px solid #ffffffab;
-  border-radius: 50%;
-  box-shadow: 0 0 0 34px #ffffff30, 0 0 0 35px #ffffff54;
 }
 
 .admin-login-brand {
@@ -74,9 +68,10 @@ body:has(.admin-login) {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #10213c;
+  color: #fff;
   font-weight: 700;
   text-decoration: none;
+  text-shadow: 0 1px 4px #092b6780;
 }
 
 .admin-login-card {
