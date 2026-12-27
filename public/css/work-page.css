@@ -141,9 +141,125 @@ html:has(.meta-view[open]) { overflow:hidden; }
   .meta-content { overflow:auto; }
   .meta-content .meta-report { padding:0; }
 }
-#video-editing { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
-#editing-heading { margin:0; }
-.editing-status { padding:5px 14px; border-radius:24px; background:#e3edff; color:var(--blue); }
+#video-editing {
+  --motion-gutter: max(20px, 3vw, (100% - 1560px) / 2);
+  --motion-height: clamp(180px, 23vw, 326px);
+  --motion-gap: clamp(12px, 1.35vw, 22px);
+}
+.motion-work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2.5vw, 30px);
+}
+#editing-heading { margin: 0; }
+.editing-status { margin-top: 8px; color: #59616f; }
+.motion-work-controls { display: flex; flex: none; gap: 8px; }
+.motion-work-controls[hidden] { display: none; }
+.motion-work-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #12398938;
+  background: #fff;
+  color: var(--blue);
+  font-size: 20px;
+  line-height: 1;
+}
+.motion-work-controls button:hover:not(:disabled) { background: var(--blue); color: #fff; }
+.motion-work-controls button:disabled { opacity: .32; cursor: default; }
+.motion-work-rail {
+  display: flex;
+  gap: var(--motion-gap);
+  padding: 4px var(--motion-gutter) 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--motion-gutter);
+  scrollbar-width: thin;
+  scrollbar-color: #b5c8e3 transparent;
+}
+.motion-work-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  flex: 0 0 calc(var(--motion-height) * 16 / 9);
+  min-width: 0;
+  scroll-snap-align: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #141414;
+  text-align: left;
+}
+.motion-work-card--portrait { flex-basis: max(156px, calc(var(--motion-height) * 9 / 16)); }
+.motion-work-card:focus-visible { outline-offset: 2px; border-radius: 16px; }
+.motion-work-media {
+  position: relative;
+  display: block;
+  height: var(--motion-height);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: clamp(14px, 2vw, 24px);
+  background: #091325;
+}
+.motion-work-media :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.motion-work-media video { opacity: 0; transition: opacity .24s ease; }
+.motion-work-media video[data-playing] { opacity: 1; }
+.motion-work-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  background: #0a1326b8;
+  transition: background .2s ease, transform .2s ease;
+}
+.motion-work-play::before {
+  content: "";
+  margin-left: 3px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid #fff;
+}
+.motion-work-card:hover .motion-work-play,
+.motion-work-card:focus-visible .motion-work-play { background: var(--blue); transform: scale(1.08); }
+.motion-work-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  padding-inline: 2px;
+}
+.motion-work-caption strong,
+.motion-work-caption small { display: block; }
+.motion-work-caption strong { font: 700 clamp(16px, 1.7vw, 21px)/1.25 var(--font-heading); }
+.motion-work-caption small,
+.motion-work-duration { color: #59616f; font-size: 12px; }
+.motion-work-duration { flex: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  #video-editing { --motion-height: 45vw; }
+  .motion-work-controls { align-self: flex-start; }
+  .motion-work-controls button { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-work-media video, .motion-work-play { transition: none; }
+  .motion-work-card:hover .motion-work-play,
+  .motion-work-card:focus-visible .motion-work-play { transform: none; }
+}
 .work-block > h2 span { color:var(--blue); }
 .work-page #videos {
   width:100%;

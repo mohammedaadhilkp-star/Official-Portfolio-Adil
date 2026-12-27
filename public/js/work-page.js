@@ -187,9 +187,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connec
   document.querySelectorAll('.film-card video[data-src]').forEach(video => previewObserver.observe(video));
 }
 
-document.querySelectorAll('.film-card[data-film]').forEach(card => {
+document.querySelectorAll('button[data-film]').forEach(card => {
   card.addEventListener('click', () => {
-    player.querySelector('h2').textContent = card.querySelector('.film-title').textContent;
+    player.querySelector('h2').textContent = card.querySelector('[data-film-title], .film-title').textContent;
     film.poster = card.querySelector('img').src;
     film.src = card.dataset.film;
     player.showModal();
@@ -205,6 +205,56 @@ player.addEventListener('close', () => {
   film.removeAttribute('src');
   film.load();
 });
+
+const motionRail = document.querySelector('.motion-work-rail');
+const motionControls = document.querySelector('.motion-work-controls');
+const motionReduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motionVideos = [...motionRail.querySelectorAll('video')];
+const motionVisibility = new Map();
+
+function updateMotionPreviews() {
+  const visible = motionVideos.filter(video => (motionVisibility.get(video) ?? 0) >= 0.6);
+  const active = !motionReduced.matches && !navigator.connection?.saveData && !player.open && !document.hidden
+    ? visible[0] : undefined;
+  for (const video of motionVideos) {
+    if (video === active) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => {}); // Keep the poster if autoplay is blocked.
+    } else {
+      video.pause();
+    }
+  }
+}
+
+const motionObserver = new IntersectionObserver(entries => {
+  for (const { target, intersectionRatio } of entries) motionVisibility.set(target, intersectionRatio);
+  updateMotionPreviews();
+}, { threshold: 0.6 });
+for (const video of motionVideos) {
+  video.addEventListener('playing', () => video.setAttribute('data-playing', ''));
+  video.addEventListener('pause', () => video.removeAttribute('data-playing'));
+  motionObserver.observe(video);
+}
+motionReduced.addEventListener('change', updateMotionPreviews);
+document.addEventListener('visibilitychange', updateMotionPreviews);
+new MutationObserver(updateMotionPreviews).observe(player, { attributes: true, attributeFilter: ['open'] });
+
+const motionArrows = [...motionControls.querySelectorAll('button')];
+function updateMotionArrows() {
+  motionArrows[0].disabled = motionRail.scrollLeft <= 1;
+  motionArrows[1].disabled = motionRail.scrollLeft + motionRail.clientWidth >= motionRail.scrollWidth - 1;
+  motionControls.hidden = motionArrows.every(button => button.disabled);
+}
+for (const button of motionArrows) {
+  button.addEventListener('click', () => {
+    const first = motionRail.firstElementChild;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(motionRail).columnGap);
+    motionRail.scrollBy({ left: Number(button.dataset.motionStep) * step, behavior: motionReduced.matches ? 'instant' : 'smooth' });
+  });
+}
+motionRail.addEventListener('scroll', updateMotionArrows, { passive: true });
+new ResizeObserver(updateMotionArrows).observe(motionRail);
+updateMotionArrows();
 
 const resultsRail = document.querySelector('.meta-rail');
 const resultView = document.querySelector('.meta-view');

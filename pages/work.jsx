@@ -2,6 +2,14 @@ import Head from "next/head";
 import { pageContent, structuredDataHtml } from "../content/page-content";
 import { loadPageContent } from "../content/load-page-content";
 
+const motionClips = [
+  { id: "trizoon", title: "Trizoon", category: "Storefront motion", duration: "0:24" },
+  { id: "shopify", title: "Shopify motion", category: "E-commerce explainer", duration: "0:21" },
+  { id: "shopify-showcase", title: "Shopify showcase", category: "Storefront reel", duration: "0:28" },
+  { id: "finder", title: "Finder app", category: "App walkthrough", duration: "0:23" },
+  { id: "motion-menu", title: "Motion menu", category: "Food and drink", duration: "0:25", portrait: true },
+];
+
 export const config = { unstable_runtimeJS: false };
 
 export async function getStaticProps() {
@@ -20,7 +28,7 @@ export default function WorkPage({ content }) {
         {seo.robots && <meta name="robots" content={seo.robots} />}
         <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" /><link rel="stylesheet" href="/css/style.css?v=154" />
         <link rel="stylesheet" href="/css/meta-report.css" />
-        <link rel="stylesheet" href="/css/work-page.css?v=42" />
+        <link rel="stylesheet" href="/css/work-page.css?v=43" />
         {(seo.socialTitle ?? seo.title) && <meta property="og:title" content={seo.socialTitle ?? seo.title} />}
         {(seo.socialDescription ?? seo.description) && <meta property="og:description" content={seo.socialDescription ?? seo.description} />}
         {seo.socialImage && <meta property="og:image" content={seo.socialImage} />}
@@ -160,9 +168,34 @@ export default function WorkPage({ content }) {
           <div className="meta-content"></div>
         </dialog>
       </section>
-      <section className="work-block wrap" id="video-editing" aria-labelledby="editing-heading">
-        <h2 data-admin-text="videoEditing.text1" id="editing-heading">{text("videoEditing.text1")}<span>.</span></h2>
-        <p data-admin-text="videoEditing.text2" className="editing-status">{text("videoEditing.text2")}</p>
+      <section className="work-block motion-work" id="video-editing" aria-labelledby="editing-heading">
+        <div className="wrap motion-work-header">
+          <div>
+            <h2 data-admin-text="videoEditing.text1" id="editing-heading">{text("videoEditing.text1")}<span>.</span></h2>
+            <p data-admin-text="videoEditing.text2" className="editing-status">{text("videoEditing.text2")}</p>
+          </div>
+          <div className="motion-work-controls" hidden>
+            <button type="button" aria-label="Previous videos" aria-controls="motion-work-rail" data-motion-step="-1">←</button>
+            <button type="button" aria-label="Next videos" aria-controls="motion-work-rail" data-motion-step="1">→</button>
+          </div>
+        </div>
+        <div className="motion-work-rail" id="motion-work-rail" role="region" aria-labelledby="editing-heading" tabIndex="0">
+          {motionClips.map(({ id, title, category, duration, portrait }) => {
+            const asset = `/assets/videos/motion/${id}`;
+            return <button key={id} type="button" className={`motion-work-card${portrait ? " motion-work-card--portrait" : ""}`}
+              data-film={`${asset}.mp4`} aria-haspopup="dialog" aria-label={`Play ${title}, ${category}`}>
+              <span className="motion-work-media">
+                <img src={`${asset}.jpg`} alt="" loading="lazy" decoding="async" />
+                <video data-src={`${asset}-preview.mp4`} muted playsInline loop preload="none" aria-hidden="true" />
+                <span className="motion-work-play" aria-hidden="true"></span>
+              </span>
+              <span className="motion-work-caption">
+                <span><strong data-film-title>{title}</strong><small>{category}</small></span>
+                <span className="motion-work-duration">{duration}</span>
+              </span>
+            </button>;
+          })}
+        </div>
       </section>
       <section className="work-block wrap" id="videos" aria-labelledby="film-heading">
         <h2 data-admin-text="videos.text1" id="film-heading">{text("videos.text1")}<span>.</span></h2>
