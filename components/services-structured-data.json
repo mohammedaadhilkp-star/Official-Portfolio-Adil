@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much do digital marketing services cost in Kerala?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I quote based on the work you need. A one-time SEO audit, a new website and ongoing ad management each have a different scope. Share your website, target locations and monthly budget so I can break down my fee and any separate ad spend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I start with Google Ads or Meta Ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If people already search for your service, I’d start with Google Ads. For a product that benefits from a visual demonstration, I’d test short videos on Instagram and Facebook. I compare the cost of qualified enquiries or sales across campaigns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What’s included in your SEO services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I check whether Google can crawl and index your pages, research the phrases customers use and improve page titles, copy and internal links. I track which searches bring people to your site and which pages generate enquiries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you improve my website if visitors aren’t converting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I review the page on mobile, compare the offer with the ad that brought visitors there and test the enquiry form. Sometimes a clearer headline, a shorter form or a more visible WhatsApp button is enough to address the problem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you create social media content as well as manage ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I plan posts, write scripts and create short videos, motion graphics and ad designs. For a product launch, for example, I can turn one demonstration into a Reel, a carousel and several ads with different opening lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you measure results for lead generation campaigns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I track form submissions, calls and WhatsApp enquiries, then check which leads became customers with your sales team. A campaign that brings in fewer leads can still be the better investment if more of them turn into sales."
+      }
+    }
+  ]
+}

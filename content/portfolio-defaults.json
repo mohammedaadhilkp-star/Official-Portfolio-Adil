@@ -1,0 +1,5362 @@
+{
+  "index": {
+    "firstSection": "hero",
+    "sections": {
+      "general": {
+        "text": {
+          "text1": {
+            "value": "Skip to content",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Skip to content",
+            "value": "#main"
+          }
+        }
+      },
+      "navigation": {
+        "text": {
+          "text1": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Work",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "About",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Blog",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Contact",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Adil KP home",
+            "value": "#hero"
+          },
+          "link2": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link3": {
+            "label": "Services",
+            "value": "/services"
+          },
+          "link4": {
+            "label": "Work",
+            "value": "/work"
+          },
+          "link5": {
+            "label": "About",
+            "value": "/about"
+          },
+          "link6": {
+            "label": "Blog",
+            "value": "/blog"
+          },
+          "link7": {
+            "label": "Contact",
+            "value": "/contact"
+          },
+          "link8": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link9": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          }
+        }
+      },
+      "hero": {
+        "text": {
+          "text1": {
+            "value": "World first all in one",
+            "label": "Main headline"
+          },
+          "text2": {
+            "value": "Digital Marketer",
+            "label": "Main headline"
+          },
+          "text3": {
+            "value": "Strategy, ads, content and video, all from one marketer,",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "built to bring you leads and sales.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Let’s talk",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "View work",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/contact/",
+            "value": "/contact/"
+          },
+          "link2": {
+            "label": "/work/",
+            "value": "/work/"
+          },
+          "link3": {
+            "label": "Scroll to next section",
+            "value": "#proof"
+          }
+        }
+      },
+      "brands": {
+        "text": {
+          "text1": {
+            "value": "Trusted by 12+ companies",
+            "label": "Body text"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/brands/dentacademy.png",
+            "label": "Image",
+            "alt": "Dentacademy"
+          },
+          "image2": {
+            "src": "assets/brands/manbehind.png",
+            "label": "Image",
+            "alt": "MANBEHIND"
+          },
+          "image3": {
+            "src": "assets/brands/naturals.png",
+            "label": "Image",
+            "alt": "Naturals"
+          },
+          "image4": {
+            "src": "assets/brands/abdul-sathar.png",
+            "label": "Image",
+            "alt": "Abdul Sathar"
+          },
+          "image5": {
+            "src": "assets/brands/auxom.png",
+            "label": "Image",
+            "alt": "AUXOM"
+          },
+          "image6": {
+            "src": "assets/brands/dentacademy.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image7": {
+            "src": "assets/brands/manbehind.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image8": {
+            "src": "assets/brands/naturals.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image9": {
+            "src": "assets/brands/abdul-sathar.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image10": {
+            "src": "assets/brands/auxom.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image11": {
+            "src": "assets/brands/urban-hub.png",
+            "label": "Image",
+            "alt": "Urbanhub"
+          },
+          "image12": {
+            "src": "assets/brands/chickart.png",
+            "label": "Image",
+            "alt": "Chickart"
+          },
+          "image13": {
+            "src": "assets/brands/smoocho.png",
+            "label": "Image",
+            "alt": "Smoo Cho"
+          },
+          "image14": {
+            "src": "assets/brands/haadh.png",
+            "label": "Image",
+            "alt": "HAADH International"
+          },
+          "image15": {
+            "src": "assets/brands/urban-hub.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image16": {
+            "src": "assets/brands/chickart.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image17": {
+            "src": "assets/brands/smoocho.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image18": {
+            "src": "assets/brands/haadh.png",
+            "label": "Image",
+            "alt": ""
+          }
+        }
+      },
+      "proof": {
+        "text": {
+          "text1": {
+            "value": "Proof, not promises",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Real campaigns Real outcomes",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "₹80Lakh",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Revenue generated",
+            "label": "Subheading"
+          },
+          "text5": {
+            "value": "From ₹70k in ad spend across performance campaigns.",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Explore the work ",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Projects delivered",
+            "label": "Subheading"
+          },
+          "text8": {
+            "value": "Across India and the UAE",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": " projects",
+            "label": "Text"
+          },
+          "text10": {
+            "value": "Pieces of content",
+            "label": "Subheading"
+          },
+          "text11": {
+            "value": "Created for brands.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "Leads generated",
+            "label": "Subheading"
+          },
+          "text13": {
+            "value": "Through Meta ads and organic content across platforms.",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "500K+",
+            "label": "Highlighted text"
+          },
+          "text15": {
+            "value": "monthly reach",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "500K+",
+            "label": "Body text"
+          },
+          "text17": {
+            "value": "Monthly reach",
+            "label": "Subheading"
+          },
+          "text18": {
+            "value": "Worlds first all in one digital marketer with 2+ years of experience",
+            "label": "Body text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Explore the work",
+            "value": "#work"
+          }
+        }
+      },
+      "growthIntroduction": {
+        "text": {
+          "text1": {
+            "value": "One marketer.",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Every aspect of ",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "digital growth.",
+            "label": "Section headline"
+          },
+          "text4": {
+            "value": "I plan your campaigns, create the content and build the pages your ads lead to.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Mohammed",
+            "label": "Subheading"
+          },
+          "text6": {
+            "value": "Adil KP",
+            "label": "Subheading"
+          },
+          "text7": {
+            "value": "Performance marketing specialist based in Kannur, Kerala. I work directly with brands worldwide.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "About me ",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Strategy meets",
+            "label": "Subheading"
+          },
+          "text10": {
+            "value": "creativity",
+            "label": "Subheading"
+          },
+          "text11": {
+            "value": "I pair creative design and AI video with campaigns on Meta, Google and LinkedIn.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "View work ",
+            "label": "Link label"
+          },
+          "text13": {
+            "value": "Full-stack digital marketing",
+            "label": "Subheading"
+          },
+          "text14": {
+            "value": "From Kerala to worldwide audiences, I bring ads, SEO, social media and AI video together.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "Explore services ",
+            "label": "Link label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/about-profile-full.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image2": {
+            "src": "/assets/services/content-creation-studio.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "/assets/adil-urbanhub-shoot.webp",
+            "label": "Image",
+            "alt": ""
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "About me",
+            "value": "#about"
+          },
+          "link2": {
+            "label": "View work",
+            "value": "/work/"
+          },
+          "link3": {
+            "label": "Explore services",
+            "value": "/services/"
+          }
+        }
+      },
+      "services": {
+        "text": {
+          "text1": {
+            "value": "Services",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "See all services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Performance Marketing",
+            "label": "Button label"
+          },
+          "text4": {
+            "value": "Search Engine Optimization (SEO)",
+            "label": "Button label"
+          },
+          "text5": {
+            "value": "Social Media Marketing (SMM)",
+            "label": "Button label"
+          },
+          "text6": {
+            "value": "Content Creation",
+            "label": "Button label"
+          },
+          "text7": {
+            "value": "Website Development",
+            "label": "Button label"
+          },
+          "text8": {
+            "value": "AI Search Visibility (AEO & GEO)",
+            "label": "Button label"
+          },
+          "text9": {
+            "value": "AI Video Creations",
+            "label": "Button label"
+          },
+          "text10": {
+            "value": "Branding Graphics design",
+            "label": "Button label"
+          },
+          "text11": {
+            "value": "Motion Graphics & Video Editing",
+            "label": "Button label"
+          },
+          "text12": {
+            "value": "Performance Marketing",
+            "label": "Subheading"
+          },
+          "text13": {
+            "value": "I run Meta and Google Ads, test audiences and ads, and track how much each enquiry costs.",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "Let’s talk advertising",
+            "label": "Link label"
+          },
+          "text15": {
+            "value": "Search Engine Optimization (SEO)",
+            "label": "Subheading"
+          },
+          "text16": {
+            "value": "I research what customers search for, fix crawl and indexing issues, and improve page titles, content and internal links. I track organic clicks and enquiries from Google Search.",
+            "label": "Body text"
+          },
+          "text17": {
+            "value": "Let’s talk SEO",
+            "label": "Link label"
+          },
+          "text18": {
+            "value": "Social Media Marketing (SMM)",
+            "label": "Subheading"
+          },
+          "text19": {
+            "value": "I plan and publish posts for Instagram and Facebook, reply to comments and track which posts bring in enquiries.",
+            "label": "Body text"
+          },
+          "text20": {
+            "value": "Let’s talk social media",
+            "label": "Link label"
+          },
+          "text21": {
+            "value": "Content Creation",
+            "label": "Subheading"
+          },
+          "text22": {
+            "value": "I make reels, product visuals and social posts, and write the captions that go with them.",
+            "label": "Body text"
+          },
+          "text23": {
+            "value": "Let’s talk content",
+            "label": "Link label"
+          },
+          "text24": {
+            "value": "Website Development",
+            "label": "Subheading"
+          },
+          "text25": {
+            "value": "I build business websites and online stores that make it easy to browse products, buy or get in touch.",
+            "label": "Body text"
+          },
+          "text26": {
+            "value": "Let’s talk websites",
+            "label": "Link label"
+          },
+          "text27": {
+            "value": "AI Search Visibility (AEO & GEO)",
+            "label": "Subheading"
+          },
+          "text28": {
+            "value": "I check how AI assistants describe your business, then turn customer questions into clear answers, comparison pages and FAQs backed by verifiable sources.",
+            "label": "Body text"
+          },
+          "text29": {
+            "value": "Let’s talk AI search",
+            "label": "Link label"
+          },
+          "text30": {
+            "value": "AI Video Creations",
+            "label": "Subheading"
+          },
+          "text31": {
+            "value": "I script and edit product demos and video ads using AI-generated visuals.",
+            "label": "Body text"
+          },
+          "text32": {
+            "value": "Let’s talk AI video",
+            "label": "Link label"
+          },
+          "text33": {
+            "value": "Branding Graphics design",
+            "label": "Subheading"
+          },
+          "text34": {
+            "value": "I design logos, brand identities, social posts and ads.",
+            "label": "Body text"
+          },
+          "text35": {
+            "value": "Let’s talk branding",
+            "label": "Link label"
+          },
+          "text36": {
+            "value": "Motion Graphics & Video Editing",
+            "label": "Subheading"
+          },
+          "text37": {
+            "value": "I edit footage and animate text and graphics for ads, product videos and reels.",
+            "label": "Body text"
+          },
+          "text38": {
+            "value": "Let’s talk motion",
+            "label": "Link label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/services/performance-marketing-laptop.jpg",
+            "label": "Image",
+            "alt": "Reviewing campaign visuals on a laptop"
+          },
+          "image2": {
+            "src": "assets/services/seo-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Binoculars beneath a search bar reading Make Your Business on Top"
+          },
+          "image3": {
+            "src": "assets/services/social-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Social media platform icons surrounding a hand against a blue background"
+          },
+          "image4": {
+            "src": "assets/services/content-creation-studio.jpg",
+            "label": "Image",
+            "alt": "Camera on a tripod filming a content creator speaking in a studio"
+          },
+          "image5": {
+            "src": "assets/services/web-development-tablet.jpg",
+            "label": "Image",
+            "alt": "Hands holding a tablet displaying a high-contrast website design"
+          },
+          "image6": {
+            "src": "assets/services/ai-search-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Interlocking puzzle pieces representing AEO, GEO and SEO"
+          },
+          "image7": {
+            "src": "assets/services/ai-video-selected.jpg",
+            "label": "Image",
+            "alt": "Human profile wrapped in colorful filmstrips and digital code representing AI video creation"
+          },
+          "image8": {
+            "src": "assets/services/branding-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Designer creating a brand logo and identity using a drawing tablet"
+          },
+          "image9": {
+            "src": "assets/services/motion-editing-selected.jpg",
+            "label": "Image",
+            "alt": "Video editing workstation with a curved monitor, editing timeline and floating film graphics"
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "See all services",
+            "value": "/services/"
+          },
+          "link2": {
+            "label": "Let’s talk advertising",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Let’s talk SEO",
+            "value": "/contact/"
+          },
+          "link4": {
+            "label": "Let’s talk social media",
+            "value": "/contact/"
+          },
+          "link5": {
+            "label": "Let’s talk content",
+            "value": "/contact/"
+          },
+          "link6": {
+            "label": "Let’s talk websites",
+            "value": "/contact/"
+          },
+          "link7": {
+            "label": "Let’s talk AI search",
+            "value": "/contact/"
+          },
+          "link8": {
+            "label": "Let’s talk AI video",
+            "value": "/contact/"
+          },
+          "link9": {
+            "label": "Let’s talk branding",
+            "value": "/contact/"
+          },
+          "link10": {
+            "label": "Let’s talk motion",
+            "value": "/contact/"
+          }
+        }
+      },
+      "about": {
+        "text": {
+          "text1": {
+            "value": "THE PERSON BEHIND THE WORK",
+            "label": "Text"
+          },
+          "text2": {
+            "value": "Mohammed Adil KP",
+            "label": "Caption"
+          },
+          "text3": {
+            "value": "Kannur, Kerala ↗",
+            "label": "Caption"
+          },
+          "text4": {
+            "value": "Why I am the world’s first all in one digital marketer",
+            "label": "Section headline"
+          },
+          "text5": {
+            "value": "I want the story people see in your ad to carry through to your website. That’s why I design the visuals, shoot and edit the videos, build the landing pages and run the campaigns myself.",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "If a video gets plenty of views but few enquiries, I can look at the whole journey. Did the opening shot attract the right people? Does the page answer the question that made them click? I can recut the video or rebuild the page, then see what changes.",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "I’m Adil, an all in one digital marketer based in Kannur, Kerala. My work spans paid ads, SEO, social media, brand design, video production, AI video and web development.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "Let’s talk about your idea ",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": " From India, working worldwide",
+            "label": "Text"
+          },
+          "text10": {
+            "value": "43 tools. Plenty of hands-on experience.",
+            "label": "Subheading"
+          },
+          "text11": {
+            "value": "Meta Ads",
+            "label": "List item"
+          },
+          "text12": {
+            "value": "Google Ads",
+            "label": "List item"
+          },
+          "text13": {
+            "value": "ChatGPT",
+            "label": "List item"
+          },
+          "text14": {
+            "value": "Claude",
+            "label": "List item"
+          },
+          "text15": {
+            "value": "Higgsfield",
+            "label": "List item"
+          },
+          "text16": {
+            "value": "Codex",
+            "label": "List item"
+          },
+          "text17": {
+            "value": "T3 Code",
+            "label": "List item"
+          },
+          "text18": {
+            "value": "VS Code",
+            "label": "List item"
+          },
+          "text19": {
+            "value": "GitHub",
+            "label": "List item"
+          },
+          "text20": {
+            "value": "Vercel",
+            "label": "List item"
+          },
+          "text21": {
+            "value": "AIO / GEO / SEO",
+            "label": "List item"
+          },
+          "text22": {
+            "value": "Meta Ads",
+            "label": "List item"
+          },
+          "text23": {
+            "value": "Google Ads",
+            "label": "List item"
+          },
+          "text24": {
+            "value": "ChatGPT",
+            "label": "List item"
+          },
+          "text25": {
+            "value": "Claude",
+            "label": "List item"
+          },
+          "text26": {
+            "value": "Higgsfield",
+            "label": "List item"
+          },
+          "text27": {
+            "value": "Codex",
+            "label": "List item"
+          },
+          "text28": {
+            "value": "T3 Code",
+            "label": "List item"
+          },
+          "text29": {
+            "value": "VS Code",
+            "label": "List item"
+          },
+          "text30": {
+            "value": "GitHub",
+            "label": "List item"
+          },
+          "text31": {
+            "value": "Vercel",
+            "label": "List item"
+          },
+          "text32": {
+            "value": "AIO / GEO / SEO",
+            "label": "List item"
+          },
+          "text33": {
+            "value": "Photoshop",
+            "label": "List item"
+          },
+          "text34": {
+            "value": "Illustrator",
+            "label": "List item"
+          },
+          "text35": {
+            "value": "HeyGen",
+            "label": "List item"
+          },
+          "text36": {
+            "value": "Premiere Pro",
+            "label": "List item"
+          },
+          "text37": {
+            "value": "After Effects",
+            "label": "List item"
+          },
+          "text38": {
+            "value": "Cavalry",
+            "label": "List item"
+          },
+          "text39": {
+            "value": "Raylight",
+            "label": "List item"
+          },
+          "text40": {
+            "value": "CapCut",
+            "label": "List item"
+          },
+          "text41": {
+            "value": "Figma",
+            "label": "List item"
+          },
+          "text42": {
+            "value": "Framer",
+            "label": "List item"
+          },
+          "text43": {
+            "value": "Canva",
+            "label": "List item"
+          },
+          "text44": {
+            "value": "Photoshop",
+            "label": "List item"
+          },
+          "text45": {
+            "value": "Illustrator",
+            "label": "List item"
+          },
+          "text46": {
+            "value": "HeyGen",
+            "label": "List item"
+          },
+          "text47": {
+            "value": "Premiere Pro",
+            "label": "List item"
+          },
+          "text48": {
+            "value": "After Effects",
+            "label": "List item"
+          },
+          "text49": {
+            "value": "Cavalry",
+            "label": "List item"
+          },
+          "text50": {
+            "value": "Raylight",
+            "label": "List item"
+          },
+          "text51": {
+            "value": "CapCut",
+            "label": "List item"
+          },
+          "text52": {
+            "value": "Figma",
+            "label": "List item"
+          },
+          "text53": {
+            "value": "Framer",
+            "label": "List item"
+          },
+          "text54": {
+            "value": "Canva",
+            "label": "List item"
+          },
+          "text55": {
+            "value": "WordPress",
+            "label": "List item"
+          },
+          "text56": {
+            "value": "Google Flow",
+            "label": "List item"
+          },
+          "text57": {
+            "value": "OpenArt AI",
+            "label": "List item"
+          },
+          "text58": {
+            "value": "ElevenLabs",
+            "label": "List item"
+          },
+          "text59": {
+            "value": "Muse",
+            "label": "List item"
+          },
+          "text60": {
+            "value": "Gemini",
+            "label": "List item"
+          },
+          "text61": {
+            "value": "Shopify",
+            "label": "List item"
+          },
+          "text62": {
+            "value": "WooCommerce",
+            "label": "List item"
+          },
+          "text63": {
+            "value": "Antigravity",
+            "label": "List item"
+          },
+          "text64": {
+            "value": "Google Analytics 4",
+            "label": "List item"
+          },
+          "text65": {
+            "value": "WordPress",
+            "label": "List item"
+          },
+          "text66": {
+            "value": "Google Flow",
+            "label": "List item"
+          },
+          "text67": {
+            "value": "OpenArt AI",
+            "label": "List item"
+          },
+          "text68": {
+            "value": "ElevenLabs",
+            "label": "List item"
+          },
+          "text69": {
+            "value": "Muse",
+            "label": "List item"
+          },
+          "text70": {
+            "value": "Gemini",
+            "label": "List item"
+          },
+          "text71": {
+            "value": "Shopify",
+            "label": "List item"
+          },
+          "text72": {
+            "value": "WooCommerce",
+            "label": "List item"
+          },
+          "text73": {
+            "value": "Antigravity",
+            "label": "List item"
+          },
+          "text74": {
+            "value": "Google Analytics 4",
+            "label": "List item"
+          },
+          "text75": {
+            "value": "Search Console",
+            "label": "List item"
+          },
+          "text76": {
+            "value": "Tag Manager",
+            "label": "List item"
+          },
+          "text77": {
+            "value": "Agency Dashboard",
+            "label": "List item"
+          },
+          "text78": {
+            "value": "Metricool",
+            "label": "List item"
+          },
+          "text79": {
+            "value": "Semrush",
+            "label": "List item"
+          },
+          "text80": {
+            "value": "Ahrefs",
+            "label": "List item"
+          },
+          "text81": {
+            "value": "Runway",
+            "label": "List item"
+          },
+          "text82": {
+            "value": "Kling",
+            "label": "List item"
+          },
+          "text83": {
+            "value": "Midjourney",
+            "label": "List item"
+          },
+          "text84": {
+            "value": "Magnific AI",
+            "label": "List item"
+          },
+          "text85": {
+            "value": "Notion",
+            "label": "List item"
+          },
+          "text86": {
+            "value": "Search Console",
+            "label": "List item"
+          },
+          "text87": {
+            "value": "Tag Manager",
+            "label": "List item"
+          },
+          "text88": {
+            "value": "Agency Dashboard",
+            "label": "List item"
+          },
+          "text89": {
+            "value": "Metricool",
+            "label": "List item"
+          },
+          "text90": {
+            "value": "Semrush",
+            "label": "List item"
+          },
+          "text91": {
+            "value": "Ahrefs",
+            "label": "List item"
+          },
+          "text92": {
+            "value": "Runway",
+            "label": "List item"
+          },
+          "text93": {
+            "value": "Kling",
+            "label": "List item"
+          },
+          "text94": {
+            "value": "Midjourney",
+            "label": "List item"
+          },
+          "text95": {
+            "value": "Magnific AI",
+            "label": "List item"
+          },
+          "text96": {
+            "value": "Notion",
+            "label": "List item"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/adil-behind-the-scenes.jpg",
+            "label": "Image",
+            "alt": "Mohammed Adil KP behind the scenes during a smartphone video shoot"
+          },
+          "image2": {
+            "src": "assets/tools/google-ads-brand.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "assets/tools/higgsfield.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image4": {
+            "src": "assets/tools/t3-code.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image5": {
+            "src": "assets/tools/google-ads-brand.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image6": {
+            "src": "assets/tools/higgsfield.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image7": {
+            "src": "assets/tools/t3-code.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image8": {
+            "src": "assets/tools/heygen.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image9": {
+            "src": "assets/tools/raylight.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image10": {
+            "src": "assets/tools/capcut.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image11": {
+            "src": "assets/tools/canva.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image12": {
+            "src": "assets/tools/heygen.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image13": {
+            "src": "assets/tools/raylight.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image14": {
+            "src": "assets/tools/capcut.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image15": {
+            "src": "assets/tools/canva.ico",
+            "label": "Image",
+            "alt": ""
+          },
+          "image16": {
+            "src": "assets/tools/flow.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image17": {
+            "src": "assets/tools/openart.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image18": {
+            "src": "assets/tools/elevenlabs.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image19": {
+            "src": "assets/tools/flow.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image20": {
+            "src": "assets/tools/openart.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image21": {
+            "src": "assets/tools/elevenlabs.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image22": {
+            "src": "assets/tools/searchconsole-brand.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image23": {
+            "src": "assets/tools/agency-dashboard.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image24": {
+            "src": "assets/tools/metricool.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image25": {
+            "src": "assets/tools/semrush.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image26": {
+            "src": "assets/tools/kling.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image27": {
+            "src": "assets/tools/magnific.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image28": {
+            "src": "assets/tools/searchconsole-brand.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image29": {
+            "src": "assets/tools/agency-dashboard.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image30": {
+            "src": "assets/tools/metricool.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image31": {
+            "src": "assets/tools/semrush.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image32": {
+            "src": "assets/tools/kling.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image33": {
+            "src": "assets/tools/magnific.png",
+            "label": "Image",
+            "alt": ""
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Let’s talk about your idea",
+            "value": "/contact/"
+          }
+        }
+      },
+      "behindTheScenes": {
+        "text": {
+          "text1": {
+            "value": "Behind the scenes",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "from shoot to screen",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "A few moments from both sides of the camera.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "On location",
+            "label": "Caption"
+          },
+          "text5": {
+            "value": "Setting the frame",
+            "label": "Caption"
+          },
+          "text6": {
+            "value": "On camera",
+            "label": "Caption"
+          },
+          "text7": {
+            "value": "Mic in hand",
+            "label": "Caption"
+          },
+          "text8": {
+            "value": "At my desk",
+            "label": "Caption"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/moments/coast.jpg",
+            "label": "Image",
+            "alt": "Adil filming with a phone by the sea"
+          },
+          "image2": {
+            "src": "/assets/moments/tripod.jpg",
+            "label": "Image",
+            "alt": "Adil adjusting a phone on a tripod"
+          },
+          "image3": {
+            "src": "/assets/adil-behind-the-scenes.jpg",
+            "label": "Image",
+            "alt": "Adil being filmed with a smartphone on a tripod"
+          },
+          "image4": {
+            "src": "/assets/moments/urbanhub.jpg",
+            "label": "Image",
+            "alt": "Adil recording a video at Urbanhub Innovations"
+          },
+          "image5": {
+            "src": "/assets/moments/laptop.jpg",
+            "label": "Image",
+            "alt": "Adil reviewing visuals on his laptop"
+          }
+        }
+      },
+      "featuredProjects": {
+        "text": {
+          "text1": {
+            "value": "Featured projects",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Urbanhub",
+            "label": "Subheading"
+          },
+          "text3": {
+            "value": "Performance marketing, paid ads, and social media marketing (SMM) for agency clients, with motion graphics, AI-assisted reels, and visual storytelling.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Explore project",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Chickart",
+            "label": "Subheading"
+          },
+          "text6": {
+            "value": "Campaigns built around a food brand, its audience, and the next order.",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Explore project",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Built to connect",
+            "label": "Subheading"
+          },
+          "text9": {
+            "value": "Responsive websites that bring design, content, and clear enquiry paths together.",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Explore project",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Paid media. Moving stories. Digital experiences.",
+            "label": "Text"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/featured/urbanhub.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image2": {
+            "src": "assets/featured/chickart.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "assets/featured/built-to-connect.jpg",
+            "label": "Image",
+            "alt": ""
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Explore project",
+            "value": "/work/"
+          },
+          "link2": {
+            "label": "Explore project",
+            "value": "/work/"
+          },
+          "link3": {
+            "label": "Explore project",
+            "value": "/work/"
+          }
+        }
+      },
+      "work": {
+        "text": {
+          "text1": {
+            "value": "Design gallery",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Pause motion",
+            "label": "Button label"
+          },
+          "text3": {
+            "value": "Reset view",
+            "label": "Button label"
+          },
+          "text4": {
+            "value": "Design preview",
+            "label": "Subheading"
+          },
+          "text5": {
+            "value": "Close ",
+            "label": "Button label"
+          },
+          "text6": {
+            "value": "Let’s create something together",
+            "label": "Link label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/work/design-collage.jpg",
+            "label": "Image",
+            "alt": "A collection of my advertising creatives, branding, website designs, and social media artwork"
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Let’s create something together",
+            "value": "/contact/"
+          }
+        }
+      },
+      "videos": {
+        "text": {
+          "text1": {
+            "value": "AI video ads and reels",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "I write the scripts, generate the visuals and edit the final videos.",
+            "label": "Body text"
+          },
+          "text3": {
+            "value": "Start a project ↗",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "View designs",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Watch full video on Instagram",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Watch full video on Instagram",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Watch video",
+            "label": "Button label"
+          },
+          "text8": {
+            "value": "Watch video",
+            "label": "Button label"
+          },
+          "text9": {
+            "value": "Watch video",
+            "label": "Button label"
+          },
+          "text10": {
+            "value": "Watch video",
+            "label": "Button label"
+          },
+          "text11": {
+            "value": "AI video showcase",
+            "label": "Subheading"
+          },
+          "text12": {
+            "value": "Close ×",
+            "label": "Button label"
+          },
+          "text13": {
+            "value": "Watch this reel on Instagram",
+            "label": "Link label"
+          },
+          "text14": {
+            "value": "AI Video Creation",
+            "label": "Subheading"
+          },
+          "text15": {
+            "value": "Motion Graphics",
+            "label": "Subheading"
+          },
+          "text16": {
+            "value": "Growth Marketing",
+            "label": "Subheading"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/videos/manbehind-poster.jpg",
+            "label": "Video cover"
+          },
+          "image2": {
+            "src": "assets/videos/urbanhub-story-poster-hd.jpg",
+            "label": "Video cover"
+          },
+          "image3": {
+            "src": "assets/videos/ai-rolex.jpg",
+            "label": "Video cover"
+          },
+          "image4": {
+            "src": "assets/videos/ai-dent.jpg",
+            "label": "Video cover"
+          },
+          "image5": {
+            "src": "assets/videos/ai-bike.jpg",
+            "label": "Video cover"
+          },
+          "image6": {
+            "src": "assets/videos/restaurant-walkthrough.webp?v=2",
+            "label": "Video cover"
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Start a project ↗",
+            "value": "/contact/"
+          },
+          "link2": {
+            "label": "View designs",
+            "value": "#work"
+          },
+          "link3": {
+            "label": "Watch the full MANBEHIND video on Instagram",
+            "value": "https://www.instagram.com/reel/DhLIRkkybxA/"
+          },
+          "link4": {
+            "label": "Watch the full Urbanhub Innovations video on Instagram",
+            "value": "https://www.instagram.com/urbanhubinnovations/"
+          },
+          "link5": {
+            "label": "Watch this reel on Instagram",
+            "value": "https://www.instagram.com/reel/Dfz0Ap3MI0T/"
+          }
+        }
+      },
+      "performance": {
+        "text": {
+          "text1": {
+            "value": "Performance Backed by Data.",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Meta Ads campaign results",
+            "label": "Body text"
+          },
+          "text3": {
+            "value": "Dentacademy",
+            "label": "Subheading"
+          },
+          "text4": {
+            "value": "form leads",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Dentacademy · 18 Oct – 16 Nov 2026",
+            "label": "Text"
+          },
+          "text6": {
+            "value": "Campaign",
+            "label": "Table heading"
+          },
+          "text7": {
+            "value": "Leads",
+            "label": "Table heading"
+          },
+          "text8": {
+            "value": "Cost per lead",
+            "label": "Table heading"
+          },
+          "text9": {
+            "value": "Spend",
+            "label": "Table heading"
+          },
+          "text10": {
+            "value": "Dentacademy Leads",
+            "label": "Table heading"
+          },
+          "text11": {
+            "value": "Dentacademy Leads – December 6",
+            "label": "Table heading"
+          },
+          "text12": {
+            "value": "Aligner",
+            "label": "Subheading"
+          },
+          "text13": {
+            "value": "per lead",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "India and GCC",
+            "label": "Subheading"
+          },
+          "text15": {
+            "value": "conversations",
+            "label": "Body text"
+          },
+          "text16": {
+            "value": "Lead activity",
+            "label": "Subheading"
+          },
+          "text17": {
+            "value": "leads in one day",
+            "label": "Body text"
+          },
+          "text18": {
+            "value": "Lead generation",
+            "label": "Text"
+          },
+          "text19": {
+            "value": "View all reports ↗",
+            "label": "Link label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/results/aligner.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image2": {
+            "src": "/assets/results/engagement.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "/assets/results/daily-leads.png",
+            "label": "Image",
+            "alt": ""
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "View all reports ↗",
+            "value": "/work/#meta-ads"
+          }
+        }
+      },
+      "footer": {
+        "text": {
+          "text1": {
+            "value": "₹23.98 per lead · ₹2,182 spent",
+            "label": "Text"
+          },
+          "text2": {
+            "value": "40 leads · ₹558.24 spent",
+            "label": "Text"
+          },
+          "text3": {
+            "value": "₹26.38 per conversation · ₹290.20 spent",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "14 Nov 2026",
+            "label": "Text"
+          },
+          "text5": {
+            "value": "DC",
+            "label": "Text"
+          },
+          "text6": {
+            "value": "Dental client",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Dentist · AI video creation",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "CH",
+            "label": "Text"
+          },
+          "text9": {
+            "value": "Chickart",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Branding & design",
+            "label": "Text"
+          },
+          "text11": {
+            "value": "UI",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Urbanhub Innovations",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "Ads & social media",
+            "label": "Text"
+          },
+          "text14": {
+            "value": "HA",
+            "label": "Text"
+          },
+          "text15": {
+            "value": "Haadh Academy",
+            "label": "Body text"
+          },
+          "text16": {
+            "value": "Promotional content",
+            "label": "Text"
+          },
+          "text17": {
+            "value": "VE",
+            "label": "Text"
+          },
+          "text18": {
+            "value": "Video editing client",
+            "label": "Body text"
+          },
+          "text19": {
+            "value": "Video editing",
+            "label": "Text"
+          },
+          "text20": {
+            "value": "AI",
+            "label": "Text"
+          },
+          "text21": {
+            "value": "AI video client",
+            "label": "Body text"
+          },
+          "text22": {
+            "value": "AI video",
+            "label": "Text"
+          },
+          "text23": {
+            "value": "PM",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "Performance marketing client",
+            "label": "Body text"
+          },
+          "text25": {
+            "value": "Performance marketing",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "GD",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Graphic design client",
+            "label": "Body text"
+          },
+          "text28": {
+            "value": "Graphic design",
+            "label": "Text"
+          },
+          "text29": {
+            "value": "VC",
+            "label": "Text"
+          },
+          "text30": {
+            "value": "Videography client",
+            "label": "Body text"
+          },
+          "text31": {
+            "value": "Videography",
+            "label": "Text"
+          },
+          "text32": {
+            "value": "WD",
+            "label": "Text"
+          },
+          "text33": {
+            "value": "Website development client",
+            "label": "Body text"
+          },
+          "text34": {
+            "value": "Website development",
+            "label": "Text"
+          },
+          "text35": {
+            "value": "SM",
+            "label": "Text"
+          },
+          "text36": {
+            "value": "Social media content client",
+            "label": "Body text"
+          },
+          "text37": {
+            "value": "Social media content",
+            "label": "Text"
+          },
+          "text38": {
+            "value": "Digital marketer from Kerala. Building brands that scale with strategy, not luck.",
+            "label": "Body text"
+          },
+          "text39": {
+            "value": "Let’s work together ",
+            "label": "Link label"
+          },
+          "text40": {
+            "value": "Explore",
+            "label": "Text"
+          },
+          "text41": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text42": {
+            "value": "About Me",
+            "label": "Link label"
+          },
+          "text43": {
+            "value": "FAQ",
+            "label": "Link label"
+          },
+          "text44": {
+            "value": "Services",
+            "label": "Text"
+          },
+          "text45": {
+            "value": "Performance Ads",
+            "label": "Link label"
+          },
+          "text46": {
+            "value": "Social Media",
+            "label": "Link label"
+          },
+          "text47": {
+            "value": "SEO & GEO",
+            "label": "Link label"
+          },
+          "text48": {
+            "value": "Works",
+            "label": "Text"
+          },
+          "text49": {
+            "value": "Selected Projects",
+            "label": "Link label"
+          },
+          "text50": {
+            "value": "Motion & AI Video",
+            "label": "Link label"
+          },
+          "text51": {
+            "value": "Get Quote",
+            "label": "Link label"
+          },
+          "text52": {
+            "value": "Contact",
+            "label": "Text"
+          },
+          "text53": {
+            "value": "WhatsApp",
+            "label": "Link label"
+          },
+          "text54": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text55": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text56": {
+            "value": "Twitter / X",
+            "label": "Link label"
+          },
+          "text57": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text58": {
+            "value": "Email",
+            "label": "Link label"
+          },
+          "text59": {
+            "value": "Mohammed Adil KP",
+            "label": "Highlighted text"
+          },
+          "text60": {
+            "value": "Kannur, Kerala — India • ",
+            "label": "Text"
+          },
+          "text61": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text62": {
+            "value": "© 2026 Mohammed Adil KP. All rights reserved.",
+            "label": "Text"
+          },
+          "text63": {
+            "value": "Built with passion in Kerala.",
+            "label": "Text"
+          },
+          "text64": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          },
+          "text65": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link4": {
+            "label": "About Me",
+            "value": "/#about"
+          },
+          "link5": {
+            "label": "FAQ",
+            "value": "/#faq"
+          },
+          "link6": {
+            "label": "Performance Ads",
+            "value": "/#services"
+          },
+          "link7": {
+            "label": "Social Media",
+            "value": "/#services"
+          },
+          "link8": {
+            "label": "SEO & GEO",
+            "value": "/#services"
+          },
+          "link9": {
+            "label": "Selected Projects",
+            "value": "/work/"
+          },
+          "link10": {
+            "label": "Motion & AI Video",
+            "value": "/#videos"
+          },
+          "link11": {
+            "label": "Get Quote",
+            "value": "/contact/"
+          },
+          "link12": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link13": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link14": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link15": {
+            "label": "Twitter / X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link16": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link17": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link18": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link19": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link20": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link21": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link22": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link23": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link24": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link25": {
+            "label": "Phone",
+            "value": "tel:+917736735421"
+          }
+        }
+      },
+      "worldwide": {
+        "text": {
+          "text1": {
+            "value": "Your all in one",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "digital marketer.",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Worldwide.",
+            "label": "Section headline"
+          },
+          "text4": {
+            "value": "You run your business. I bring the marketing together—Meta Ads, Google Ads, SEO, web design and AI videos. Based in Kannur, Kerala, I work directly with businesses in Sharjah and across the UAE, Qatar, Saudi Arabia, Canada and beyond. One person to talk to, from the first idea to launch.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Let’s talk about your business",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Based in Kerala. Working worldwide.",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Pause globe",
+            "label": "Button label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Let’s talk about your business",
+            "value": "/contact/"
+          }
+        }
+      },
+      "journey": {
+        "text": {
+          "text1": {
+            "value": "( MY JOURNEY )",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Every stop made me better",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Each company added one more skill to the all-in-one toolkit.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "START",
+            "label": "Text"
+          },
+          "text5": {
+            "value": "KANNUR, KERALA 11.87°N 75.37°E",
+            "label": "Text"
+          },
+          "text6": {
+            "value": "JAN 2025",
+            "label": "Text"
+          },
+          "text7": {
+            "value": "Chickart",
+            "label": "Subheading"
+          },
+          "text8": {
+            "value": "Managed Meta Ads, content shoots and content creation, video editing and AI video editing, WordPress website development, branding and graphic design.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "Meta Ads",
+            "label": "Text"
+          },
+          "text10": {
+            "value": "WordPress",
+            "label": "Text"
+          },
+          "text11": {
+            "value": "Content & Design",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "AUG 2025",
+            "label": "Text"
+          },
+          "text13": {
+            "value": "Haadh International Academy",
+            "label": "Subheading"
+          },
+          "text14": {
+            "value": "Planned Meta Ads strategies and managed Meta Ads and Google Ads campaigns. Worked on SEO, WordPress websites and SEO content writing, alongside video editing and graphic design.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "Meta & Google Ads",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "SEO & Content Writing",
+            "label": "Text"
+          },
+          "text17": {
+            "value": "WordPress",
+            "label": "Text"
+          },
+          "text18": {
+            "value": "Video Editing & Graphic Design",
+            "label": "Text"
+          },
+          "text19": {
+            "value": "KL Sathar Company",
+            "label": "Subheading"
+          },
+          "text20": {
+            "value": "Managed Meta Ads, SEO and local SEO, set up the Google Business Profile, and created graphic designs for the brand.",
+            "label": "Body text"
+          },
+          "text21": {
+            "value": "Meta Ads",
+            "label": "Text"
+          },
+          "text22": {
+            "value": "Local SEO & GBP",
+            "label": "Text"
+          },
+          "text23": {
+            "value": "Graphic Design",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "SEP 2026",
+            "label": "Text"
+          },
+          "text25": {
+            "value": "NOW",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Urbanhub Innovations",
+            "label": "Subheading"
+          },
+          "text27": {
+            "value": "Senior Digital Marketing Executive working on Meta Ads, Google Ads, local SEO and AEO. Created AI videos with Higgsfield, planned content strategy, handled content shoots and editing, and produced motion graphics in After Effects.",
+            "label": "Body text"
+          },
+          "text28": {
+            "value": "Meta & Google Ads",
+            "label": "Text"
+          },
+          "text29": {
+            "value": "Local SEO & AEO",
+            "label": "Text"
+          },
+          "text30": {
+            "value": "Higgsfield",
+            "label": "Text"
+          },
+          "text31": {
+            "value": "After Effects",
+            "label": "Text"
+          },
+          "text32": {
+            "value": "NEXT CHAPTER",
+            "label": "Text"
+          }
+        },
+        "images": {}
+      },
+      "testimonials": {
+        "text": {
+          "text1": {
+            "value": "Good work gets",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "people talking.",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "AI video creation",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "He is incredibly creative, ",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "understands my vision perfectly",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": ", and pays close attention to every instruction and detail I share. … Highly recommend Adil to anyone looking for an excellent AI video creator!",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Branding & design",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "Adil brought our food brand to life visually. He understood the look we wanted for Chickart and created designs that made the food stand out while keeping the branding consistent.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "Ads & social media",
+            "label": "Text"
+          },
+          "text10": {
+            "value": "Adil worked across Meta Ads, Google Ads, and social media planning. He took feedback well and followed through, whether he was updating a campaign or developing a new content idea.",
+            "label": "Body text"
+          },
+          "text11": {
+            "value": "Promotional content",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Adil helped us turn our course information into clear promotional content. He made it easy for students to understand what we offer and how to enquire.",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "Video editing",
+            "label": "Text"
+          },
+          "text14": {
+            "value": "I sent Adil raw footage and a rough idea of what I wanted. He pulled it together into a polished video with clean cuts, well-timed captions, and pacing that suited the content.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "AI video",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "We came to Adil with a script and a reference. He turned them into a scene-by-scene concept and refined the visuals with us until the video matched the story we wanted to tell.",
+            "label": "Body text"
+          },
+          "text17": {
+            "value": "Performance marketing",
+            "label": "Text"
+          },
+          "text18": {
+            "value": "Adil explained what he was testing in our campaigns and why. His updates helped us understand where the budget was going and what the results suggested we should change next.",
+            "label": "Body text"
+          },
+          "text19": {
+            "value": "Graphic design",
+            "label": "Text"
+          },
+          "text20": {
+            "value": "Adil understood the brief quickly. The designs looked consistent with our brand, and he handled revisions without us having to explain the same thing twice.",
+            "label": "Body text"
+          },
+          "text21": {
+            "value": "Videography",
+            "label": "Text"
+          },
+          "text22": {
+            "value": "Adil made the shoot feel easy. He gave clear direction, paid attention to the framing, and captured a good mix of wide shots and close-ups for the final edit.",
+            "label": "Body text"
+          },
+          "text23": {
+            "value": "Website development",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "Adil took our ideas and turned them into a website that was easy to use on mobile. He made our services easy to find and gave customers a clear way to contact us.",
+            "label": "Body text"
+          },
+          "text25": {
+            "value": "Social media content",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "What I liked about working with Adil was that he brought ideas we could actually shoot and post. His reel concepts and content suggestions felt right for our audience and were practical for our team.",
+            "label": "Body text"
+          }
+        },
+        "images": {}
+      },
+      "audit": {
+        "text": {
+          "text1": {
+            "value": "Discover What's Holding Your ",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Business Back.",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Getting clicks but few enquiries? I’ll follow the path from your ads, search results and social posts to your website and show you what I’d fix first.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "I’ll check mobile speed, SEO and the steps it takes to contact you. For a closer look at Meta and Google Ads, you can share reports after we connect.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Full name",
+            "label": "Field label"
+          },
+          "text6": {
+            "value": "Business name",
+            "label": "Field label"
+          },
+          "text7": {
+            "value": "Email",
+            "label": "Field label"
+          },
+          "text8": {
+            "value": "Website URL",
+            "label": "Field label"
+          },
+          "text9": {
+            "value": "Marketing goals",
+            "label": "Field label"
+          },
+          "text10": {
+            "value": "Get My Free Audit",
+            "label": "Button label"
+          }
+        },
+        "images": {}
+      },
+      "faq": {
+        "text": {
+          "text1": {
+            "value": "Have doubts?",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "I have clarity",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Straight answers on results, services and how we’d work together. Still unsure? Message me on WhatsApp.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "See all FAQs",
+            "label": "Button label"
+          },
+          "text5": {
+            "value": "Who is Mohammed Adil KP, and how can he help my business grow?",
+            "label": "Expandable heading"
+          },
+          "text6": {
+            "value": "Mohammed Adil KP is a performance marketing specialist and creative strategist based in Kannur, Kerala. He combines Meta Ads, Google Ads, LinkedIn Ads, SEO, creative design and AI-powered content to help businesses grow. His work includes ₹80 lakh in revenue from ₹70k in ad spend and 50+ projects across India and the UAE.",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Who is Mohammed Adil KP?",
+            "label": "Expandable heading"
+          },
+          "text8": {
+            "value": "I’m Mohammed Adil KP, a performance marketing specialist based in Kannur, Kerala. I bring strategy, paid advertising, SEO, social media, website development and creative production together to help brands grow online.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "What results has Mohammed Adil KP achieved?",
+            "label": "Expandable heading"
+          },
+          "text10": {
+            "value": "My campaign results include ₹80 lakh in revenue from ₹70k in ad spend and a monthly reach of 500K+. I’ve delivered 50+ projects across diverse industries, serving clients throughout India and the UAE, and generated 500+ leads through Meta ads and organic marketing across platforms. I’ve also created 200+ pieces of content for brands.",
+            "label": "Body text"
+          },
+          "text11": {
+            "value": "Where is Mohammed Adil KP based?",
+            "label": "Expandable heading"
+          },
+          "text12": {
+            "value": "I’m based in Kannur, Kerala, India, and available for collaborations worldwide. I work with clients across India and the UAE.",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "What digital marketing services are available in Kerala?",
+            "label": "Expandable heading"
+          },
+          "text14": {
+            "value": "I offer performance marketing across Meta Ads, Google Ads and LinkedIn Ads, search engine optimization, social media marketing, content creation, website development, AI search visibility (AEO and GEO), AI video creation, branding and graphic design, motion graphics and video editing.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "What is performance marketing?",
+            "label": "Expandable heading"
+          },
+          "text16": {
+            "value": "Performance marketing focuses on measurable outcomes such as leads, enquiries and sales. I plan, track and optimise paid campaigns around your business goals, combining audience targeting, creative testing and ongoing campaign improvements.",
+            "label": "Body text"
+          },
+          "text17": {
+            "value": "How much does digital marketing cost in Kerala?",
+            "label": "Expandable heading"
+          },
+          "text18": {
+            "value": "Pricing depends on your goals, the services you need and the project scope. Share your requirements and I’ll recommend an approach and provide a quote. Advertising spend is discussed separately from the work needed to manage your campaigns.",
+            "label": "Body text"
+          },
+          "text19": {
+            "value": "How long until I see results?",
+            "label": "Expandable heading"
+          },
+          "text20": {
+            "value": "Timelines depend on the channel, your starting point and your goals. Paid campaigns can begin generating data and enquiries after launch, while SEO and organic content usually need sustained work. We’ll agree on realistic milestones for your project.",
+            "label": "Body text"
+          },
+          "text21": {
+            "value": "What is AEO (Answer Engine Optimization)?",
+            "label": "Expandable heading"
+          },
+          "text22": {
+            "value": "Answer Engine Optimization (AEO) helps make your content clear and useful for people asking specific questions. I structure website content and FAQs so search engines and answer tools can understand your services and surface relevant information.",
+            "label": "Body text"
+          },
+          "text23": {
+            "value": "What is GEO (Generative Engine Optimization)?",
+            "label": "Expandable heading"
+          },
+          "text24": {
+            "value": "Generative Engine Optimization (GEO) helps make your brand information understandable to AI-powered search platforms. My approach combines clear content, structured information and consistent business details to support discoverability.",
+            "label": "Body text"
+          }
+        },
+        "images": {}
+      },
+      "contact": {
+        "text": {
+          "text1": {
+            "value": "What’s your next project?",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Tell me about your business and your goal. I’ll reply with a clear next step.",
+            "label": "Body text"
+          },
+          "text3": {
+            "value": "Mohammed Adil KP",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Let’s discuss your project",
+            "label": "Section headline"
+          },
+          "text5": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Kannur, Kerala, India",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "I usually reply within 24 hours.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Quick answers",
+            "label": "Expandable heading"
+          },
+          "text10": {
+            "value": "Do you take freelance work?",
+            "label": "Highlighted text"
+          },
+          "text11": {
+            "value": "Yes, for ads, content, video and websites.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "Can we talk on a call?",
+            "label": "Highlighted text"
+          },
+          "text13": {
+            "value": "Yes. Message me and we’ll fix a convenient time.",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "Project enquiry",
+            "label": "Subheading"
+          },
+          "text15": {
+            "value": "Your name ",
+            "label": "Field label"
+          },
+          "text16": {
+            "value": "Email ",
+            "label": "Field label"
+          },
+          "text17": {
+            "value": "Phone / WhatsApp (optional)",
+            "label": "Field label"
+          },
+          "text18": {
+            "value": "Budget range (optional)",
+            "label": "Field label"
+          },
+          "text19": {
+            "value": "Not sure yet",
+            "label": "Text"
+          },
+          "text20": {
+            "value": "Small project",
+            "label": "Text"
+          },
+          "text21": {
+            "value": "Medium scale",
+            "label": "Text"
+          },
+          "text22": {
+            "value": "Large ongoing campaign",
+            "label": "Text"
+          },
+          "text23": {
+            "value": "I’m interested in",
+            "label": "Field label"
+          },
+          "text24": {
+            "value": "Meta Ads (Facebook & Instagram)",
+            "label": "Text"
+          },
+          "text25": {
+            "value": "Google Ads (Search & Local)",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Search Engine Optimization (SEO)",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "AI Search Visibility (AEO & GEO)",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Google Business Profile",
+            "label": "Text"
+          },
+          "text29": {
+            "value": "Social Media Management",
+            "label": "Text"
+          },
+          "text30": {
+            "value": "Motion Graphics / Video & Reels",
+            "label": "Text"
+          },
+          "text31": {
+            "value": "Website & Web Development",
+            "label": "Text"
+          },
+          "text32": {
+            "value": "Full-time job opportunity",
+            "label": "Text"
+          },
+          "text33": {
+            "value": "Other enquiry",
+            "label": "Text"
+          },
+          "text34": {
+            "value": "Tell me about your project ",
+            "label": "Field label"
+          },
+          "text35": {
+            "value": "* Required fields",
+            "label": "Text"
+          },
+          "text36": {
+            "value": "Reset",
+            "label": "Button label"
+          },
+          "text37": {
+            "value": "Send message",
+            "label": "Button label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link2": {
+            "label": "https://wa.me/917736735421",
+            "value": "https://wa.me/917736735421"
+          },
+          "link3": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link4": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link5": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link6": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link7": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link8": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link9": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "firstSection": "servicesHeroTitle",
+    "sections": {
+      "general": {
+        "text": {
+          "text1": {
+            "value": "Skip to content",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services built around",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "your next big move.",
+            "label": "Section headline"
+          },
+          "text4": {
+            "value": "From getting noticed to growing your business, find the right support for your brand.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Paid advertising",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Performance Marketing",
+            "label": "Section headline"
+          },
+          "text7": {
+            "value": "Meta Ads",
+            "label": "List item"
+          },
+          "text8": {
+            "value": "Google Ads",
+            "label": "List item"
+          },
+          "text9": {
+            "value": "I run Meta and Google Ads, test audiences and ads, and track how much each enquiry costs.",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Let’s talk advertising",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Organic growth",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "Search Engine Optimization (SEO)",
+            "label": "Section headline"
+          },
+          "text13": {
+            "value": "Technical SEO",
+            "label": "List item"
+          },
+          "text14": {
+            "value": "On-page SEO",
+            "label": "List item"
+          },
+          "text15": {
+            "value": "I research what customers search for, fix crawl and indexing issues, and improve page titles, content and internal links. I track organic clicks and enquiries from Google Search.",
+            "label": "Body text"
+          },
+          "text16": {
+            "value": "Let’s talk SEO",
+            "label": "Link label"
+          },
+          "text17": {
+            "value": "Social presence",
+            "label": "Body text"
+          },
+          "text18": {
+            "value": "Social Media Marketing (SMM)",
+            "label": "Section headline"
+          },
+          "text19": {
+            "value": "Strategy",
+            "label": "List item"
+          },
+          "text20": {
+            "value": "Management",
+            "label": "List item"
+          },
+          "text21": {
+            "value": "I plan and publish posts for Instagram and Facebook, reply to comments and track which posts bring in enquiries.",
+            "label": "Body text"
+          },
+          "text22": {
+            "value": "Let’s talk social media",
+            "label": "Link label"
+          },
+          "text23": {
+            "value": "Creative content",
+            "label": "Body text"
+          },
+          "text24": {
+            "value": "Content Creation",
+            "label": "Section headline"
+          },
+          "text25": {
+            "value": "Reels",
+            "label": "List item"
+          },
+          "text26": {
+            "value": "Brand stories",
+            "label": "List item"
+          },
+          "text27": {
+            "value": "I make reels, product visuals and social posts, and write the captions that go with them.",
+            "label": "Body text"
+          },
+          "text28": {
+            "value": "Let’s talk content",
+            "label": "Link label"
+          },
+          "text29": {
+            "value": "Web experiences",
+            "label": "Body text"
+          },
+          "text30": {
+            "value": "Website Development",
+            "label": "Section headline"
+          },
+          "text31": {
+            "value": "Business sites",
+            "label": "List item"
+          },
+          "text32": {
+            "value": "E-commerce",
+            "label": "List item"
+          },
+          "text33": {
+            "value": "I build business websites and online stores that make it easy to browse products, buy or get in touch.",
+            "label": "Body text"
+          },
+          "text34": {
+            "value": "Let’s talk websites",
+            "label": "Link label"
+          },
+          "text35": {
+            "value": "Search visibility",
+            "label": "Body text"
+          },
+          "text36": {
+            "value": "AI Search Visibility (AEO & GEO)",
+            "label": "Section headline"
+          },
+          "text37": {
+            "value": "Answer engines",
+            "label": "List item"
+          },
+          "text38": {
+            "value": "Generative search",
+            "label": "List item"
+          },
+          "text39": {
+            "value": "I check how AI assistants describe your business, then turn customer questions into clear answers, comparison pages and FAQs backed by verifiable sources.",
+            "label": "Body text"
+          },
+          "text40": {
+            "value": "Let’s talk AI search",
+            "label": "Link label"
+          },
+          "text41": {
+            "value": "AI production",
+            "label": "Body text"
+          },
+          "text42": {
+            "value": "AI Video Creations",
+            "label": "Section headline"
+          },
+          "text43": {
+            "value": "Brand films",
+            "label": "List item"
+          },
+          "text44": {
+            "value": "AI visuals",
+            "label": "List item"
+          },
+          "text45": {
+            "value": "I script and edit product demos and video ads using AI-generated visuals.",
+            "label": "Body text"
+          },
+          "text46": {
+            "value": "Let’s talk AI video",
+            "label": "Link label"
+          },
+          "text47": {
+            "value": "Brand identity",
+            "label": "Body text"
+          },
+          "text48": {
+            "value": "Branding Graphics design",
+            "label": "Section headline"
+          },
+          "text49": {
+            "value": "Logo design",
+            "label": "List item"
+          },
+          "text50": {
+            "value": "Graphics",
+            "label": "List item"
+          },
+          "text51": {
+            "value": "I design logos, brand identities, social posts and ads.",
+            "label": "Body text"
+          },
+          "text52": {
+            "value": "Let’s talk branding",
+            "label": "Link label"
+          },
+          "text53": {
+            "value": "Video production",
+            "label": "Body text"
+          },
+          "text54": {
+            "value": "Motion Graphics & Video Editing",
+            "label": "Section headline"
+          },
+          "text55": {
+            "value": "Animation",
+            "label": "List item"
+          },
+          "text56": {
+            "value": "Video editing",
+            "label": "List item"
+          },
+          "text57": {
+            "value": "I edit footage and animate text and graphics for ads, product videos and reels.",
+            "label": "Body text"
+          },
+          "text58": {
+            "value": "Let’s talk motion",
+            "label": "Link label"
+          },
+          "text59": {
+            "value": "Have a project in mind?",
+            "label": "Section headline"
+          },
+          "text60": {
+            "value": "Tell me what you’re building and where you want to go.",
+            "label": "Body text"
+          },
+          "text61": {
+            "value": "Let’s work together",
+            "label": "Link label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "assets/services/performance-marketing-laptop.jpg",
+            "label": "Image",
+            "alt": "Reviewing campaign visuals on a laptop"
+          },
+          "image2": {
+            "src": "assets/services/seo-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Binoculars beneath a search bar reading Make Your Business on Top"
+          },
+          "image3": {
+            "src": "assets/services/social-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Social media platform icons surrounding a hand against a blue background"
+          },
+          "image4": {
+            "src": "assets/services/branding-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Designer using a drawing tablet to create visual content"
+          },
+          "image5": {
+            "src": "assets/services/web-development-chickart.jpg",
+            "label": "Image",
+            "alt": "Laptop displaying the Chickart restaurant website in a warm red-lit workspace"
+          },
+          "image6": {
+            "src": "assets/services/ai-search-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Interlocking puzzle pieces representing AEO, GEO and SEO"
+          },
+          "image7": {
+            "src": "assets/services/ai-video-selected.jpg",
+            "label": "Image",
+            "alt": "Human profile wrapped in colorful filmstrips and digital code representing AI video creation"
+          },
+          "image8": {
+            "src": "assets/services/branding-selected-optimized.jpg",
+            "label": "Image",
+            "alt": "Designer creating a brand logo and identity using a drawing tablet"
+          },
+          "image9": {
+            "src": "assets/services/motion-editing-selected.jpg",
+            "label": "Image",
+            "alt": "Video editing workstation with a curved monitor, editing timeline and floating film graphics"
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Skip to content",
+            "value": "#main"
+          },
+          "link2": {
+            "label": "Let’s talk advertising",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Let’s talk SEO",
+            "value": "/contact/"
+          },
+          "link4": {
+            "label": "Let’s talk social media",
+            "value": "/contact/"
+          },
+          "link5": {
+            "label": "Let’s talk content",
+            "value": "/contact/"
+          },
+          "link6": {
+            "label": "Let’s talk websites",
+            "value": "/contact/"
+          },
+          "link7": {
+            "label": "Let’s talk AI search",
+            "value": "/contact/"
+          },
+          "link8": {
+            "label": "Let’s talk AI video",
+            "value": "/contact/"
+          },
+          "link9": {
+            "label": "Let’s talk branding",
+            "value": "/contact/"
+          },
+          "link10": {
+            "label": "Let’s talk motion",
+            "value": "/contact/"
+          },
+          "link11": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          }
+        }
+      },
+      "navigation": {
+        "text": {
+          "text1": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Work",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "About",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Blog",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Contact",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Adil KP home",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link3": {
+            "label": "Services",
+            "value": "/services/"
+          },
+          "link4": {
+            "label": "Work",
+            "value": "/work"
+          },
+          "link5": {
+            "label": "About",
+            "value": "/about"
+          },
+          "link6": {
+            "label": "Blog",
+            "value": "/blog"
+          },
+          "link7": {
+            "label": "Contact",
+            "value": "/contact"
+          },
+          "link8": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link9": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          }
+        }
+      },
+      "servicesHeroTitle": {
+        "text": {
+          "text1": {
+            "value": "Everything your brand needs. ",
+            "label": "Main headline"
+          },
+          "text2": {
+            "value": "One marketer to bring it together.",
+            "label": "Main headline"
+          },
+          "text3": {
+            "value": "From paid ads and SEO to websites, design and video. ",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Strategy and creativity, built around your next stage of growth.",
+            "label": "Body text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Scroll to next section",
+            "value": "/services/#all-services"
+          }
+        }
+      },
+      "projectTimelinesTitle": {
+        "text": {
+          "text1": {
+            "value": "Your first hello.",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Our next great project.",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "A clear path from “I have an idea” to “it’s ready.” Here’s how I take your project from the first conversation to the final handover.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Let’s start with a conversation ",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "First contact",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Let’s have a conversation",
+            "label": "Subheading"
+          },
+          "text7": {
+            "value": "You call, message or send an enquiry. We talk about your business, what you need and the result you want.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": " Your goals, in your own words",
+            "label": "List item"
+          },
+          "text9": {
+            "value": "Scope & kickoff",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Define the project",
+            "label": "Subheading"
+          },
+          "text11": {
+            "value": "We agree on the deliverables, budget and timeline. Your project starts within 24 hours of confirming the scope and receiving the required project details.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": " Project kickoff within 24 hours",
+            "label": "List item"
+          },
+          "text13": {
+            "value": "Research & direction",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "Study the bigger picture",
+            "label": "Subheading"
+          },
+          "text15": {
+            "value": "I study your brand, audience and competitors, then map out an approach that fits your goals.",
+            "label": "Body text"
+          },
+          "text16": {
+            "value": " Research becomes a practical plan",
+            "label": "List item"
+          },
+          "text17": {
+            "value": "Create & build",
+            "label": "Body text"
+          },
+          "text18": {
+            "value": "Bring the plan to life",
+            "label": "Subheading"
+          },
+          "text19": {
+            "value": "I develop the agreed work, from campaigns and content to design, video or your website, and share progress along the way.",
+            "label": "Body text"
+          },
+          "text20": {
+            "value": " Ideas turn into something you can see",
+            "label": "List item"
+          },
+          "text21": {
+            "value": "Review & refine",
+            "label": "Body text"
+          },
+          "text22": {
+            "value": "Fine-tune it together",
+            "label": "Subheading"
+          },
+          "text23": {
+            "value": "You review the work and share your feedback. I refine the details and check everything against our brief before your final approval.",
+            "label": "Body text"
+          },
+          "text24": {
+            "value": " Your feedback, thoughtfully worked in",
+            "label": "List item"
+          },
+          "text25": {
+            "value": "Delivery & handover",
+            "label": "Body text"
+          },
+          "text26": {
+            "value": "Ready for the next chapter",
+            "label": "Subheading"
+          },
+          "text27": {
+            "value": "After approval, I deliver the final files or launch the agreed work, with the access and guidance you need to use it confidently.",
+            "label": "Body text"
+          },
+          "text28": {
+            "value": " A proper handover, ready to move forward",
+            "label": "List item"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Let’s start with a conversation",
+            "value": "/contact/"
+          }
+        }
+      },
+      "framework": {
+        "text": {
+          "text1": {
+            "value": "Strategy First. Results Always.",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Research & Discovery",
+            "label": "Expandable heading"
+          },
+          "text3": {
+            "value": "I trace a recent enquiry back to the search, ad or post that brought it in. Then I look for the points where other buyers dropped out.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Strategy & Planning",
+            "label": "Expandable heading"
+          },
+          "text5": {
+            "value": "We work out what a new customer is worth and how much you can spend to win one. That sets the budget for the first campaign.",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Creative & Execution",
+            "label": "Expandable heading"
+          },
+          "text7": {
+            "value": "I take a question your customers ask before buying and turn it into an ad. The landing page picks up where the ad leaves off.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "Tracking & Analysis",
+            "label": "Expandable heading"
+          },
+          "text9": {
+            "value": "I check that calls and forms are recorded once, then match enquiries to sales. A cheap lead can still be an expensive customer.",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Optimization",
+            "label": "Expandable heading"
+          },
+          "text11": {
+            "value": "I start with the biggest drop in the journey. If people click the ad but abandon the form, I test a shorter form before spending more.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "Growth & Scaling",
+            "label": "Expandable heading"
+          },
+          "text13": {
+            "value": "I raise the budget in stages and check what each extra sale costs. If lead quality slips, I pause the increase and investigate.",
+            "label": "Body text"
+          }
+        },
+        "images": {}
+      },
+      "faq": {
+        "text": {
+          "text1": {
+            "value": "Digital marketing",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "FAQs",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Compare advertising channels, see what’s included in SEO and learn how I measure results.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "See all FAQs",
+            "label": "Button label"
+          },
+          "text5": {
+            "value": "How much do digital marketing services cost in Kerala?",
+            "label": "Expandable heading"
+          },
+          "text6": {
+            "value": "I quote based on the work you need. A one-time SEO audit, a new website and ongoing ad management each have a different scope. Share your website, target locations and monthly budget so I can break down my fee and any separate ad spend.",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Should I start with Google Ads or Meta Ads?",
+            "label": "Expandable heading"
+          },
+          "text8": {
+            "value": "If people already search for your service, I’d start with Google Ads. For a product that benefits from a visual demonstration, I’d test short videos on Instagram and Facebook. I compare the cost of qualified enquiries or sales across campaigns.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "What’s included in your SEO services?",
+            "label": "Expandable heading"
+          },
+          "text10": {
+            "value": "I check whether Google can crawl and index your pages, research the phrases customers use and improve page titles, copy and internal links. I track which searches bring people to your site and which pages generate enquiries.",
+            "label": "Body text"
+          },
+          "text11": {
+            "value": "Can you improve my website if visitors aren’t converting?",
+            "label": "Expandable heading"
+          },
+          "text12": {
+            "value": "Yes. I review the page on mobile, compare the offer with the ad that brought visitors there and test the enquiry form. Sometimes a clearer headline, a shorter form or a more visible WhatsApp button is enough to address the problem.",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "Do you create social media content as well as manage ads?",
+            "label": "Expandable heading"
+          },
+          "text14": {
+            "value": "Yes. I plan posts, write scripts and create short videos, motion graphics and ad designs. For a product launch, for example, I can turn one demonstration into a Reel, a carousel and several ads with different opening lines.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "How do you measure results for lead generation campaigns?",
+            "label": "Expandable heading"
+          },
+          "text16": {
+            "value": "I track form submissions, calls and WhatsApp enquiries, then check which leads became customers with your sales team. A campaign that brings in fewer leads can still be the better investment if more of them turn into sales.",
+            "label": "Body text"
+          }
+        },
+        "images": {}
+      },
+      "footer": {
+        "text": {
+          "text1": {
+            "value": "Digital marketer from Kerala. Building brands that scale with strategy, not luck.",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Let’s work together ",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Explore",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "About Me",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "FAQ",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Services",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "Performance Ads",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Social Media",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "SEO & GEO",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Works",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Selected Projects",
+            "label": "Link label"
+          },
+          "text13": {
+            "value": "Motion & AI Video",
+            "label": "Link label"
+          },
+          "text14": {
+            "value": "Get Quote",
+            "label": "Link label"
+          },
+          "text15": {
+            "value": "Contact",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "WhatsApp",
+            "label": "Link label"
+          },
+          "text17": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text18": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text19": {
+            "value": "Twitter / X",
+            "label": "Link label"
+          },
+          "text20": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text21": {
+            "value": "Email",
+            "label": "Link label"
+          },
+          "text22": {
+            "value": "Mohammed Adil KP",
+            "label": "Highlighted text"
+          },
+          "text23": {
+            "value": "Kannur, Kerala — India • ",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text25": {
+            "value": "© 2026 Mohammed Adil KP. All rights reserved.",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Built with passion in Kerala.",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link4": {
+            "label": "About Me",
+            "value": "/#about"
+          },
+          "link5": {
+            "label": "FAQ",
+            "value": "/#faq"
+          },
+          "link6": {
+            "label": "Performance Ads",
+            "value": "/#services"
+          },
+          "link7": {
+            "label": "Social Media",
+            "value": "/#services"
+          },
+          "link8": {
+            "label": "SEO & GEO",
+            "value": "/#services"
+          },
+          "link9": {
+            "label": "Selected Projects",
+            "value": "/#work"
+          },
+          "link10": {
+            "label": "Motion & AI Video",
+            "value": "/#videos"
+          },
+          "link11": {
+            "label": "Get Quote",
+            "value": "/contact/"
+          },
+          "link12": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link13": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link14": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link15": {
+            "label": "Twitter / X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link16": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link17": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link18": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link19": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link20": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link21": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link22": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link23": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link24": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link25": {
+            "label": "Phone",
+            "value": "tel:+917736735421"
+          }
+        }
+      }
+    }
+  },
+  "work": {
+    "firstSection": "general",
+    "sections": {
+      "navigation": {
+        "text": {
+          "text1": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Work",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "About",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Blog",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Contact",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Adil KP home",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link3": {
+            "label": "Services",
+            "value": "/services"
+          },
+          "link4": {
+            "label": "Work",
+            "value": "/work"
+          },
+          "link5": {
+            "label": "About",
+            "value": "/about"
+          },
+          "link6": {
+            "label": "Blog",
+            "value": "/blog"
+          },
+          "link7": {
+            "label": "Contact",
+            "value": "/contact"
+          },
+          "link8": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link9": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          }
+        }
+      },
+      "general": {
+        "text": {
+          "text1": {
+            "value": "Creative",
+            "label": "Main headline"
+          },
+          "text2": {
+            "value": "thinking.",
+            "label": "Main headline"
+          },
+          "text3": {
+            "value": "Visual",
+            "label": "Main headline"
+          },
+          "text4": {
+            "value": "storytelling.",
+            "label": "Main headline"
+          },
+          "text5": {
+            "value": "Selected work by",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Mohammed Adil KP",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Campaigns, branding",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "and digital design.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "Creativity",
+            "label": "Section headline"
+          },
+          "text10": {
+            "value": "in every",
+            "label": "Section headline"
+          },
+          "text11": {
+            "value": "pixel",
+            "label": "Section headline"
+          },
+          "text12": {
+            "value": "Chickart launch creatives and the Urbanhub website.",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "Explore designs ↘",
+            "label": "Button label"
+          },
+          "text14": {
+            "value": "Where creativity meets performance.",
+            "label": "Text"
+          },
+          "text15": {
+            "value": "Design preview",
+            "label": "Section headline"
+          },
+          "text16": {
+            "value": "Close ×",
+            "label": "Button label"
+          }
+        },
+        "images": {}
+      },
+      "metaAds": {
+        "text": {
+          "text1": {
+            "value": "Meta Ads & Analytics",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Swipe sideways with two fingers on your trackpad.",
+            "label": "Body text"
+          },
+          "text3": {
+            "value": "Swipe left or right to browse.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": " Select a card to open the report.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Dentacademy · 18 Oct – 16 Nov 2026",
+            "label": "Text"
+          },
+          "text6": {
+            "value": "Campaign",
+            "label": "Table heading"
+          },
+          "text7": {
+            "value": "Leads",
+            "label": "Table heading"
+          },
+          "text8": {
+            "value": "Cost per lead",
+            "label": "Table heading"
+          },
+          "text9": {
+            "value": "Spend",
+            "label": "Table heading"
+          },
+          "text10": {
+            "value": "Dentacademy Leads",
+            "label": "Table heading"
+          },
+          "text11": {
+            "value": "Dentacademy Leads – December 6",
+            "label": "Table heading"
+          },
+          "text12": {
+            "value": "Dentacademy · Lead generation",
+            "label": "Body text"
+          },
+          "text13": {
+            "value": "91 form leads",
+            "label": "Button label"
+          },
+          "text14": {
+            "value": "₹23.98 per lead from ₹2,182 in spend and 72,376 impressions across two campaigns.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "Aligner · Lead forms",
+            "label": "Body text"
+          },
+          "text17": {
+            "value": "₹13.96 per lead",
+            "label": "Button label"
+          },
+          "text18": {
+            "value": "40 form submissions from ₹558.24 in ad spend over a 30-day reporting window.",
+            "label": "Body text"
+          },
+          "text19": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text20": {
+            "value": "Engagement · India and GCC",
+            "label": "Body text"
+          },
+          "text21": {
+            "value": "11 conversations",
+            "label": "Button label"
+          },
+          "text22": {
+            "value": "₹290.20 spent across two ad sets, averaging ₹26.38 per messaging conversation.",
+            "label": "Body text"
+          },
+          "text23": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "Lead activity · 14 Nov 2026",
+            "label": "Body text"
+          },
+          "text25": {
+            "value": "22 leads in one day",
+            "label": "Button label"
+          },
+          "text26": {
+            "value": "Daily lead volume peaked at 22 on 14 November in the period shown.",
+            "label": "Body text"
+          },
+          "text27": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Chart redrawn from the report photo. Daily values are approximate.",
+            "label": "Text"
+          },
+          "text29": {
+            "value": "View original photo",
+            "label": "Expandable heading"
+          },
+          "text30": {
+            "value": "Meta Ads · Reach",
+            "label": "Body text"
+          },
+          "text31": {
+            "value": "79,123 people reached",
+            "label": "Button label"
+          },
+          "text32": {
+            "value": "Meta reported ₹2.04 per result and ₹161.02 in total spend.",
+            "label": "Body text"
+          },
+          "text33": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text34": {
+            "value": "Chart redrawn from the report photo. Daily values are approximate.",
+            "label": "Text"
+          },
+          "text35": {
+            "value": "View original photo",
+            "label": "Expandable heading"
+          },
+          "text36": {
+            "value": "Chickart · Google Analytics",
+            "label": "Body text"
+          },
+          "text37": {
+            "value": "32 active users",
+            "label": "Button label"
+          },
+          "text38": {
+            "value": "Google Analytics recorded 234 events and 32 new users over seven days.",
+            "label": "Body text"
+          },
+          "text39": {
+            "value": "View report ",
+            "label": "Text"
+          },
+          "text40": {
+            "value": "Dentacademy · Lead generation",
+            "label": "Body text"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/results/aligner.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image2": {
+            "src": "/assets/results/engagement.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "/assets/results/daily-leads.png",
+            "label": "Image",
+            "alt": ""
+          },
+          "image4": {
+            "src": "/assets/results/meta-reach.png",
+            "label": "Image",
+            "alt": "Meta Ads · Reach — 79,123 people reached. Meta reported ₹2.04 per result and ₹161.02 in total spend."
+          },
+          "image5": {
+            "src": "/assets/results/chickart-analytics.png",
+            "label": "Image",
+            "alt": "Chickart · Google Analytics — 32 active users. Google Analytics recorded 234 events and 32 new users over seven days."
+          }
+        }
+      },
+      "videoEditing": {
+        "text": {
+          "text1": {
+            "value": "Video editing & shoots",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Coming soon",
+            "label": "Body text"
+          }
+        },
+        "images": {}
+      },
+      "videos": {
+        "text": {
+          "text1": {
+            "value": "AI videos",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "MANBEHIND",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Watch on Instagram ↗",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "#Fashion #Brand ",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Chickart",
+            "label": "Button label"
+          },
+          "text6": {
+            "value": "#Food #Advertising ",
+            "label": "Button label"
+          },
+          "text7": {
+            "value": "URBANHUB",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Watch on Instagram ↗",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "#Brand #Storytelling ",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "Rolex concept",
+            "label": "Button label"
+          },
+          "text11": {
+            "value": "#Product #Luxury ",
+            "label": "Button label"
+          },
+          "text12": {
+            "value": "Bike concept",
+            "label": "Button label"
+          },
+          "text13": {
+            "value": "#Automotive #Concept ",
+            "label": "Button label"
+          },
+          "text14": {
+            "value": "Dental explainer",
+            "label": "Button label"
+          },
+          "text15": {
+            "value": "#Dental #Explainer ",
+            "label": "Button label"
+          },
+          "text16": {
+            "value": "Restaurant tour",
+            "label": "Button label"
+          },
+          "text17": {
+            "value": "#Restaurant #Walkthrough ",
+            "label": "Button label"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/videos/manbehind-poster.jpg",
+            "label": "Video cover"
+          },
+          "image2": {
+            "src": "/assets/videos/chickart.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "/assets/videos/urbanhub-story-poster-hd.jpg",
+            "label": "Video cover"
+          },
+          "image4": {
+            "src": "/assets/videos/ai-rolex.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image5": {
+            "src": "/assets/videos/ai-bike.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image6": {
+            "src": "/assets/videos/ai-dent.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image7": {
+            "src": "/assets/videos/restaurant-walkthrough.webp",
+            "label": "Image",
+            "alt": ""
+          }
+        },
+        "links": {
+          "link1": {
+            "label": "Watch the full MANBEHIND brand film on Instagram",
+            "value": "https://www.instagram.com/reel/DhLIRkkybxA/"
+          },
+          "link2": {
+            "label": "Visit Urbanhub Innovations on Instagram",
+            "value": "https://www.instagram.com/urbanhubinnovations/"
+          }
+        }
+      },
+      "startProject": {
+        "text": {
+          "text1": {
+            "value": "Let’s work together",
+            "label": "Text"
+          },
+          "text2": {
+            "value": "Have a project",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "in mind?",
+            "label": "Section headline"
+          },
+          "text4": {
+            "value": "Tell me what you’re launching and who you want to reach. I’ll help you plan the creative work and the ads.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Tell me about it ",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Tell me about it",
+            "value": "/contact/"
+          }
+        }
+      },
+      "footer": {
+        "text": {
+          "text1": {
+            "value": "Digital marketer from Kerala. Building brands that scale with strategy, not luck.",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Let’s work together ",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Explore",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "About Me",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "FAQ",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Services",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "Performance Ads",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Social Media",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "SEO & GEO",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Works",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Selected Projects",
+            "label": "Link label"
+          },
+          "text13": {
+            "value": "Motion & AI Video",
+            "label": "Link label"
+          },
+          "text14": {
+            "value": "Get Quote",
+            "label": "Link label"
+          },
+          "text15": {
+            "value": "Contact",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "WhatsApp",
+            "label": "Link label"
+          },
+          "text17": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text18": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text19": {
+            "value": "Twitter / X",
+            "label": "Link label"
+          },
+          "text20": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text21": {
+            "value": "Email",
+            "label": "Link label"
+          },
+          "text22": {
+            "value": "Mohammed Adil KP",
+            "label": "Highlighted text"
+          },
+          "text23": {
+            "value": "Kannur, Kerala — India • ",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text25": {
+            "value": "© 2026 Mohammed Adil KP. All rights reserved.",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Built with passion in Kerala.",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link4": {
+            "label": "About Me",
+            "value": "/#about"
+          },
+          "link5": {
+            "label": "FAQ",
+            "value": "/#faq"
+          },
+          "link6": {
+            "label": "Performance Ads",
+            "value": "/#services"
+          },
+          "link7": {
+            "label": "Social Media",
+            "value": "/#services"
+          },
+          "link8": {
+            "label": "SEO & GEO",
+            "value": "/#services"
+          },
+          "link9": {
+            "label": "Selected Projects",
+            "value": "/#work"
+          },
+          "link10": {
+            "label": "Motion & AI Video",
+            "value": "#videos"
+          },
+          "link11": {
+            "label": "Get Quote",
+            "value": "/contact/"
+          },
+          "link12": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link13": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link14": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link15": {
+            "label": "Twitter / X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link16": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link17": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link18": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link19": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link20": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link21": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link22": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link23": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link24": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link25": {
+            "label": "Phone",
+            "value": "tel:+917736735421"
+          }
+        }
+      }
+    }
+  },
+  "blog": {
+    "firstSection": "blogHeading",
+    "sections": {
+      "general": {
+        "text": {
+          "text1": {
+            "value": "Skip to content",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Skip to content",
+            "value": "#main"
+          }
+        }
+      },
+      "navigation": {
+        "text": {
+          "text1": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Work",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "About",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Blog",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Contact",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Adil KP home",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link3": {
+            "label": "Services",
+            "value": "/services"
+          },
+          "link4": {
+            "label": "Work",
+            "value": "/work"
+          },
+          "link5": {
+            "label": "About",
+            "value": "/about"
+          },
+          "link6": {
+            "label": "Blog",
+            "value": "/blog"
+          },
+          "link7": {
+            "label": "Contact",
+            "value": "/contact"
+          },
+          "link8": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link9": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          }
+        }
+      },
+      "blogHeading": {
+        "text": {
+          "text1": {
+            "value": "Your All-in-One",
+            "label": "Main headline"
+          },
+          "text2": {
+            "value": "Digital Marketer’s Guide to Growth",
+            "label": "Main headline"
+          },
+          "text3": {
+            "value": "Insights on marketing, design, motion, and web development—all in one place.",
+            "label": "Body text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Scroll to next section",
+            "value": "/blog/#upcoming-blogs"
+          }
+        }
+      },
+      "upcomingBlogs": {
+        "text": {
+          "text1": {
+            "value": "Featured essay",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Performance marketing",
+            "label": "Expandable heading"
+          },
+          "text3": {
+            "value": "What happens after the click?",
+            "label": "Highlighted text"
+          },
+          "text4": {
+            "value": "A simple way to spot where a promising ad loses people on the way to an enquiry.",
+            "label": "Expandable heading"
+          },
+          "text5": {
+            "value": "Read essay",
+            "label": "Expandable heading"
+          },
+          "text6": {
+            "value": "Imagine tapping an ad for a free website review. The page opens with “We build digital experiences.” You scroll past a team photo, six services and a client logo wall. Where did the review go?",
+            "label": "Body text"
+          },
+          "text7": {
+            "value": "Try the same journey with your own ad on a phone. Read the last line of the ad aloud, tap through and read the first line of the page. Do they sound like two halves of the same conversation?",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "For the review offer, start with “Get a free review of your homepage.” Explain what the visitor will receive, show a sample finding and ask for the website address and an email. Save the project budget question for a later conversation.",
+            "label": "Body text"
+          },
+          "text9": {
+            "value": "Keep the ad running unchanged while you test the new page. Compare the number of qualified enquiries per hundred visits. That tells you whether the clearer promise helped the right people take the next step.",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "Reading list",
+            "label": "Section headline"
+          },
+          "text11": {
+            "value": "SEO",
+            "label": "Expandable heading"
+          },
+          "text12": {
+            "value": "Turn a customer question into a useful page",
+            "label": "Highlighted text"
+          },
+          "text13": {
+            "value": "Look through your last ten enquiries. Pick a question that came up twice, such as “How long does a website redesign take?” Use those words as the headline.",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "Give a direct answer first. Then walk through one example timeline and explain what might delay it. Link to the page from your service description so visitors can find it before they reach the enquiry form.",
+            "label": "Body text"
+          },
+          "text15": {
+            "value": "Motion design",
+            "label": "Expandable heading"
+          },
+          "text16": {
+            "value": "Test your video’s opening with the sound off",
+            "label": "Highlighted text"
+          },
+          "text17": {
+            "value": "Mute the first three seconds and pause. Can someone tell what changed? For a furniture restoration reel, open with a scratched tabletop and a single clean stripe of polished wood.",
+            "label": "Body text"
+          },
+          "text18": {
+            "value": "Now play the clip with sound. Let the scrape of the tool land on the first visible stroke. The viewer can follow the idea either way, and the audio adds texture.",
+            "label": "Body text"
+          },
+          "text19": {
+            "value": "Web design",
+            "label": "Expandable heading"
+          },
+          "text20": {
+            "value": "A five-minute mobile form check",
+            "label": "Highlighted text"
+          },
+          "text21": {
+            "value": "Open your contact form on a phone and fill it out with one thumb. Watch what happens when the keyboard appears. Is the field label still visible? Does the email field give you an @ key?",
+            "label": "Body text"
+          },
+          "text22": {
+            "value": "Leave one required field blank and press Send. Check that the page shows you exactly what to fix and keeps the answers you already typed. Stop before sending a real enquiry.",
+            "label": "Body text"
+          }
+        },
+        "images": {
+          "image1": {
+            "src": "/assets/services/performance-marketing-optimized.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image2": {
+            "src": "/assets/services/seo-selected-optimized.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image3": {
+            "src": "/assets/services/motion-photo-optimized.jpg",
+            "label": "Image",
+            "alt": ""
+          },
+          "image4": {
+            "src": "/assets/services/web-photo-optimized.jpg",
+            "label": "Image",
+            "alt": ""
+          }
+        }
+      },
+      "footer": {
+        "text": {
+          "text1": {
+            "value": "Digital marketer from Kerala. Building brands that scale with strategy, not luck.",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Let’s work together ",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Explore",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "About Me",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "FAQ",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Services",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "Performance Ads",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Social Media",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "SEO & GEO",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Works",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Selected Projects",
+            "label": "Link label"
+          },
+          "text13": {
+            "value": "Motion & AI Video",
+            "label": "Link label"
+          },
+          "text14": {
+            "value": "Get Quote",
+            "label": "Link label"
+          },
+          "text15": {
+            "value": "Contact",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "WhatsApp",
+            "label": "Link label"
+          },
+          "text17": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text18": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text19": {
+            "value": "Twitter / X",
+            "label": "Link label"
+          },
+          "text20": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text21": {
+            "value": "Email",
+            "label": "Link label"
+          },
+          "text22": {
+            "value": "Mohammed Adil KP",
+            "label": "Highlighted text"
+          },
+          "text23": {
+            "value": "Kannur, Kerala — India • ",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text25": {
+            "value": "© 2026 Mohammed Adil KP. All rights reserved.",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Built with passion in Kerala.",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link4": {
+            "label": "About Me",
+            "value": "/#about"
+          },
+          "link5": {
+            "label": "FAQ",
+            "value": "/#faq"
+          },
+          "link6": {
+            "label": "Performance Ads",
+            "value": "/#services"
+          },
+          "link7": {
+            "label": "Social Media",
+            "value": "/#services"
+          },
+          "link8": {
+            "label": "SEO & GEO",
+            "value": "/#services"
+          },
+          "link9": {
+            "label": "Selected Projects",
+            "value": "/#work"
+          },
+          "link10": {
+            "label": "Motion & AI Video",
+            "value": "/#videos"
+          },
+          "link11": {
+            "label": "Get Quote",
+            "value": "/contact/"
+          },
+          "link12": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link13": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link14": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link15": {
+            "label": "Twitter / X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link16": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link17": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link18": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link19": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link20": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link21": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link22": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link23": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link24": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link25": {
+            "label": "Phone",
+            "value": "tel:+917736735421"
+          }
+        }
+      }
+    }
+  },
+  "contact": {
+    "firstSection": "hero",
+    "sections": {
+      "general": {
+        "text": {
+          "text1": {
+            "value": "Skip to content",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Skip to content",
+            "value": "/contact/#main"
+          }
+        }
+      },
+      "navigation": {
+        "text": {
+          "text1": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text2": {
+            "value": "Services",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Work",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "About",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "Blog",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Contact",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Adil KP home",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link3": {
+            "label": "Services",
+            "value": "/services"
+          },
+          "link4": {
+            "label": "Work",
+            "value": "/work"
+          },
+          "link5": {
+            "label": "About",
+            "value": "/about"
+          },
+          "link6": {
+            "label": "Blog",
+            "value": "/blog"
+          },
+          "link7": {
+            "label": "Contact",
+            "value": "/contact"
+          },
+          "link8": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link9": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          }
+        }
+      },
+      "hero": {
+        "text": {
+          "text1": {
+            "value": "Your next big idea",
+            "label": "Main headline"
+          },
+          "text2": {
+            "value": "Let’s make it happen",
+            "label": "Main headline"
+          },
+          "text3": {
+            "value": "A brand to grow. A story to tell. A website to build. ",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Tell me what you have in mind, and let’s find the way forward.",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Free audit",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/contact/#business-audit",
+            "value": "/contact/#business-audit"
+          },
+          "link2": {
+            "label": "https://calendly.com/mohammedaadhilkp",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link3": {
+            "label": "Scroll to next section",
+            "value": "/contact/#business-audit"
+          }
+        }
+      },
+      "businessAudit": {
+        "text": {
+          "text1": {
+            "value": "Free business audit",
+            "label": "Section headline"
+          },
+          "text2": {
+            "value": "Getting visitors but too few enquiries? I’ll review your website on mobile, check how quickly it loads and follow the steps a customer takes to contact you.",
+            "label": "Body text"
+          },
+          "text3": {
+            "value": "I’ll email you the first changes I’d recommend based on your goals.",
+            "label": "Body text"
+          },
+          "text4": {
+            "value": "Your name",
+            "label": "Field label"
+          },
+          "text5": {
+            "value": "Email address",
+            "label": "Field label"
+          },
+          "text6": {
+            "value": "Business name",
+            "label": "Field label"
+          },
+          "text7": {
+            "value": "Website URL",
+            "label": "Field label"
+          },
+          "text8": {
+            "value": "What would you like to improve?",
+            "label": "Field label"
+          },
+          "text9": {
+            "value": "Get my free audit",
+            "label": "Button label"
+          }
+        },
+        "images": {}
+      },
+      "enquiry": {
+        "text": {
+          "text1": {
+            "value": "Mohammed Adil KP",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Let’s discuss your project",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text4": {
+            "value": "Kannur, Kerala, India",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "I usually reply within 24 hours.",
+            "label": "Body text"
+          },
+          "text6": {
+            "value": "Schedule a call",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text8": {
+            "value": "X",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Project enquiry",
+            "label": "Subheading"
+          },
+          "text12": {
+            "value": "Your name ",
+            "label": "Field label"
+          },
+          "text13": {
+            "value": "Email address ",
+            "label": "Field label"
+          },
+          "text14": {
+            "value": "Brand / company",
+            "label": "Field label"
+          },
+          "text15": {
+            "value": "Phone / WhatsApp",
+            "label": "Field label"
+          },
+          "text16": {
+            "value": "How can I help? ",
+            "label": "Field label"
+          },
+          "text17": {
+            "value": "Choose a service",
+            "label": "Text"
+          },
+          "text18": {
+            "value": "Performance Marketing (Meta & Google Ads)",
+            "label": "Text"
+          },
+          "text19": {
+            "value": "Search Engine Optimization (SEO)",
+            "label": "Text"
+          },
+          "text20": {
+            "value": "Social Media Marketing (SMM)",
+            "label": "Text"
+          },
+          "text21": {
+            "value": "Content Creation",
+            "label": "Text"
+          },
+          "text22": {
+            "value": "Website Development",
+            "label": "Text"
+          },
+          "text23": {
+            "value": "AI Search Visibility (AEO & GEO)",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "AI Video Creations",
+            "label": "Text"
+          },
+          "text25": {
+            "value": "Branding & Graphic Design",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Motion Graphics & Video Editing",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Multiple services",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Full-time opportunity",
+            "label": "Text"
+          },
+          "text29": {
+            "value": "Something else",
+            "label": "Text"
+          },
+          "text30": {
+            "value": "Project budget",
+            "label": "Field label"
+          },
+          "text31": {
+            "value": "Let’s discuss",
+            "label": "Text"
+          },
+          "text32": {
+            "value": "Under ₹10,000",
+            "label": "Text"
+          },
+          "text33": {
+            "value": "Tell me about your project ",
+            "label": "Field label"
+          },
+          "text34": {
+            "value": "Reset",
+            "label": "Button label"
+          },
+          "text35": {
+            "value": "Send message",
+            "label": "Button label"
+          },
+          "text36": {
+            "value": "WhatsApp",
+            "label": "Button label"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link2": {
+            "label": "https://wa.me/917736735421",
+            "value": "https://wa.me/917736735421"
+          },
+          "link3": {
+            "label": "Schedule a call",
+            "value": "https://calendly.com/mohammedaadhilkp"
+          },
+          "link4": {
+            "label": "https://www.behance.net/adil-digitalmarketer",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link5": {
+            "label": "https://x.com/mohdadilkp",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link6": {
+            "label": "https://www.linkedin.com/in/mohammedadilkp/",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link7": {
+            "label": "https://www.instagram.com/aadhil.l/",
+            "value": "https://www.instagram.com/aadhil.l/"
+          }
+        }
+      },
+      "contactFaq": {
+        "text": {
+          "text1": {
+            "value": "A FEW THINGS TO KNOW",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Questions?",
+            "label": "Section headline"
+          },
+          "text3": {
+            "value": "Let’s clear them up",
+            "label": "Section headline"
+          },
+          "text4": {
+            "value": "Still have something in mind? ",
+            "label": "Body text"
+          },
+          "text5": {
+            "value": "Send me a message.",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "What kind of projects can we work on?",
+            "label": "Expandable heading"
+          },
+          "text7": {
+            "value": "I work on Meta and Google Ads, SEO, social media, motion graphics, video, and website design and development. Share your goals and we can work out the right scope.",
+            "label": "Body text"
+          },
+          "text8": {
+            "value": "Do you work with clients outside Kerala?",
+            "label": "Expandable heading"
+          },
+          "text9": {
+            "value": "Yes. We can collaborate remotely through online calls, email, and WhatsApp. Let me know your location and time zone when you get in touch.",
+            "label": "Body text"
+          },
+          "text10": {
+            "value": "What should I include in my enquiry?",
+            "label": "Expandable heading"
+          },
+          "text11": {
+            "value": "Tell me about your business, the service you need, your main goals, and any deadline or budget you have in mind. It’s fine if you’re still figuring things out.",
+            "label": "Body text"
+          },
+          "text12": {
+            "value": "How much will my project cost?",
+            "label": "Expandable heading"
+          },
+          "text13": {
+            "value": "Pricing depends on the scope, deliverables, and timeline. After understanding your requirements, I’ll share a tailored proposal for you to review.",
+            "label": "Body text"
+          },
+          "text14": {
+            "value": "How does consultation booking work?",
+            "label": "Expandable heading"
+          },
+          "text15": {
+            "value": "Use “Schedule a call” to choose an available time on Calendly.",
+            "label": "Body text"
+          },
+          "text16": {
+            "value": "How soon will I hear back?",
+            "label": "Expandable heading"
+          },
+          "text17": {
+            "value": "I usually reply within 24 hours. If your project is time-sensitive, mention your deadline in the message.",
+            "label": "Body text"
+          },
+          "text18": {
+            "value": "Are you open to full-time opportunities?",
+            "label": "Expandable heading"
+          },
+          "text19": {
+            "value": "Yes. I’m open to full-time roles, including Saudi Arabia and remote opportunities, as well as freelance projects. Share the role and relevant details by email.",
+            "label": "Body text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "Send me a message.",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          }
+        }
+      },
+      "footer": {
+        "text": {
+          "text1": {
+            "value": "Digital marketer from Kerala. Building brands that scale with strategy, not luck.",
+            "label": "Body text"
+          },
+          "text2": {
+            "value": "Let’s work together ",
+            "label": "Link label"
+          },
+          "text3": {
+            "value": "Explore",
+            "label": "Text"
+          },
+          "text4": {
+            "value": "Home",
+            "label": "Link label"
+          },
+          "text5": {
+            "value": "About Me",
+            "label": "Link label"
+          },
+          "text6": {
+            "value": "FAQ",
+            "label": "Link label"
+          },
+          "text7": {
+            "value": "Services",
+            "label": "Text"
+          },
+          "text8": {
+            "value": "Performance Ads",
+            "label": "Link label"
+          },
+          "text9": {
+            "value": "Social Media",
+            "label": "Link label"
+          },
+          "text10": {
+            "value": "SEO & GEO",
+            "label": "Link label"
+          },
+          "text11": {
+            "value": "Works",
+            "label": "Text"
+          },
+          "text12": {
+            "value": "Selected Projects",
+            "label": "Link label"
+          },
+          "text13": {
+            "value": "Motion & AI Video",
+            "label": "Link label"
+          },
+          "text14": {
+            "value": "Get Quote",
+            "label": "Link label"
+          },
+          "text15": {
+            "value": "Contact",
+            "label": "Text"
+          },
+          "text16": {
+            "value": "WhatsApp",
+            "label": "Link label"
+          },
+          "text17": {
+            "value": "LinkedIn",
+            "label": "Link label"
+          },
+          "text18": {
+            "value": "Instagram",
+            "label": "Link label"
+          },
+          "text19": {
+            "value": "Twitter / X",
+            "label": "Link label"
+          },
+          "text20": {
+            "value": "Behance",
+            "label": "Link label"
+          },
+          "text21": {
+            "value": "Email",
+            "label": "Link label"
+          },
+          "text22": {
+            "value": "Mohammed Adil KP",
+            "label": "Highlighted text"
+          },
+          "text23": {
+            "value": "Kannur, Kerala — India • ",
+            "label": "Text"
+          },
+          "text24": {
+            "value": "mohammedaadhilkp@gmail.com",
+            "label": "Link label"
+          },
+          "text25": {
+            "value": "© 2026 Mohammed Adil KP. All rights reserved.",
+            "label": "Text"
+          },
+          "text26": {
+            "value": "Built with passion in Kerala.",
+            "label": "Text"
+          },
+          "text27": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          },
+          "text28": {
+            "value": "Mohammed Adil",
+            "label": "Text"
+          }
+        },
+        "images": {},
+        "links": {
+          "link1": {
+            "label": "/",
+            "value": "/"
+          },
+          "link2": {
+            "label": "Let’s work together",
+            "value": "/contact/"
+          },
+          "link3": {
+            "label": "Home",
+            "value": "/"
+          },
+          "link4": {
+            "label": "About Me",
+            "value": "/#about"
+          },
+          "link5": {
+            "label": "FAQ",
+            "value": "/#faq"
+          },
+          "link6": {
+            "label": "Performance Ads",
+            "value": "/#services"
+          },
+          "link7": {
+            "label": "Social Media",
+            "value": "/#services"
+          },
+          "link8": {
+            "label": "SEO & GEO",
+            "value": "/#services"
+          },
+          "link9": {
+            "label": "Selected Projects",
+            "value": "/#work"
+          },
+          "link10": {
+            "label": "Motion & AI Video",
+            "value": "/#videos"
+          },
+          "link11": {
+            "label": "Get Quote",
+            "value": "/contact/"
+          },
+          "link12": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link13": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link14": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link15": {
+            "label": "Twitter / X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link16": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link17": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link18": {
+            "label": "mohammedaadhilkp@gmail.com",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link19": {
+            "label": "WhatsApp",
+            "value": "https://wa.me/917736735421"
+          },
+          "link20": {
+            "label": "LinkedIn",
+            "value": "https://www.linkedin.com/in/mohammedadilkp/"
+          },
+          "link21": {
+            "label": "Behance",
+            "value": "https://www.behance.net/adil-digitalmarketer"
+          },
+          "link22": {
+            "label": "X",
+            "value": "https://x.com/mohdadilkp"
+          },
+          "link23": {
+            "label": "Instagram",
+            "value": "https://www.instagram.com/aadhil.l/"
+          },
+          "link24": {
+            "label": "Email",
+            "value": "mailto:mohammedaadhilkp@gmail.com"
+          },
+          "link25": {
+            "label": "Phone",
+            "value": "tel:+917736735421"
+          }
+        }
+      }
+    }
+  }
+}

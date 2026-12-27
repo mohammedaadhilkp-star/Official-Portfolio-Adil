@@ -1,0 +1,130 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://adilkp.vercel.app/#website",
+      "url": "https://adilkp.vercel.app/",
+      "name": "Mohammed Adil KP",
+      "description": "Digital marketing specialist in Kannur, Kerala.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://adilkp.vercel.app/#person",
+      "name": "Mohammed Adil KP",
+      "jobTitle": "Digital Marketing Executive | Performance Marketing | Creative Content",
+      "telephone": "+917736735421",
+      "email": "mailto:mohammedaadhilkp@gmail.com",
+      "url": "https://adilkp.vercel.app/",
+      "image": "https://adilkp.vercel.app/assets/adil-portrait.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kannur",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/mohammedadilkp/",
+        "https://www.instagram.com/aadhil.l/",
+        "https://x.com/mohdadilkp",
+        "https://www.behance.net/adil-digitalmarketer"
+      ],
+      "knowsAbout": [
+        "Meta Ads",
+        "Google Ads",
+        "SEO",
+        "GEO",
+        "Graphic Design",
+        "Motion Graphics",
+        "Web Development"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://adilkp.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Mohammed Adil KP, and how can he help my business grow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mohammed Adil KP is a performance marketing specialist and creative strategist based in Kannur, Kerala. He combines Meta Ads, Google Ads, LinkedIn Ads, SEO, creative design and AI-powered content to help businesses grow. His work includes ₹80 lakh in revenue from ₹70k in ad spend and 50+ projects across India and the UAE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Mohammed Adil KP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I’m Mohammed Adil KP, a performance marketing specialist based in Kannur, Kerala. I bring strategy, paid advertising, SEO, social media, website development and creative production together to help brands grow online."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What results has Mohammed Adil KP achieved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "My campaign results include ₹80 lakh in revenue from ₹70k in ad spend and a monthly reach of 500K+. I’ve delivered 50+ projects across diverse industries, serving clients throughout India and the UAE, and generated 500+ leads through Meta ads and organic marketing across platforms. I’ve also created 200+ pieces of content for brands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Mohammed Adil KP based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I’m based in Kannur, Kerala, India, and available for collaborations worldwide. I work with clients across India and the UAE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What digital marketing services are available in Kerala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I offer performance marketing across Meta Ads, Google Ads and LinkedIn Ads, search engine optimization, social media marketing, content creation, website development, AI search visibility (AEO and GEO), AI video creation, branding and graphic design, motion graphics and video editing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is performance marketing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Performance marketing focuses on measurable outcomes such as leads, enquiries and sales. I plan, track and optimise paid campaigns around your business goals, combining audience targeting, creative testing and ongoing campaign improvements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does digital marketing cost in Kerala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pricing depends on your goals, the services you need and the project scope. Share your requirements and I’ll recommend an approach and provide a quote. Advertising spend is discussed separately from the work needed to manage your campaigns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long until I see results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Timelines depend on the channel, your starting point and your goals. Paid campaigns can begin generating data and enquiries after launch, while SEO and organic content usually need sustained work. We’ll agree on realistic milestones for your project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is AEO (Answer Engine Optimization)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Answer Engine Optimization (AEO) helps make your content clear and useful for people asking specific questions. I structure website content and FAQs so search engines and answer tools can understand your services and surface relevant information."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is GEO (Generative Engine Optimization)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generative Engine Optimization (GEO) helps make your brand information understandable to AI-powered search platforms. My approach combines clear content, structured information and consistent business details to support discoverability."
+          }
+        }
+      ]
+    }
+  ]
+}

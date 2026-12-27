@@ -1,0 +1,77 @@
+{
+  "/": {
+    "bodyClass": "home-page",
+    "scripts": [
+      "/js/growth.js",
+      "/js/faq.js?v=1",
+      "/js/text-fx.js?v=4",
+      "/js/config.js",
+      "/js/journey.js?v=2",
+      "/js/main.js?v=21",
+      "/js/motion.js?v=9",
+      "/js/report-deck.js?v=6",
+      "/js/marketing.js?v=3",
+      "/js/hero-wave.js?v=1",
+      "/js/reviews.js?v=13",
+      "/js/work-gallery.js?v=9",
+      "/js/featured-projects.js?v=3",
+      "/js/services.js?v=3",
+      "/js/enquiry.js?v=10",
+      "/js/footer-glow.js?v=2",
+      "/js/globe.js?v=6",
+      "/js/video-carousel.js?v=9"
+    ]
+  },
+  "/services": {
+    "bodyClass": "services-page",
+    "scripts": [
+      "/js/faq.js?v=1",
+      "/js/text-fx.js?v=4",
+      "/js/marketing.js?v=4",
+      "/js/hero-wave.js?v=1",
+      "/js/config.js",
+      "/js/main.js?v=18",
+      "/js/project-process.js?v=1",
+      "/js/footer-glow.js?v=2"
+    ]
+  },
+  "/work": {
+    "bodyClass": "work-page",
+    "scripts": [
+      "/js/config.js",
+      "/js/main.js?v=19",
+      "/js/work-page.js?v=33",
+      "/js/text-fx.js?v=4",
+      "/js/footer-glow.js?v=2"
+    ]
+  },
+  "/blog": {
+    "bodyClass": "home-page blog-page",
+    "scripts": [
+      "/js/text-fx.js?v=4",
+      "/js/blog.js?v=5",
+      "/js/hero-wave.js?v=1",
+      "/js/footer-glow.js?v=2"
+    ]
+  },
+  "/contact": {
+    "bodyClass": "home-page contact-page",
+    "scripts": [
+      "/js/faq.js?v=1",
+      "/js/text-fx.js?v=4",
+      "/js/contact.js?v=7",
+      "/js/hero-wave.js?v=1",
+      "/js/enquiry.js?v=10",
+      "/js/footer-glow.js?v=2"
+    ]
+  },
+  "/404": {
+    "bodyClass": "",
+    "scripts": [
+      "/js/text-fx.js?v=4",
+      "/js/config.js",
+      "/js/main.js?v=18",
+      "/js/footer-glow.js?v=2"
+    ]
+  }
+}
