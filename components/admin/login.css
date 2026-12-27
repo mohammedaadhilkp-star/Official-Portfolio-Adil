@@ -12,7 +12,7 @@
   background:
     radial-gradient(ellipse at 78% 5%, #c1f3f66e, transparent 49%),
     linear-gradient(161deg, #77b7e6 0%, #bfdfef 48%, #f3f7ff 88%);
-  font-family: inherit;
+  font-family: "Admin Geist", system-ui, sans-serif;
 }
 
 .admin-login::before,
@@ -86,6 +86,7 @@
 }
 
 .admin-login-heading h1 {
+  font-family: "Admin Manrope", "Admin Geist", system-ui, sans-serif;
   margin: 0 0 7px;
   color: #10213c;
   font-size: clamp(26px, 5vw, 32px);
