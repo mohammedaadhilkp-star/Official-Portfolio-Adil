@@ -175,7 +175,7 @@ html:has(.meta-view[open]) { overflow:hidden; }
   position: relative;
   display: flex;
   gap: var(--motion-gap);
-  padding: 4px var(--motion-gutter) 12px;
+  padding: 8px var(--motion-gutter) 24px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -316,8 +316,13 @@ html:has(.meta-view[open]) { overflow:hidden; }
   border-radius:5.6%;
   background:#eee;
 }
+.motion-work-media,
+.film-card > video,
+.film-card-media {
+  box-shadow: 0 2px 5px #151d3014, 0 10px 24px #151d3029;
+}
 .film-card video { object-position:center 30%; }
-.film-card-media { position: relative; display: block; }
+.film-card-media { position: relative; display: block; border-radius: 5.6%; }
 .film-card-media video {
   position: absolute;
   inset: 0;
