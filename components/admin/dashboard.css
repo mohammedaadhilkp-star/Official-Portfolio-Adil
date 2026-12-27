@@ -143,14 +143,32 @@ body:has(.site-admin-standalone) { margin: 0; }
   color-scheme: dark;
 }
 .site-admin-banner {
+  --header-dot: #b0d4ff52;
+  --header-glow: #70b5ff9e;
+  --header-blue: #123989;
+  --header-deep: #122a50;
+  position: relative;
+  isolation: isolate;
   color: #fff;
   background:
-    radial-gradient(ellipse at 94% 125%, #52a9cf 0%, transparent 53%),
-    linear-gradient(115deg, #18375f, #24598a 73%, #2b6b96);
+    radial-gradient(ellipse 88% 145% at 82% 150%, var(--header-glow), var(--header-blue) 43%, transparent 80%),
+    linear-gradient(115deg, var(--header-deep), var(--header-blue));
   padding: 0 max(clamp(16px, 4vw, 48px), calc((100% - 1240px) / 2));
 }
+.site-admin-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(var(--header-dot) 1px, transparent 1.3px) center / 12px 12px;
+  mask-image: linear-gradient(115deg, #0004, #0009 55%, #000);
+}
 .site-admin[data-theme="dark"] .site-admin-banner {
-  background: linear-gradient(115deg, #141e36, #24486f 75%, #315d7e);
+  --header-dot: #9abfff4f;
+  --header-glow: #5b98ef87;
+  --header-blue: #1a3569;
+  --header-deep: #10192d;
 }
 .site-admin-topbar {
   min-height: 70px;
