@@ -37,7 +37,27 @@ function timeLabel(value) {
   return value ? formatting.format(new Date(value)) : "—";
 }
 
-function Overview({ records, open, setView }) {
+async function checkPage(path, signal) {
+  try {
+    const response = await fetch(path, {
+      method: "HEAD",
+      cache: "no-store",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+    });
+    return response.ok ? null : `HTTP ${response.status}`;
+  } catch (error) {
+    return error.name === "TimeoutError" ? "Request timed out" : "Couldn’t reach page";
+  }
+}
+
+function PageHealthButton({ checking, recheck }) {
+  return <button type="button" className="site-admin-button" disabled={checking} onClick={recheck}>
+    {checking ? "Checking pages…" : "Recheck pages"}
+  </button>;
+}
+
+function Overview({ records, open, setView, health, recheck }) {
+  const failures = managedPages.filter(({ key }) => health?.[key]);
   const published = managedPages.filter(({ key }) => records[key]?.published);
   const drafts = managedPages.filter(({ key }) => records[key]?.draft);
   const recent = managedPages.filter(({ key }) => records[key]?.draftAt || records[key]?.publishedAt).sort((a, b) =>
@@ -66,6 +86,24 @@ function Overview({ records, open, setView }) {
         </div>
       </div>
       <section className="site-admin-panel">
+        <div className="site-admin-panel-head site-admin-health-head">
+          <div>
+            <h2>Page errors</h2>
+            <p role="status">{!health ? "Checking published pages…" : failures.length
+              ? `${failures.length} of ${managedPages.length} published pages failed the HTTP check.`
+              : "All published pages passed the HTTP check."}</p>
+          </div>
+          <PageHealthButton checking={!health} recheck={recheck} />
+        </div>
+        {failures.length > 0 && <ul className="site-admin-activity">
+          {failures.map((page) => <li key={page.key}>
+            <div><strong>{page.title}</strong><div className="site-admin-muted">{page.path}</div></div>
+            <span className="site-admin-status site-admin-status--red">{health[page.key]}</span>
+            <button type="button" className="site-admin-button site-admin-edit-button" aria-label={`Edit ${page.title}`} onClick={() => open(page.key)}>Edit <span aria-hidden="true">→</span></button>
+          </li>)}
+        </ul>}
+      </section>
+      <section className="site-admin-panel">
         <div className="site-admin-panel-head"><h2>Recent changes</h2></div>
         {recent.length ? <ul className="site-admin-activity">
           {recent.map((page) => <li key={page.key}><div><strong>{page.title}</strong><div className="site-admin-muted">{timeLabel(records[page.key].draftAt || records[page.key].publishedAt)}</div></div>
@@ -81,18 +119,22 @@ function PageStatus({ record }) {
   return <span className={`site-admin-status site-admin-status--${tone}`}>{label}</span>;
 }
 
-function PageList({ records, open, draftsOnly }) {
+function PageList({ records, open, draftsOnly, health, recheck }) {
   const [query, setQuery] = useState("");
   const match = query.trim().toLowerCase();
   const rows = managedPages.filter(({ key, title, path }) => (!draftsOnly || records[key]?.draft) && `${title} ${path}`.toLowerCase().includes(match));
   return <section className="site-admin-panel">
-    <div className="site-admin-table-controls"><label><span className="site-admin-sr-only">Search pages</span><input type="search" placeholder="Search pages or URLs" value={query} onChange={(event) => setQuery(event.target.value)} /></label></div>
-    <div className="site-admin-table-scroll"><table>
-      <thead><tr><th>Page</th><th>URL</th><th>Status</th><th>Last updated</th><th><span className="site-admin-sr-only">Edit</span></th></tr></thead>
-      <tbody>{rows.map((page) => <tr key={page.key}>
-        <th scope="row">{page.title}</th><td><a href={page.path} target="_blank" rel="noreferrer">{page.path}</a></td>
-        <td><PageStatus record={records[page.key]} /></td><td>{timeLabel(records[page.key]?.draftAt || records[page.key]?.publishedAt)}</td>
-        <td><button type="button" className="site-admin-button site-admin-edit-button" aria-label={`Edit ${page.title}`} onClick={() => open(page.key)}>Edit <span aria-hidden="true">→</span></button></td>
+    <div className="site-admin-table-controls">
+      <label><span className="site-admin-sr-only">Search pages</span><input type="search" placeholder="Search pages or URLs" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      {!draftsOnly && <PageHealthButton checking={!health} recheck={recheck} />}
+    </div>
+    <div className="site-admin-table-scroll"><table className={draftsOnly ? undefined : "site-admin-health-table"} role="table" aria-label={draftsOnly ? "Drafts" : "Website pages"}>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Page</th><th scope="col" role="columnheader">URL</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Last updated</th>{!draftsOnly && <th scope="col" role="columnheader">Errors</th>}<th scope="col" role="columnheader"><span className="site-admin-sr-only">Edit</span></th></tr></thead>
+      <tbody role="rowgroup">{rows.map((page) => <tr key={page.key} role="row">
+        <th scope="row" role="rowheader">{page.title}</th><td role="cell"><a href={page.path} target="_blank" rel="noreferrer">{page.path}</a></td>
+        <td role="cell"><PageStatus record={records[page.key]} /></td><td role="cell">{timeLabel(records[page.key]?.draftAt || records[page.key]?.publishedAt)}</td>
+        {!draftsOnly && <td role="cell" className="site-admin-health-cell"><span className={`site-admin-status site-admin-status--${!health ? "neutral" : health[page.key] ? "red" : "green"}`}>{!health ? "Checking…" : health[page.key] || "No HTTP errors"}</span></td>}
+        <td role="cell"><button type="button" className="site-admin-button site-admin-edit-button" aria-label={`Edit ${page.title}`} onClick={() => open(page.key)}>Edit <span aria-hidden="true">→</span></button></td>
       </tr>)}</tbody>
     </table></div>
     {!rows.length && <p className="site-admin-empty">No matching pages.</p>}
@@ -210,7 +252,7 @@ function Editor({ page, record, saved, onDirty, hosted }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
-      saved(data);
+      saved(data, action);
       setForm(data.draft ?? data.published);
       setDirty(false);
       onDirty(false);
@@ -407,6 +449,22 @@ function AdminDashboard({ initialRecords, hosted }) {
   const [key, setKey] = useState(null);
   const [dirty, setDirty] = useState(false);
   const [theme, setTheme] = useState("light");
+  const [health, setHealth] = useState(null);
+  const [checkRun, setCheckRun] = useState(0);
+
+  function recheck() {
+    setHealth(null);
+    setCheckRun((run) => run + 1);
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.all(managedPages.map(async ({ key, path }) => [key, await checkPage(path, controller.signal)])).then((results) => {
+      if (!controller.signal.aborted) setHealth(Object.fromEntries(results));
+    });
+    return () => controller.abort();
+  }, [checkRun]);
+
 
   useEffect(() => {
     const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -470,10 +528,13 @@ function AdminDashboard({ initialRecords, hosted }) {
         </header>
       </div>
       <div className="site-admin-shell">
-        {view === "overview" && <Overview records={records} open={open} setView={setView} />}
-        {(view === "pages" || view === "drafts") && <PageList records={records} open={open} draftsOnly={view === "drafts"} />}
+        {view === "overview" && <Overview records={records} open={open} setView={setView} health={health} recheck={recheck} />}
+        {(view === "pages" || view === "drafts") && <PageList records={records} open={open} draftsOnly={view === "drafts"} health={health} recheck={recheck} />}
         {view === "editor" && <Editor hosted={hosted} key={page.key} page={page} record={records[page.key]} onDirty={setDirty}
-          saved={(record) => setRecords((previous) => ({ ...previous, [page.key]: record }))} />}
+          saved={(record, action) => {
+            setRecords((previous) => ({ ...previous, [page.key]: record }));
+            if (action === "publish") recheck();
+          }} />}
       </div>
     </main>
   </>;

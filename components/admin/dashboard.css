@@ -324,3 +324,38 @@ body:has(.site-admin-standalone[data-theme="dark"]) {
   color: var(--accent);
 }
 .site-admin .site-admin-edit-button:hover { border-color: var(--accent); }
+
+.site-admin-health-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.site-admin-health-cell .site-admin-status { display: inline-block; }
+.site-admin-status--red { background: #ffe9e8; color: #9e2823; }
+.site-admin[data-theme="dark"] .site-admin-status--red { background: #542a30; color: #ffc3c0; }
+
+@media (max-width: 640px) {
+  .site-admin .site-admin-health-table { display: block; }
+  .site-admin-health-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .site-admin-health-table tbody { display: block; }
+  .site-admin-health-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+    border-top: 1px solid var(--line);
+    padding: 12px 16px;
+  }
+  .site-admin .site-admin-health-table :is(th, td) { padding: 0; border: 0; }
+  .site-admin-health-table td:nth-child(4) { color: var(--muted); font-size: 12px; }
+  .site-admin-health-table td:nth-child(even) { text-align: right; }
+}
