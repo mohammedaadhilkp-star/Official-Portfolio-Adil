@@ -46,7 +46,7 @@ export default function HomePage({ content }) {
           <link rel="preload" href="/assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossOrigin />
           <link rel="stylesheet" href="/css/marketing.css?v=6" />
           <link rel="stylesheet" href="/css/meta-report.css" />
-          <link rel="stylesheet" href="/css/report-deck.css?v=11" />
+          <link rel="stylesheet" href="/css/report-deck.css?v=16" />
           <link rel="stylesheet" href="/css/reach.css?v=10" />
           <link rel="stylesheet" href="/css/blog-hero.css?v=5" />
       </Head>
@@ -462,55 +462,77 @@ export default function HomePage({ content }) {
             </ul>
           </section>
 
-          <section id="performance" className="report-show" aria-labelledby="performance-title" aria-roledescription="carousel" data-text-fx="off">
+          <section id="performance" className="report-show" aria-labelledby="performance-title" data-text-fx="off">
             <h2 data-admin-text="performance.text1" id="performance-title">{text("performance.text1")}</h2>
             <p data-admin-text="performance.text2">{text("performance.text2")}</p>
-            <div className="report-stage" role="group" aria-label="Campaign reports" tabIndex="0">
-              <article className="report-sheet" data-slot="0" data-caption="Lead generation">
-                <h3 data-admin-text="performance.text3">{text("performance.text3")}</h3>
-                <p>91 <span data-admin-text="performance.text4">{text("performance.text4")}</span></p>
-                <div className="meta-preview " aria-hidden="true"><div className="meta-report">
-              <header data-admin-text="performance.text5"><img src="/assets/meta-logo.svg" alt="" width="32" height="32" />{text("performance.text5")}</header>
-              <div className="meta-bar" aria-hidden="true"><span>56</span><span>35</span></div>
-            <table>
-              <thead><tr><th data-admin-text="performance.text6">{text("performance.text6")}</th><th data-admin-text="performance.text7">{text("performance.text7")}</th><th data-admin-text="performance.text8">{text("performance.text8")}</th><th data-admin-text="performance.text9">{text("performance.text9")}</th></tr></thead>
-              <tbody>
-                <tr><th data-admin-text="performance.text10" scope="row">{text("performance.text10")}</th><td>56</td><td>₹22.82</td><td>₹1,278.05</td></tr>
-                <tr><th data-admin-text="performance.text11" scope="row">{text("performance.text11")}</th><td>35</td><td>₹25.83</td><td>₹903.95</td></tr>
-              </tbody>
-            </table>
-            </div></div>
-                <footer data-admin-text="footer.text1">{text("footer.text1")}</footer>
-              </article>
-              <article className="report-sheet" data-slot="1" data-caption="Lead forms">
-                <h3 data-admin-text="performance.text12">{text("performance.text12")}</h3>
-                <p>₹13.96 <span data-admin-text="performance.text13">{text("performance.text13")}</span></p>
-                <div className="meta-preview aligner" aria-hidden="true"><img data-admin-image="performance.image1" src={image("performance.image1")} alt={imageAlt("performance.image1")} loading="lazy" /></div>
-                <footer data-admin-text="footer.text2">{text("footer.text2")}</footer>
-              </article>
-              <article className="report-sheet" data-slot="2" data-caption="Engagement">
-                <h3 data-admin-text="performance.text14">{text("performance.text14")}</h3>
-                <p>11 <span data-admin-text="performance.text15">{text("performance.text15")}</span></p>
-                <div className="meta-preview engagement" aria-hidden="true"><img data-admin-image="performance.image2" src={image("performance.image2")} alt={imageAlt("performance.image2")} loading="lazy" /></div>
-                <footer data-admin-text="footer.text3">{text("footer.text3")}</footer>
-              </article>
-              <article className="report-sheet" data-slot="-1" data-caption="Daily lead volume">
-                <h3 data-admin-text="performance.text16">{text("performance.text16")}</h3>
-                <p>22 <span data-admin-text="performance.text17">{text("performance.text17")}</span></p>
-                <div className="meta-preview daily-leads" aria-hidden="true"><img data-admin-image="performance.image3" src={image("performance.image3")} alt={imageAlt("performance.image3")} loading="lazy" /></div>
-                <footer data-admin-text="footer.text4">{text("footer.text4")}</footer>
-              </article>
+            <div className="campaign-folder">
+              <button type="button" className="campaign-folder-toggle" aria-controls="campaign-report-cards" aria-expanded="false">
+                <span className="campaign-folder-art" aria-hidden="true">
+                  <span className="campaign-folder-back"></span>
+                  <span className="campaign-folder-papers">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                  <span className="campaign-folder-cover"></span>
+                </span>
+                <span className="campaign-folder-label">Campaign reports <span aria-hidden="true"></span></span>
+              </button>
+              <div id="campaign-report-cards" className="report-stage" inert aria-hidden="true">
+                <article className="report-sheet">
+                  <div className="meta-preview" aria-hidden="true">
+                    <div className="meta-report">
+                      <header data-admin-text="performance.text5"><img src="/assets/meta-logo.svg" alt="" width="32" height="32" />{text("performance.text5")}</header>
+                      <div className="meta-bar" aria-hidden="true"><span>56</span><span>35</span></div>
+                      <table>
+                        <thead><tr><th data-admin-text="performance.text6">{text("performance.text6")}</th><th data-admin-text="performance.text7">{text("performance.text7")}</th><th data-admin-text="performance.text8">{text("performance.text8")}</th><th data-admin-text="performance.text9">{text("performance.text9")}</th></tr></thead>
+                        <tbody>
+                          <tr><th data-admin-text="performance.text10" scope="row">{text("performance.text10")}</th><td>56</td><td>₹22.82</td><td>₹1,278.05</td></tr>
+                          <tr><th data-admin-text="performance.text11" scope="row">{text("performance.text11")}</th><td>35</td><td>₹25.83</td><td>₹903.95</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div className="report-sheet-copy">
+                    <h3 data-admin-text="performance.text3">{text("performance.text3")}</h3>
+                    <p>91 <span data-admin-text="performance.text4">{text("performance.text4")}</span></p>
+                    <footer data-admin-text="footer.text1">{text("footer.text1")}</footer>
+                  </div>
+                  <button type="button" className="report-sheet-open" aria-label={`View report for ${text("performance.text3")}`}>View report</button>
+                </article>
+                <article className="report-sheet">
+                  <div className="meta-preview aligner" aria-hidden="true"><img data-admin-image="performance.image1" src={image("performance.image1")} alt={imageAlt("performance.image1")} loading="lazy" /></div>
+                  <div className="report-sheet-copy">
+                    <h3 data-admin-text="performance.text12">{text("performance.text12")}</h3>
+                    <p>₹13.96 <span data-admin-text="performance.text13">{text("performance.text13")}</span></p>
+                    <footer data-admin-text="footer.text2">{text("footer.text2")}</footer>
+                  </div>
+                  <button type="button" className="report-sheet-open" aria-label={`View report for ${text("performance.text12")}`}>View report</button>
+                </article>
+                <article className="report-sheet">
+                  <div className="meta-preview engagement" aria-hidden="true"><img data-admin-image="performance.image2" src={image("performance.image2")} alt={imageAlt("performance.image2")} loading="lazy" /></div>
+                  <div className="report-sheet-copy">
+                    <h3 data-admin-text="performance.text14">{text("performance.text14")}</h3>
+                    <p>11 <span data-admin-text="performance.text15">{text("performance.text15")}</span></p>
+                    <footer data-admin-text="footer.text3">{text("footer.text3")}</footer>
+                  </div>
+                  <button type="button" className="report-sheet-open" aria-label={`View report for ${text("performance.text14")}`}>View report</button>
+                </article>
+                <article className="report-sheet">
+                  <div className="meta-preview daily-leads" aria-hidden="true"><img data-admin-image="performance.image3" src={image("performance.image3")} alt={imageAlt("performance.image3")} loading="lazy" /></div>
+                  <div className="report-sheet-copy">
+                    <h3 data-admin-text="performance.text16">{text("performance.text16")}</h3>
+                    <p>22 <span data-admin-text="performance.text17">{text("performance.text17")}</span></p>
+                    <footer data-admin-text="footer.text4">{text("footer.text4")}</footer>
+                  </div>
+                  <button type="button" className="report-sheet-open" aria-label={`View report for ${text("performance.text16")}`}>View report</button>
+                </article>
+              </div>
             </div>
             <dialog className="report-detail" aria-labelledby="report-detail-title">
               <form method="dialog"><strong id="report-detail-title"></strong><button aria-label="Close report">×</button></form>
               <div></div>
             </dialog>
-            <div data-admin-text="performance.text18" className="report-status" aria-live="off">{text("performance.text18")}</div>
-            <div className="report-dots" aria-hidden="true"></div>
             <div className="report-nav">
-              <button type="button" aria-label="Previous campaign">←</button>
-              <a data-admin-text="performance.text19" href={link("performance.link1")}>{text("performance.text19")}</a>
-              <button type="button" aria-label="Next campaign">→</button>
+              <a href={link("performance.link1")}>See more reports <span aria-hidden="true">↗</span></a>
             </div>
           </section>
 
