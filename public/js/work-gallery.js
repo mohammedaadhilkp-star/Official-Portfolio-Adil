@@ -12,6 +12,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Source rectangles preserve the artwork inside the flattened supplied board.
   const works = [
+    ['Eatoz · Real Smash Taste',0,0,1120,1400,'eatoz-real-smash.jpg'],
+    ['Urbanhub Innovations · Christmas',0,0,1120,1400,'urbanhub-christmas.jpg'],
+    ['Eatoz · Burger and fries',0,0,1120,1400,'eatoz-burger-and-fries.jpg'],
+    ['Eatoz · Retro diner',0,0,1050,1400,'eatoz-retro-diner.jpg'],
+    ['Eatoz · Burger packaging',0,0,1120,1400,'eatoz-packaging.jpg'],
     ['Coconut water campaign',1220,28,400,355],
     ['Finder app concept',553,111,275,335],
     ['Noir Élan perfume campaign',810,266,320,366],
@@ -38,10 +43,16 @@
     ['Football tribute artwork',835,2166,306,319]
   ];
   const atlas = 'assets/work/design-collage.jpg';
-  function artwork(work) {
+  function artwork(work, fit = 'contain') {
     const image = document.createElement('span');
     image.className = 'work-gallery-art';
-    const [,x,y,w,h] = work;
+    const [,x,y,w,h,file] = work;
+    if (file) {
+      image.style.backgroundImage = `url("/assets/work/${file}")`;
+      image.style.backgroundSize = fit;
+      image.style.backgroundPosition = 'center';
+      return image;
+    }
     image.style.backgroundImage = `url("${atlas}")`;
     image.style.backgroundSize = `${3840 / w * 100}% ${2621 / h * 100}%`;
     image.style.backgroundPosition = `${x / (3840 - w) * 100}% ${y / (2621 - h) * 100}%`;
@@ -55,7 +66,7 @@
       tile.className = 'work-dome-tile'; tile.type = 'button'; tile.tabIndex = -1;
       tile.setAttribute('aria-label', `Enlarge ${work[0]}`);
       tile.setAttribute('aria-haspopup', 'dialog');
-      tile.append(artwork(work));
+      tile.append(artwork(work, 'cover'));
       sphere.append(tile);
       tiles.push({tile, work, longitude: column * 360 / columns, latitude: (row - 1.5) * 17});
       tile.addEventListener('click', event => {

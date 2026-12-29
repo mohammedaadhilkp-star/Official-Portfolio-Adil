@@ -1,6 +1,11 @@
 (() => {
 'use strict';
 const works = [
+    ['Eatoz · Real Smash Taste',0,0,1120,1400,'eatoz-real-smash.jpg'],
+    ['Urbanhub Innovations · Christmas',0,0,1120,1400,'urbanhub-christmas.jpg'],
+    ['Eatoz · Burger and fries',0,0,1120,1400,'eatoz-burger-and-fries.jpg'],
+    ['Eatoz · Retro diner',0,0,1050,1400,'eatoz-retro-diner.jpg'],
+    ['Eatoz · Burger packaging',0,0,1120,1400,'eatoz-packaging.jpg'],
     ['Coconut water campaign',1220,28,400,355],
     ['Finder app concept',553,111,275,335],
     ['Noir Élan perfume campaign',810,266,320,366],
@@ -32,16 +37,22 @@ const stage = document.querySelector('.creative-stage');
 const dialog = document.querySelector('.creative-dialog');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let opener;
-function art(work) {
- const [,x,y,w,h] = work; const el = document.createElement('span');
+function art(work, fit = 'contain') {
+ const [,x,y,w,h,file] = work; const el = document.createElement('span');
  el.className = 'creative-art';
+ if (file) {
+   el.style.backgroundImage = `url("/assets/work/${file}")`;
+   el.style.backgroundSize = fit;
+   el.style.backgroundPosition = 'center';
+   return el;
+ }
  el.style.backgroundImage = 'url("/assets/work/design-collage.jpg")';
  el.style.backgroundSize = `${3840/w*100}% ${2621/h*100}%`;
  el.style.backgroundPosition = `${x/(3840-w)*100}% ${y/(2621-h)*100}%`;
  return el;
 }
 const tiles = works.map((work,i) => {
- const button = document.createElement('button'); button.className = 'creative-tile'; button.setAttribute('aria-label',work[0]); button.setAttribute('aria-haspopup','dialog'); button.append(art(work)); canvas.append(button);
+ const button = document.createElement('button'); button.className = 'creative-tile'; button.setAttribute('aria-label',work[0]); button.setAttribute('aria-haspopup','dialog'); button.append(art(work, 'cover')); canvas.append(button);
  button.addEventListener('click', () => { opener = button; document.querySelector('#art-title').textContent = work[0]; document.querySelector('.creative-preview').replaceChildren(art(work)); dialog.showModal(); document.body.style.overflow = 'hidden'; });
  return button;
 });
@@ -96,8 +107,8 @@ function render(now){
  show($('.message'),15.5,16.95);
  $('.message').style.transform='translateX('+(16-t)*90+'vw)';
  const cx=w*(m?.5:.675),cy=h*(m?.69:.51);
- // Fit all 24 designs below the mobile menu, centring any partial row.
- const columns=w/h>.59?6:5;
+ // Fit the designs below the mobile menu, centring any partial row.
+ const columns=!m||w/h>.59?6:5;
  const rows=Math.ceil(tiles.length/columns);
  const pitch=Math.min(w*.995/columns,h*.62/(rows*1.13));
  const grid=smooth((t-11.05)/.43)*smooth((12.19-t)/.44);
@@ -122,13 +133,12 @@ function render(now){
    move(7.65+i*.042,.82,[cx+size*.43*Math.sin(b),cy+size*.08*Math.cos(b),size*.38*Math.cos(b),size*.215,-12,(i%12-6)*30+(t-9.5)*83-111,0,i<12?1:0]);
    const c=i*pi/8+t*.85,rad=i<16?.43:.22;
    move(10.17,.58,[cx+size*rad*Math.cos(c),cy+size*rad*Math.sin(c),0,size*(i<16?.145:.105),0,0,(i%16-8)*22.5+(t-11)*49+86,1]);
-   if(m){
-     const line=Math.floor(i/columns);
-     const count=Math.min(columns,tiles.length-line*columns);
-     const x=cx+(i%columns-(count-1)/2)*pitch;
-     const y=h*.68+(line-(rows-1)/2)*pitch*1.13;
-     move(11.05,.43,[x,y,0,pitch*.97,0,0,0,1]);
-   }else move(11.05,.43,[cx+col*size*.224,cy+row*size*.254,0,size*.21,0,0,0,1]);
+   const line=Math.floor(i/columns);
+   const count=Math.min(columns,tiles.length-line*columns);
+   const gridPitch=m?pitch:size*.158;
+   const gridX=cx+(i%columns-(count-1)/2)*gridPitch;
+   const gridY=(m?h*.68:cy)+(line-(rows-1)/2)*gridPitch*1.13;
+   move(11.05,.43,[gridX,gridY,0,gridPitch*.97,0,0,0,1]);
    move(11.75,.44,[cx,cy+size*(i-5-(t-12.2)*2),0,size*.84,0,0,0,Math.abs(i-5)<3?1:0]);
    if(m){
      const field=Math.min(w,h*.57);
