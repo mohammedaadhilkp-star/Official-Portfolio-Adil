@@ -2,9 +2,9 @@
   "/": {
     "bodyClass": "home-page",
     "scripts": [
-      "/js/growth.js",
+      "/js/growth.js?v=2",
       "/js/faq.js?v=1",
-      "/js/text-fx.js?v=4",
+      "/js/text-fx.js?v=5",
       "/js/config.js",
       "/js/journey.js?v=2",
       "/js/main.js?v=21",
@@ -26,7 +26,7 @@
     "bodyClass": "services-page",
     "scripts": [
       "/js/faq.js?v=1",
-      "/js/text-fx.js?v=4",
+      "/js/text-fx.js?v=5",
       "/js/marketing.js?v=4",
       "/js/hero-wave.js?v=1",
       "/js/config.js",
@@ -40,15 +40,15 @@
     "scripts": [
       "/js/config.js",
       "/js/main.js?v=19",
-      "/js/work-page.js?v=36",
-      "/js/text-fx.js?v=4",
+      "/js/work-page.js?v=38",
+      "/js/text-fx.js?v=5",
       "/js/footer-glow.js?v=2"
     ]
   },
   "/blog": {
     "bodyClass": "home-page blog-page",
     "scripts": [
-      "/js/text-fx.js?v=4",
+      "/js/text-fx.js?v=5",
       "/js/blog.js?v=5",
       "/js/hero-wave.js?v=1",
       "/js/footer-glow.js?v=2"
@@ -58,7 +58,7 @@
     "bodyClass": "home-page contact-page",
     "scripts": [
       "/js/faq.js?v=1",
-      "/js/text-fx.js?v=4",
+      "/js/text-fx.js?v=5",
       "/js/contact.js?v=7",
       "/js/hero-wave.js?v=1",
       "/js/enquiry.js?v=10",
@@ -68,7 +68,7 @@
   "/404": {
     "bodyClass": "",
     "scripts": [
-      "/js/text-fx.js?v=4",
+      "/js/text-fx.js?v=5",
       "/js/config.js",
       "/js/main.js?v=18",
       "/js/footer-glow.js?v=2"

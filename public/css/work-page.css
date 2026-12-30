@@ -523,3 +523,7 @@ html:has(.film-player[open]) { overflow:hidden; }
 }
 .meta-preview .campaign-dashboard small { display:none; }
 .meta-content .campaign-dashboard small { display:block; padding:8px 8px 14px; color:#526173; }
+
+.motion-work-reel { width: 100%; padding: 0; border: 0; cursor: pointer; }
+.film-reel-link { display: block; padding: 12px 16px; text-align: center; }
+.film-reel-link[hidden] { display: none; }

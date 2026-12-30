@@ -42,8 +42,9 @@
     });
     const result={heading,words:[...el.querySelectorAll('text-fx-word')]};prepared.set(el,result);return result;
   }
-  function reveal(el){
-    if(played.has(el))return;
+  function reveal(el,replay=false){
+    if(played.has(el)&&!replay)return;
+    if(replay)finish(el);
     played.add(el);observer.unobserve(el);
     if(reduced.matches){finish(el);return;}
     const animations=[];
@@ -81,6 +82,13 @@
       prepare(el);el.classList.add('text-fx-pending');observer.observe(el);
     });
   }
+  document.addEventListener('growth-copy-reveal',event=>{
+    const copy=event.target;
+    if(reduced.matches||copy.contains(document.activeElement))return;
+    copy.querySelectorAll('h3,p').forEach(el=>{
+      if(el.textContent.trim())reveal(el,true);
+    });
+  });
   register(document);
   new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
     if(node.nodeType===1&&!node.matches('text-fx-word')&&!node.closest('.text-fx'))register(node);

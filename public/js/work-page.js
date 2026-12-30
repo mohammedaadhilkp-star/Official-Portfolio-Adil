@@ -215,11 +215,13 @@ filmReduced.addEventListener('change', updateFilmPreviews);
 document.addEventListener('visibilitychange', updateFilmPreviews);
 new MutationObserver(updateFilmPreviews).observe(player, { attributes: true, attributeFilter: ['open'] });
 
+const reelLink = player.querySelector('.film-reel-link');
 document.querySelectorAll('button[data-film]').forEach(card => {
   card.addEventListener('click', () => {
     player.querySelector('h2').textContent = card.querySelector('[data-film-title], .film-title').textContent;
     film.poster = card.querySelector('img').src;
     film.src = card.dataset.film;
+    reelLink.hidden = !card.hasAttribute('data-film-instagram');
     player.showModal();
     film.play().catch(() => {}); // Native controls remain available.
   });
@@ -232,6 +234,7 @@ player.addEventListener('close', () => {
   film.pause();
   film.removeAttribute('src');
   film.load();
+  reelLink.hidden = true;
 });
 
 const motionRail = document.querySelector('.motion-work-rail');

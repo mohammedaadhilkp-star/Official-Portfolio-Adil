@@ -2,6 +2,8 @@ import Head from "next/head";
 import { pageContent, structuredDataHtml } from "../content/page-content";
 import { loadPageContent } from "../content/load-page-content";
 
+const instagramReelUrl = "https://www.instagram.com/reel/Dhidw-ys3Dk/";
+
 const motionClips = [
   { id: "trizoon", title: "Trizoon", category: "Storefront motion", duration: "0:24" },
   { id: "shopify", title: "Shopify motion", category: "E-commerce explainer", duration: "0:21" },
@@ -37,7 +39,7 @@ export default function WorkPage({ content }) {
         {seo.robots && <meta name="robots" content={seo.robots} />}
         <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" /><link rel="stylesheet" href="/css/style.css?v=154" />
         <link rel="stylesheet" href="/css/meta-report.css" />
-        <link rel="stylesheet" href="/css/work-page.css?v=47" />
+        <link rel="stylesheet" href="/css/work-page.css?v=49" />
         {(seo.socialTitle ?? seo.title) && <meta property="og:title" content={seo.socialTitle ?? seo.title} />}
         {(seo.socialDescription ?? seo.description) && <meta property="og:description" content={seo.socialDescription ?? seo.description} />}
         {seo.socialImage && <meta property="og:image" content={seo.socialImage} />}
@@ -189,6 +191,17 @@ export default function WorkPage({ content }) {
           </div>
         </div>
         <div className="motion-work-rail" id="motion-work-rail" role="region" aria-labelledby="editing-heading" tabIndex="0">
+          <article className="motion-work-card">
+            <button className="motion-work-media motion-work-reel" type="button" data-film="/assets/videos/motion/urbanhub-reel.mp4" data-film-instagram aria-haspopup="dialog" aria-label="Play Urbanhub reel">
+              <span data-film-title hidden>Urbanhub reel</span>
+              <img src="/assets/videos/motion/urbanhub-reel.jpg" alt="" decoding="async" />
+              <video data-src="/assets/videos/motion/urbanhub-reel-preview.mp4" muted playsInline loop preload="none" aria-hidden="true" />
+              <span className="motion-work-play" aria-hidden="true"></span>
+            </button>
+            <a className="motion-work-caption" href={instagramReelUrl} target="_blank" rel="noopener noreferrer">
+              Watch on Instagram <span aria-hidden="true">↗</span>
+            </a>
+          </article>
           {motionClips.map(({ id, title, category, duration, portrait }) => {
             const asset = `/assets/videos/motion/${id}`;
             return <button key={id} type="button" className={`motion-work-card${portrait ? " motion-work-card--portrait" : ""}`}
@@ -206,6 +219,7 @@ export default function WorkPage({ content }) {
           })}
         </div>
         <div className="motion-work-dots" role="group" aria-label="Choose a video preview" hidden>
+          <button type="button" aria-label="Show Instagram reel" aria-controls="motion-work-rail" />
           {motionClips.map(({ id, title }) => <button key={id} type="button" aria-label={`Show ${title}`} aria-controls="motion-work-rail" />)}
         </div>
       </section>
@@ -258,6 +272,7 @@ export default function WorkPage({ content }) {
       <dialog data-text-fx="off" className="film-player" aria-labelledby="film-name">
         <div><h2 id="film-name"></h2><button aria-label="Close video" autoFocus>×</button></div>
         <video controls playsInline preload="none"></video>
+        <a className="film-reel-link" href={instagramReelUrl} target="_blank" rel="noopener noreferrer" hidden>Watch on Instagram ↗</a>
       </dialog>
       </main>
       <footer className="footer-luxury">
