@@ -39,7 +39,7 @@ export default function HomePage({ content }) {
           <meta name="twitter:image:alt" content={seo.socialImageAlt ?? "Mohammed Adil KP, Performance Marketing Specialist"} />
           <link rel="icon" href="/assets/website-favicon.svg?v=2" type="image/svg+xml" />
           <link rel="stylesheet" href="/css/style.css?v=155" />
-          <link rel="stylesheet" href="/css/growth.css?v=7" />
+          <link rel="stylesheet" href="/css/growth.css?v=8" />
           {/* Structured Data: WebSite, Person & FAQPage */}
           {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
           <link rel="preload" href="/assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossOrigin />
